@@ -9,8 +9,13 @@ const uploadButtonEl = document.getElementById("uploadButton");
 const uploadStatusEl = document.getElementById("uploadStatus");
 const inboxListEl = document.getElementById("inboxList");
 const emailViewEl = document.getElementById("emailView");
+const emailDrawerEl = document.getElementById("emailDrawer");
 const refreshInboxButtonEl = document.getElementById("refreshInboxButton");
 const useSenderButtonEl = document.getElementById("useSenderButton");
+const closeDrawerButtonEl = document.getElementById("closeDrawerButton");
+
+function openDrawer() { emailDrawerEl.classList.add("open"); }
+function closeDrawer() { emailDrawerEl.classList.remove("open"); }
 
 let selectedEmail = null;
 
@@ -168,6 +173,7 @@ function renderInbox(emails) {
       document.querySelectorAll(".inbox-item").forEach((item) => item.classList.remove("active"));
       button.classList.add("active");
       await loadEmailDetail(email.id);
+      openDrawer();
     });
     inboxListEl.appendChild(button);
   });
@@ -184,9 +190,7 @@ async function loadInbox() {
     }
     const emails = payload.emails || [];
     renderInbox(emails);
-    if (emails.length) {
-      await loadEmailDetail(emails[0].id);
-    } else {
+    if (!emails.length) {
       selectedEmail = null;
       useSenderButtonEl.disabled = true;
       emailViewEl.innerHTML = '<div class="email-placeholder">No recent emails are available.</div>';
@@ -277,6 +281,10 @@ document.querySelectorAll(".prompt-chip").forEach((button) => {
 
 refreshInboxButtonEl.addEventListener("click", async () => {
   await loadInbox();
+});
+
+closeDrawerButtonEl.addEventListener("click", () => {
+  closeDrawer();
 });
 
 useSenderButtonEl.addEventListener("click", () => {

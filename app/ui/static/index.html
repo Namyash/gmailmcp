@@ -59,23 +59,28 @@
     <!-- ── Workspace ── -->
     <main class="workspace-panel">
 
-      <!-- Email Viewer -->
-      <section class="email-panel">
-        <header class="panel-header">
-          <div>
-            <p class="eyebrow">Selected Email</p>
-            <h2>Email Viewer</h2>
+      <!-- Email Drawer (slides in from right when an inbox item is clicked) -->
+      <div class="email-drawer" id="emailDrawer">
+        <section class="email-panel">
+          <header class="panel-header">
+            <div>
+              <p class="eyebrow">Selected Email</p>
+              <h2>Email Viewer</h2>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button class="mini-button" id="useSenderButton" type="button" disabled>Use sender in chat</button>
+              <button class="drawer-close" id="closeDrawerButton" title="Close">&#x2715;</button>
+            </div>
+          </header>
+          <div class="email-view" id="emailView">
+            <div class="email-placeholder">
+              Select an email from the inbox to view the full message here.
+            </div>
           </div>
-          <button class="mini-button" id="useSenderButton" type="button" disabled>Use sender in chat</button>
-        </header>
-        <div class="email-view" id="emailView">
-          <div class="email-placeholder">
-            Select an email from the inbox to view the full message here.
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
-      <!-- Chat -->
+      <!-- Chat (fills full workspace) -->
       <section class="chat-panel">
         <header class="panel-header">
           <div>
