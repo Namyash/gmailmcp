@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gmail MCP Agent</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-block">
+        <p class="eyebrow">Local AI Workspace</p>
+        <h1>Gmail MCP Agent</h1>
+        <p class="sidebar-copy">
+          Browse your inbox, inspect sender details, upload files, and chat with your Gmail assistant in one workspace.
+        </p>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="section-head">
+          <p class="card-label">Inbox</p>
+          <button class="mini-button" id="refreshInboxButton" type="button">Refresh</button>
+        </div>
+        <div class="inbox-list" id="inboxList">
+          <div class="empty-state">Loading inbox...</div>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <p class="card-label">Suggested prompts</p>
+        <button class="prompt-chip" data-prompt="read my emails">Read my emails</button>
+        <button class="prompt-chip" data-prompt="give me the latest email detail">Latest email detail</button>
+        <button class="prompt-chip" data-prompt="give me the summary of all emails from today">Summarize today</button>
+        <button class="prompt-chip" data-prompt="find me the last mail from ajio">Latest from AJIO</button>
+      </div>
+
+      <div class="sidebar-card">
+        <p class="card-label">Attachment Upload</p>
+        <label class="upload-label" for="fileInput">Choose a file</label>
+        <input type="file" id="fileInput" class="file-input">
+        <button class="upload-button" id="uploadButton" type="button">Upload File</button>
+        <p class="upload-status" id="uploadStatus">No file uploaded yet.</p>
+      </div>
+
+      <div class="sidebar-card status-card">
+        <p class="card-label">Status</p>
+        <div class="status-row">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Ready</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="workspace-panel">
+      <section class="email-panel">
+        <header class="panel-header">
+          <div>
+            <p class="eyebrow">Selected Email</p>
+            <h2>Email Viewer</h2>
+          </div>
+          <button class="mini-button" id="useSenderButton" type="button" disabled>Use sender in chat</button>
+        </header>
+
+        <div class="email-view" id="emailView">
+          <div class="email-placeholder">
+            Select an email from the inbox to view the sender, subject, and full body here.
+          </div>
+        </div>
+      </section>
+
+      <section class="chat-panel">
+        <header class="panel-header">
+          <div>
+            <p class="eyebrow">Chat Interface</p>
+            <h2>Talk to your Gmail agent</h2>
+          </div>
+        </header>
+
+        <section class="chat-history" id="chatHistory">
+          <article class="message agent">
+            <div class="message-meta">Agent</div>
+            <div class="message-body">
+              Welcome. You can browse emails on the left, inspect the full message here, and ask me to summarize, reply, or send email from chat.
+            </div>
+          </article>
+        </section>
+
+        <form class="composer" id="composerForm">
+          <label class="composer-label" for="messageInput">Message</label>
+          <textarea
+            id="messageInput"
+            name="message"
+            placeholder="Type a message for your Gmail agent..."
+            rows="4"
+          ></textarea>
+          <div class="composer-actions">
+            <p class="composer-hint">Enter sends. Shift+Enter adds a new line.</p>
+            <button type="submit" id="sendButton">Send</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>

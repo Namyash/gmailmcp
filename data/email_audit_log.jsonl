@@ -1,0 +1,36 @@
+{"timestamp": "2026-04-08T16:51:06", "action": "get_emails:5"}
+{"timestamp": "2026-04-08T16:51:29", "action": "get_emails:5"}
+{"timestamp": "2026-04-08T16:52:07", "action": "get_emails:1"}
+{"timestamp": "2026-04-08T16:56:07", "action": "get_emails:1"}
+{"timestamp": "2026-04-08T17:18:11", "action": "send_email:shahnamya60@gmail.com:hi"}
+{"timestamp": "2026-04-08T17:19:05", "action": "search_emails:from:fixedincome.com"}
+{"timestamp": "2026-04-08T17:19:45", "action": "search_emails:fixed income"}
+{"timestamp": "2026-04-08T17:21:31", "action": "search_emails:after:2024/05/17 before:2024/05/17"}
+{"timestamp": "2026-04-08T17:25:40", "action": "get_emails:5"}
+{"timestamp": "2026-04-08T17:26:24", "action": "search_emails:from:thefixedincome.com"}
+{"timestamp": "2026-04-08T17:27:02", "action": "search_emails:after:2026/04/08 before:2026/04/09"}
+{"timestamp": "2026-04-08T17:30:55", "action": "get_emails:1"}
+{"timestamp": "2026-04-08T17:32:16", "action": "send_email:diyabhavsar30@gmail.com:Mail through MCP"}
+{"timestamp": "2026-04-08T17:34:01", "action": "send_email:diyabhavsar30@gmail.com:also send that same mail id saying aapde 6 15 jeva e niklye"}
+{"timestamp": "2026-04-08T17:34:30", "action": "get_emails:1"}
+{"timestamp": "2026-04-08T17:35:03", "action": "search_emails:from:myntra"}
+{"timestamp": "2026-04-08T17:35:47", "action": "search_emails:from:myntra@example.com"}
+{"timestamp": "2026-04-08T17:36:08", "action": "search_emails:from:ajio@example.com"}
+{"timestamp": "2026-04-08T17:36:23", "action": "search_emails:from:ajio@example.com"}
+{"timestamp": "2026-04-08T17:37:35", "action": "send_email:namyashahofficial0110@gmail.com:Job Application"}
+{"timestamp": "2026-04-08T17:42:08", "action": "get_emails:5"}
+{"timestamp": "2026-04-08T17:42:27", "action": "get_emails:1"}
+{"timestamp": "2026-04-08T17:42:47", "action": "search_emails:after:2026/04/08 before:2026/04/09"}
+{"timestamp": "2026-04-08T17:51:50", "action": "send_email:namya.vishal.shah.campus@gmail.com:Hello!"}
+{"timestamp": "2026-04-08T17:56:46", "action": "send_email:menu.mam@example.com:Leave Request - Namya Shah"}
+{"timestamp": "2026-04-08T17:59:39", "action": "send_email_with_attachment:shahnamya60@gmail.com:C:\\Users\\Namya_Shah\\Desktop\\mobio solutions\\GMAIL_MCP\\data\\uploads\\Densy_Domain_Agnostic_Platform.docx"}
+{"timestamp": "2026-04-08T18:17:44", "action": "get_emails:20"}
+{"timestamp": "2026-04-08T18:17:49", "action": "get_email_by_id:19d6d12e90ee15f2"}
+{"timestamp": "2026-04-08T18:17:54", "action": "get_emails:1"}
+{"timestamp": "2026-04-08T18:18:13", "action": "get_emails:20"}
+{"timestamp": "2026-04-08T18:19:25", "action": "get_emails:20"}
+{"timestamp": "2026-04-08T18:19:28", "action": "get_email_by_id:19d6d12e90ee15f2"}
+{"timestamp": "2026-04-08T18:19:38", "action": "get_emails:20"}
+{"timestamp": "2026-04-08T18:19:40", "action": "get_email_by_id:19d6d12e90ee15f2"}
+{"timestamp": "2026-04-08T18:19:54", "action": "get_emails:20"}
+{"timestamp": "2026-04-08T18:19:56", "action": "get_email_by_id:19d6d12e90ee15f2"}
