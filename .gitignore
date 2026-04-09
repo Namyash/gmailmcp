@@ -1,2 +1,49 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# OAuth credential files — store in credentials/ (never commit)
+credentials/credentials.json
+credentials/token.json
+# Legacy root-level copies (backward compat)
 credentials.json
 token.json
+
+# Python cache/build artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# IDE / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Runtime app data
+data/downloads/
+data/uploads/
+data/logs/
+data/*.jsonl
+data/*.json
+
+# Local logs
+*.log

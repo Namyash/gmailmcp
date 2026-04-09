@@ -1,0 +1,84 @@
+"""Application bootstrap — builds the MCP server and starts the chosen UI."""
+
+from __future__ import annotations
+
+import sys
+
+from app.core.mcp import MCPServer
+from app.core.orchestrator import run_agent
+from app.integrations.gmail.registry import GMAIL_TOOLS
+from app.tools.calculator import calculator
+from app.tools.filesystem import list_files, read_file
+
+
+def build_server() -> MCPServer:
+    """Create the MCP server and register all available tools."""
+    mcp = MCPServer()
+
+    # ── Generic utilities ──────────────────────────────────────────────────
+    mcp.register_tool("calculator", calculator)
+    mcp.register_tool("read_file", read_file)
+    mcp.register_tool("list_files", list_files)
+
+    # ── Gmail tools ────────────────────────────────────────────────────────
+    for tool_name, tool_func in GMAIL_TOOLS.items():
+        mcp.register_tool(tool_name, tool_func)
+
+    # ── Future integrations: Calendar, Drive, Docs, Sheets … ──────────────
+    # from app.integrations.calendar.registry import CALENDAR_TOOLS
+    # for tool_name, tool_func in CALENDAR_TOOLS.items():
+    #     mcp.register_tool(tool_name, tool_func)
+
+    return mcp
+
+
+def run_cli() -> None:
+    """Run the command-line chat loop."""
+    mcp = build_server()
+    agent_state: dict[str, object] = {}
+
+    print("Workspace MCP Agent  (type 'exit' or 'quit' to stop)")
+
+    while True:
+        try:
+            user_input = input("\nYou: ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print("\nGoodbye.")
+            break
+
+        if user_input.lower() in {"exit", "quit"}:
+            print("Goodbye.")
+            break
+        if not user_input:
+            continue
+
+        response = run_agent(user_input, mcp, agent_state)
+        print(f"\nAgent: {response}")
+
+
+def run_web() -> None:
+    """Run the browser-based chat UI."""
+    from app.ui.web import AgentWebServer
+
+    mcp = build_server()
+    app = AgentWebServer(mcp)
+    app.run()
+
+
+def run_desktop() -> None:
+    """Run the Tkinter desktop chat UI."""
+    from app.ui.desktop import GmailAgentUI
+
+    mcp = build_server()
+    ui = GmailAgentUI(mcp)
+    ui.run()
+
+
+def main() -> None:
+    """Entry point.  Modes: web (default) | --cli | --desktop."""
+    if "--cli" in sys.argv:
+        run_cli()
+    elif "--desktop" in sys.argv:
+        run_desktop()
+    else:
+        run_web()
