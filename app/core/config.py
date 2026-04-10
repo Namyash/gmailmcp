@@ -16,8 +16,24 @@ PROJECT_ROOT: Path = Path(__file__).resolve().parent.parent.parent
 
 # ── Credential & token paths ──────────────────────────────────────────────────
 CREDENTIALS_DIR: Path = PROJECT_ROOT / "credentials"
-CREDENTIALS_FILE: Path = CREDENTIALS_DIR / "credentials.json"
-TOKEN_FILE: Path = CREDENTIALS_DIR / "token.json"
+
+
+def _first_existing_path(*candidates: Path) -> Path:
+    """Return the first existing path, or the first candidate as default."""
+    for candidate in candidates:
+        if candidate.exists():
+            return candidate
+    return candidates[0]
+
+
+CREDENTIALS_FILE: Path = _first_existing_path(
+    CREDENTIALS_DIR / "credentials.json",
+    PROJECT_ROOT / "credentials.json",
+)
+TOKEN_FILE: Path = _first_existing_path(
+    CREDENTIALS_DIR / "token.json",
+    PROJECT_ROOT / "token.json",
+)
 
 # ── Runtime data directories ──────────────────────────────────────────────────
 DATA_DIR: Path = PROJECT_ROOT / "data"

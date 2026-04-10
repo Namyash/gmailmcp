@@ -284,16 +284,16 @@ def _parse_gemma_tool_call(text: str) -> dict[str, Any] | None:
     """
     # Match <|tool_call>call:tool_name followed by optional JSON block
     m = re.search(
-        r"<\|tool_call\s*\|?>?\s*call\s*:\s*(\w+)\s*\n([\s\S]+?)(?:\n\s*$|$)",
+        r"<\|tool_call\s*\|?>?\s*call\s*:\s*(\w+)\s*([\s\S]+?)(?:<\|tool_call\s*\|?>?|$)",
         text, re.IGNORECASE,
     )
     if m:
         tool_name = m.group(1).strip()
-        raw_args = m.group(2).strip()
+        raw_args = _normalise_model_markup(m.group(2)).strip()
         try:
             args = json.loads(raw_args)
         except json.JSONDecodeError:
-            args = {}
+            args = _parse_loose_tool_args(raw_args)
         return {"tool": tool_name, "args": args if isinstance(args, dict) else {}}
 
     # Fallback: <|tool_call> followed by standard {"tool":...,"args":...}
@@ -312,11 +312,46 @@ def _parse_gemma_tool_call(text: str) -> dict[str, Any] | None:
 
 def _sanitize_llm_reply(text: str) -> str:
     """Remove Gemma-specific tool call tokens that leaked into a plain-text reply."""
+    cleaned = _normalise_model_markup(text)
     # Strip <|tool_call>... blocks entirely
-    cleaned = re.sub(r"<\|tool_call\b[^>]*>[\s\S]*?(?=\n\n|\Z)", "", text).strip()
+    cleaned = re.sub(r"<\|tool_call\b[^>]*>[\s\S]*?(?=\n\n|\Z)", "", cleaned).strip()
     # Strip residual <|...|> tokens
     cleaned = re.sub(r"<\|[^|>]+\|?>", "", cleaned).strip()
+    cleaned = re.sub(r"\}\s*$", "", cleaned).strip() if cleaned.count("{") < cleaned.count("}") else cleaned
     return cleaned if cleaned else text
+
+
+def _normalise_model_markup(text: str) -> str:
+    """Normalize Gemma-style special tokens into plain text."""
+    normalized = str(text or "")
+    normalized = normalized.replace('<|"|>', '"')
+    normalized = normalized.replace("<|'|>", "'")
+    normalized = re.sub(r"<\|/?tool_call\s*\|?>?", "", normalized)
+    normalized = re.sub(r"<\/?tool_call\s*\|?>?", "", normalized)
+    normalized = re.sub(r"<\|[^|>]+\|?>", "", normalized)
+    return normalized.strip()
+
+
+def _parse_loose_tool_args(raw_args: str) -> dict[str, str]:
+    """Parse malformed tool args like {to:\"a\",subject:\"b\"}."""
+    cleaned = _normalise_model_markup(raw_args).strip()
+    if not cleaned:
+        return {}
+
+    if cleaned.startswith("{") and cleaned.endswith("}"):
+        cleaned = cleaned[1:-1].strip()
+
+    args: dict[str, str] = {}
+    for match in re.finditer(
+        r"(\w+)\s*:\s*(\"[^\"]*\"|'[^']*'|[^,{}]+)",
+        cleaned,
+        re.DOTALL,
+    ):
+        key = match.group(1).strip()
+        value = match.group(2).strip().strip("\"' ")
+        if key:
+            args[key] = value
+    return args
 
 
 def _extract_json_block(text: str) -> dict[str, Any] | None:
@@ -712,12 +747,38 @@ def _extract_email_address(text: str) -> str | None:
 
 
 def _parse_send_command(text: str) -> dict[str, str] | None:
-    pattern = (
+    email = _extract_email_address(text)
+    if not email:
+        return None
+
+    if not re.search(r"\b(send|mail|email|write)\b", text, re.IGNORECASE):
+        return None
+
+    subject_match = re.search(
+        r"subject(?:\s+as)?\s+(?P<subject>.+?)(?=\s+(?:and\s+)?(?:body|message|saying)\b|$)",
+        text,
+        re.IGNORECASE | re.DOTALL,
+    )
+    body_match = re.search(
+        r"(?:\b(?:body|message)(?:\s+as)?\s+|(?:\bsaying\s+))(?P<body>.+)$",
+        text,
+        re.IGNORECASE | re.DOTALL,
+    )
+
+    if subject_match and body_match:
+        return {
+            "to": email.strip().strip(".,"),
+            "subject": subject_match.group("subject").strip().strip("\"' "),
+            "body": body_match.group("body").strip().strip("\"' "),
+        }
+
+    m = re.search(
         r"send\s+(?:an?\s+)?(?:mail|email)\s+to\s+(?P<to>\S+)"
         r"(?:\s+with)?\s+subject(?:\s+as)?\s+(?P<subject>.+?)"
-        r"(?:\s+and)?\s+body(?:\s+as)?\s+(?P<body>.+)$"
+        r"(?:\s+and)?\s+body(?:\s+as)?\s+(?P<body>.+)$",
+        text,
+        re.IGNORECASE | re.DOTALL,
     )
-    m = re.search(pattern, text, re.IGNORECASE)
     if not m:
         return None
     return {
@@ -922,7 +983,7 @@ def _extract_draft_context_from_history(state: dict[str, Any]) -> dict[str, str]
 
     # Walk history newest-first to find the most recent context
     for msg in reversed(history[-20:]):
-        content = msg.get("content", "")
+        content = _history_text(msg.get("content", ""))
         if not content:
             continue
 
@@ -958,7 +1019,7 @@ def _extract_draft_context_from_history(state: dict[str, Any]) -> dict[str, str]
     if not body:
         for msg in reversed(history[-20:]):
             if msg.get("role") == "assistant":
-                content = msg.get("content", "")
+                content = _history_text(msg.get("content", ""))
                 # Look for something that looks like an email body (multi-sentence paragraph)
                 lines = [l.strip() for l in content.splitlines() if len(l.strip()) > 30]
                 if len(lines) >= 2:
@@ -973,6 +1034,14 @@ def _extract_draft_context_from_history(state: dict[str, Any]) -> dict[str, str]
         "subject": subject or "(No Subject)",
         "body": body or "",
     }
+
+
+def _history_text(content: str) -> str:
+    """Normalize assistant/user history so context extraction ignores markdown wrappers."""
+    cleaned = str(content or "")
+    cleaned = re.sub(r"\*\*(.*?)\*\*", r"\1", cleaned)
+    cleaned = cleaned.replace("`", "")
+    return cleaned.strip()
 
 
 # ─── Direct route (deterministic, no LLM cost) ────────────────────────────────
@@ -1116,12 +1185,20 @@ def _run_direct_route(user_input: str, mcp, state: dict[str, Any]) -> str | None
                     results.append(_execute("send_email", args, mcp, state))
                 return "\n\n".join(results)
 
-    # ── Resend ──
-    if lowered in {"send it", "send this", "send email", "send mail", "send now"}:
+    # ── Send from recent compose context / resend ──
+    send_confirm_patterns = {
+        "send it", "send this", "send email", "send mail", "send now",
+        "send the mail", "send the email", "send the mail please", "send the email please",
+        "please send it", "please send the mail", "please send the email",
+    }
+    if lowered in send_confirm_patterns:
         if state.get("last_send_file_args"):
             return _execute("send_email_with_attachment", state["last_send_file_args"], mcp, state)
         if state.get("last_send_args"):
             return _execute("send_email", state["last_send_args"], mcp, state)
+        ctx = _extract_draft_context_from_history(state)
+        if ctx and ctx.get("to"):
+            return _execute("send_email", ctx, mcp, state)
         return "No previous send request to resend."
 
     # ── Reply ──
