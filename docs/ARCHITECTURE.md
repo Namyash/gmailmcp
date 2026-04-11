@@ -86,6 +86,19 @@ GMAIL_TOOLS = {
 }
 ```
 
+### Integration stubs (Calendar, Drive, Docs, Sheets)
+Each future integration follows the exact same three-file pattern:
+- `core.py` — Google API wrapper functions
+- `registry.py` — `<SERVICE>_TOOLS` dict mapping tool names to functions
+- `__init__.py` — module docstring with implementation instructions
+
+When an integration is ready, one uncommented block in `app/main.py` activates it:
+```python
+from app.integrations.calendar.registry import CALENDAR_TOOLS
+for tool_name, tool_func in CALENDAR_TOOLS.items():
+    mcp.register_tool(tool_name, tool_func)
+```
+
 ### `app/ui/web.py`
 A minimal `ThreadingHTTPServer` that:
 - Serves the static web app (`index.html`, `app.js`, `styles.css`)

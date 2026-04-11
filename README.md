@@ -68,16 +68,33 @@ G-Assistant is an intelligent email agent that connects your Gmail inbox to a lo
 gmailmcp/
 ├── app/
 │   ├── core/
-│   │   ├── config.py          # All settings and file paths
+│   │   ├── config.py          # All settings, paths, and OAuth scopes
+│   │   ├── llm_client.py      # LM Studio HTTP client
 │   │   ├── mcp.py             # MCP server — tool registration & dispatch
 │   │   └── orchestrator.py    # Agent brain — intent routing + LLM interaction
-│   ├── integrations/
-│   │   └── gmail/
-│   │       ├── core.py        # All Gmail API functions
-│   │       └── registry.py    # Tool name → function mapping
+│   │
+│   ├── integrations/          # One sub-package per Google service
+│   │   ├── gmail/             # ✅ Active
+│   │   │   ├── core.py        # All Gmail API functions
+│   │   │   ├── ai.py          # LLM-powered email analysis tools
+│   │   │   └── registry.py    # Tool name → function mapping
+│   │   ├── calendar/          # 🔜 Coming soon
+│   │   │   ├── core.py        # Calendar API wrapper (stub)
+│   │   │   └── registry.py    # CALENDAR_TOOLS dict (stub)
+│   │   ├── drive/             # 🔜 Coming soon
+│   │   │   ├── core.py        # Drive API wrapper (stub)
+│   │   │   └── registry.py    # DRIVE_TOOLS dict (stub)
+│   │   ├── docs/              # 🔜 Coming soon
+│   │   │   ├── core.py        # Docs API wrapper (stub)
+│   │   │   └── registry.py    # DOCS_TOOLS dict (stub)
+│   │   └── sheets/            # 🔜 Coming soon
+│   │       ├── core.py        # Sheets API wrapper (stub)
+│   │       └── registry.py    # SHEETS_TOOLS dict (stub)
+│   │
 │   ├── tools/
 │   │   ├── calculator.py      # Built-in calculator tool
 │   │   └── filesystem.py      # File read/list tools
+│   │
 │   ├── ui/
 │   │   ├── web.py             # Browser UI server (default)
 │   │   ├── desktop.py         # Tkinter desktop UI
@@ -85,9 +102,22 @@ gmailmcp/
 │   │       ├── index.html
 │   │       ├── assets/app.js
 │   │       └── assets/styles.css
-│   └── main.py                # Entry point
+│   │
+│   └── main.py                # Entry point — registers all integration tools
+│
 ├── credentials/               # OAuth credentials (gitignored)
+│   ├── credentials.json       # Google Cloud OAuth client secret
+│   └── token.json             # Saved access token (auto-generated on first run)
 ├── data/                      # Runtime data, uploads, downloads (gitignored)
+│   ├── uploads/               # Files uploaded via the UI for sending
+│   ├── downloads/             # Attachment downloads cache
+│   └── logs/                  # Audit logs and scheduled jobs
+├── docs/                      # Documentation
+│   ├── GMAIL_SETUP.md
+│   ├── LM_STUDIO_SETUP.md
+│   ├── CHATBOT_TESTING.md
+│   ├── ARCHITECTURE.md
+│   └── TROUBLESHOOTING.md
 ├── .env.example               # All environment variable options
 ├── pyproject.toml             # Dependencies
 └── test_all_tools.py          # Integration test suite

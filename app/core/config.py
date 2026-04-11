@@ -66,5 +66,26 @@ MAX_HISTORY_MSG_CHARS: int = int(os.getenv("MAX_HISTORY_MSG_CHARS", "1500"))
 WEB_HOST: str = os.getenv("WEB_HOST", "127.0.0.1")
 WEB_PORT: int = int(os.getenv("WEB_PORT", "8000"))
 
-# ── Gmail OAuth scopes ────────────────────────────────────────────────────────
+# ── OAuth scopes — per integration ───────────────────────────────────────────
+# Gmail (active)
 GMAIL_SCOPES: list[str] = ["https://www.googleapis.com/auth/gmail.modify"]
+
+# Google Calendar (coming soon — uncomment when integrating)
+# CALENDAR_SCOPES: list[str] = ["https://www.googleapis.com/auth/calendar"]
+
+# Google Drive (coming soon — uncomment when integrating)
+# DRIVE_SCOPES: list[str] = ["https://www.googleapis.com/auth/drive"]
+
+# Google Docs (coming soon — uncomment when integrating)
+# DOCS_SCOPES: list[str] = ["https://www.googleapis.com/auth/documents"]
+
+# Google Sheets (coming soon — uncomment when integrating)
+# SHEETS_SCOPES: list[str] = ["https://www.googleapis.com/auth/spreadsheets"]
+
+# ── Future token paths (one token file per integration if needed) ─────────────
+# TOKEN_FILE is shared for Gmail.  When adding Calendar / Drive / Docs / Sheets,
+# either reuse TOKEN_FILE (by combining scopes) or define per-service tokens:
+# CALENDAR_TOKEN_FILE: Path = CREDENTIALS_DIR / "token_calendar.json"
+# DRIVE_TOKEN_FILE: Path    = CREDENTIALS_DIR / "token_drive.json"
+# DOCS_TOKEN_FILE: Path     = CREDENTIALS_DIR / "token_docs.json"
+# SHEETS_TOKEN_FILE: Path   = CREDENTIALS_DIR / "token_sheets.json"

@@ -270,7 +270,9 @@ def _enforce_payload_limit(messages: list[dict[str, str]]) -> list[dict[str, str
                 kept.insert(0, trimmed)
             break
 
-    return system_msgs + kept + ([last] if other_msgs is not None else [])
+    # `last` is only defined when other_msgs was non-empty (see guard above)
+    tail = [last] if other_msgs else []
+    return system_msgs + kept + tail
 
 
 def _build_llm_messages(state: dict[str, Any], user_input: str) -> list[dict[str, str]]:
@@ -566,7 +568,39 @@ def _fmt_email_list(emails: list[dict[str, Any]]) -> str:
 def _format_result(tool_name: str, tool_result: dict[str, Any], state: dict[str, Any]) -> str:
     """Convert a raw MCPServer result dict to a human-readable string."""
     if not tool_result.get("success"):
-        return f"❌ Error: {tool_result.get('error', 'Unknown error')}"
+        raw_err = tool_result.get("error", "Unknown error")
+        # Classify common error types so the user gets actionable guidance
+        err_lower = str(raw_err).lower()
+        if any(kw in err_lower for kw in ("cannot reach google", "connection attempt failed",
+                                           "10060", "10061", "timed out", "name or service not known",
+                                           "network is unreachable", "connectionerror")):
+            return (
+                "🌐 **Network error — cannot reach Google's servers.**\n\n"
+                "Please check:\n"
+                "• Your internet connection is active\n"
+                "• No VPN or firewall is blocking `googleapis.com`\n"
+                "• Try opening https://gmail.com in your browser\n\n"
+                "Once your connection is restored, try the command again."
+            )
+        if any(kw in err_lower for kw in ("token", "expired", "revoked", "invalid_grant", "unauthorized", "401")):
+            return (
+                "🔑 **Gmail authentication error — your token may have expired.**\n\n"
+                "Fix: delete `credentials/token.json` and restart the server.\n"
+                "A browser window will open for you to re-authorize."
+            )
+        if any(kw in err_lower for kw in ("quota", "rate limit", "429", "daily limit")):
+            return (
+                "⏳ **Gmail API quota exceeded.**\n\n"
+                "You've hit Google's daily request limit. Wait a few minutes and try again.\n"
+                "If this happens often, consider reducing how frequently you fetch emails."
+            )
+        if any(kw in err_lower for kw in ("credentials.json not found", "credentials not found")):
+            return (
+                "📁 **Gmail credentials not found.**\n\n"
+                "Place your `credentials.json` file in the `credentials/` folder, then restart.\n"
+                "See `docs/GMAIL_SETUP.md` for the full setup guide."
+            )
+        return f"⚠️ **{raw_err}**"
 
     result = tool_result.get("result")
 
@@ -1712,9 +1746,24 @@ def _run_direct_route(user_input: str, mcp, state: dict[str, Any]) -> str | None
                     return _execute("remove_label", {"message_id": target_id, "label": rem_lbl2.group(1).strip()}, mcp, state)
                 # download attachment — always fetch fresh attachment list for real attachment_id
                 _is_dl = re.search(r"\bdownload\b.*\battachment\b|\battachment\b.*\bdownload\b|\bdownload\s+(?:it|this|the\s+file)\b|\bdownload\s+(?:the\s+)?attachment\b", lowered)
-                # get attachments (only if not a download request)
+                # get attachments (only if not a download request) — also cache + show download buttons
                 if not _is_dl and re.search(r"\b(get|show|list|view)\s+(?:the\s+)?attachments?\b|\battachments?\b", lowered):
-                    return _execute("get_attachments", {"message_id": target_id}, mcp, state)
+                    ar2 = mcp.execute_tool("get_attachments", {"message_id": target_id})
+                    atts2 = ar2.get("result", []) if ar2.get("success") else []
+                    if not atts2 or (atts2 and "info" in atts2[0]):
+                        return "No attachments found on that email."
+                    state["last_attachments"] = atts2
+                    state["last_attachment_msg_id"] = target_id
+                    lines2 = [f"**{len(atts2)} attachment(s) found:**\n"]
+                    btns2 = []
+                    for a2 in atts2:
+                        aid2 = a2.get("attachment_id", "")
+                        fn2 = a2.get("filename", "attachment")
+                        lines2.append(f"• **{fn2}**  [{a2.get('mimeType','')}]  size={a2.get('size','?')}")
+                        if aid2:
+                            mcp.execute_tool("download_attachment", {"message_id": target_id, "attachment_id": aid2, "filename": fn2})
+                            btns2.append(f"[DOWNLOAD_BUTTON|{fn2}|{aid2}]")
+                    return "\n".join(lines2 + btns2)
                 if _is_dl:
                     ar = mcp.execute_tool("get_attachments", {"message_id": target_id})
                     atts = ar.get("result", []) if ar.get("success") else []
@@ -1737,10 +1786,8 @@ def _run_direct_route(user_input: str, mcp, state: dict[str, Any]) -> str | None
                     if rel_m2:
                         n2, unit2 = int(rel_m2.group(1)), rel_m2.group(2)
                         delta2 = {"minute": 1, "hour": 60, "day": 1440}[unit2]
-                        from datetime import timedelta
                         rt = (now2 + timedelta(minutes=n2 * delta2)).strftime("%Y-%m-%d %H:%M")
                     else:
-                        from datetime import timedelta
                         rt = (now2 + timedelta(hours=1)).strftime("%Y-%m-%d %H:%M")
                     return _execute("set_email_reminder", {"message_id": target_id, "time": rt}, mcp, state)
                 # ── AI analysis on specific ordinal email ──
@@ -2012,7 +2059,22 @@ def _run_direct_route(user_input: str, mcp, state: dict[str, Any]) -> str | None
     if _is_attach_get and not _is_attach_download:
         mid_a, _ = _resolve_email_id_from_input(user_input, state)
         if mid_a:
-            return _execute("get_attachments", {"message_id": mid_a}, mcp, state)
+            ar3 = mcp.execute_tool("get_attachments", {"message_id": mid_a})
+            atts3 = ar3.get("result", []) if ar3.get("success") else []
+            if not atts3 or (atts3 and "info" in atts3[0]):
+                return "No attachments found on that email."
+            state["last_attachments"] = atts3
+            state["last_attachment_msg_id"] = mid_a
+            lines3 = [f"**{len(atts3)} attachment(s) found:**\n"]
+            btns3 = []
+            for a3 in atts3:
+                aid3 = a3.get("attachment_id", "")
+                fn3 = a3.get("filename", "attachment")
+                lines3.append(f"• **{fn3}**  [{a3.get('mimeType','')}]  size={a3.get('size','?')}")
+                if aid3:
+                    mcp.execute_tool("download_attachment", {"message_id": mid_a, "attachment_id": aid3, "filename": fn3})
+                    btns3.append(f"[DOWNLOAD_BUTTON|{fn3}|{aid3}]")
+            return "\n".join(lines3 + btns3)
 
     if _is_attach_download:
         mid_a, email_obj = _resolve_email_id_from_input(user_input, state)
@@ -2054,13 +2116,11 @@ def _run_direct_route(user_input: str, mcp, state: dict[str, Any]) -> str | None
             if rel_m:
                 n, unit = int(rel_m.group(1)), rel_m.group(2)
                 delta = {"minute": 1, "hour": 60, "day": 1440}[unit]
-                from datetime import timedelta
                 reminder_dt = now + timedelta(minutes=n * delta)
                 reminder_time = reminder_dt.strftime("%Y-%m-%d %H:%M")
             elif abs_m:
                 reminder_time = abs_m.group(1).replace("/", "-")
             else:
-                from datetime import timedelta
                 reminder_time = (now + timedelta(hours=1)).strftime("%Y-%m-%d %H:%M")
             return _execute("set_email_reminder", {"message_id": mid_a, "time": reminder_time}, mcp, state)
 
