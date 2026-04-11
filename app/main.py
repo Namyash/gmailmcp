@@ -25,9 +25,24 @@ def build_server() -> MCPServer:
     for tool_name, tool_func in GMAIL_TOOLS.items():
         mcp.register_tool(tool_name, tool_func)
 
-    # ── Future integrations: Calendar, Drive, Docs, Sheets … ──────────────
+    # ── Google Calendar (coming soon) ──────────────────────────────────────
     # from app.integrations.calendar.registry import CALENDAR_TOOLS
     # for tool_name, tool_func in CALENDAR_TOOLS.items():
+    #     mcp.register_tool(tool_name, tool_func)
+
+    # ── Google Drive (coming soon) ─────────────────────────────────────────
+    # from app.integrations.drive.registry import DRIVE_TOOLS
+    # for tool_name, tool_func in DRIVE_TOOLS.items():
+    #     mcp.register_tool(tool_name, tool_func)
+
+    # ── Google Docs (coming soon) ──────────────────────────────────────────
+    # from app.integrations.docs.registry import DOCS_TOOLS
+    # for tool_name, tool_func in DOCS_TOOLS.items():
+    #     mcp.register_tool(tool_name, tool_func)
+
+    # ── Google Sheets (coming soon) ────────────────────────────────────────
+    # from app.integrations.sheets.registry import SHEETS_TOOLS
+    # for tool_name, tool_func in SHEETS_TOOLS.items():
     #     mcp.register_tool(tool_name, tool_func)
 
     # Start the email scheduler watcher (picks up any pending jobs from store)

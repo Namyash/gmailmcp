@@ -1,9 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gmail MCP Agent</title>
+  <title>G-Assistant · Gmail MCP Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/styles.css">
 </head>
 <body>
@@ -11,109 +14,264 @@
 
     <!-- ── Sidebar ── -->
     <aside class="sidebar">
+      <!-- Brand -->
       <div class="brand-block">
-        <p class="eyebrow">Local AI Workspace</p>
-        <h1>Gmail MCP Agent</h1>
-        <p class="sidebar-copy">
-          Browse your inbox, inspect emails, upload files, and chat with your Gmail assistant.
-        </p>
+        <div class="brand-row">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2l0 12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6z"/>
+              <polyline points="2,6 12,13 22,6"/>
+            </svg>
+          </div>
+          <div>
+            <p class="eyebrow">Local AI Workspace</p>
+            <h1>G-Assistant</h1>
+          </div>
+          <button class="theme-toggle" id="themeToggle" title="Toggle dark/light mode" type="button">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/>
+              <line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+        </div>
+        <!-- Status + model -->
+        <div class="status-bar">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Ready</span>
+          <span class="status-sep">·</span>
+          <span class="unread-badge" id="unreadBadge" style="display:none"></span>
+        </div>
       </div>
 
       <div class="sidebar-scroll">
-        <div class="sidebar-card">
+
+        <!-- Inbox section -->
+        <div class="sidebar-section">
           <div class="section-head">
-            <p class="card-label">Inbox</p>
-            <button class="mini-button" id="refreshInboxButton" type="button">Refresh</button>
+            <span class="section-label">Inbox</span>
+            <div class="section-actions">
+              <button class="icon-btn" id="refreshInboxButton" title="Refresh inbox" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
+                  <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+                </svg>
+              </button>
+            </div>
           </div>
+
+          <!-- Filter tabs -->
+          <div class="filter-tabs" role="tablist">
+            <button class="tab active" data-filter="all" role="tab">All</button>
+            <button class="tab" data-filter="unread" role="tab">Unread</button>
+            <button class="tab" data-filter="starred" role="tab">Starred</button>
+          </div>
+
+          <!-- Search -->
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="search" id="inboxSearch" placeholder="Search emails…" autocomplete="off">
+          </div>
+
           <div class="inbox-list" id="inboxList">
-            <div class="empty-state">Loading inbox...</div>
+            <div class="empty-state">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2l0 12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6z"/>
+                <polyline points="2,6 12,13 22,6"/>
+              </svg>
+              Loading inbox…
+            </div>
           </div>
         </div>
 
-        <div class="sidebar-card">
-          <p class="card-label">Suggested prompts</p>
-          <button class="prompt-chip" data-prompt="read my emails">Read my emails</button>
-          <button class="prompt-chip" data-prompt="give me the latest email detail">Latest email detail</button>
-          <button class="prompt-chip" data-prompt="give me the summary of all emails from today">Summarize today</button>
-          <button class="prompt-chip" data-prompt="find me the last mail from ajio">Latest from AJIO</button>
-        </div>
-
-        <div class="sidebar-card">
-          <p class="card-label">Attachment Upload</p>
-          <label class="upload-label" for="fileInput">Choose a file</label>
-          <input type="file" id="fileInput" class="file-input">
-          <button class="upload-button" id="uploadButton" type="button">Upload File</button>
-          <p class="upload-status" id="uploadStatus">No file uploaded yet.</p>
-        </div>
-
-        <div class="sidebar-card">
-          <p class="card-label">Status</p>
-          <div class="status-row">
-            <span class="status-dot" id="statusDot"></span>
-            <span id="statusText">Ready</span>
+        <!-- Quick prompts -->
+        <div class="sidebar-section collapsible" id="promptsSection">
+          <div class="section-head" id="promptsToggle" role="button" tabindex="0">
+            <span class="section-label">Quick Prompts</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </div>
+          <div class="prompts-body">
+            <button class="prompt-chip" data-prompt="show my latest emails">📬 Latest emails</button>
+            <button class="prompt-chip" data-prompt="show unread emails">🔵 Unread emails</button>
+            <button class="prompt-chip" data-prompt="show emails from today">📅 Today's emails</button>
+            <button class="prompt-chip" data-prompt="show emails from last week">📆 Last week</button>
+            <button class="prompt-chip" data-prompt="summarize my inbox">✨ Summarize inbox</button>
+            <button class="prompt-chip" data-prompt="who emails me most?">📊 Top senders</button>
+            <button class="prompt-chip" data-prompt="show starred emails">⭐ Starred</button>
+            <button class="prompt-chip" data-prompt="email activity summary">📈 Activity summary</button>
           </div>
         </div>
+
+        <!-- Upload -->
+        <div class="sidebar-section collapsible" id="uploadSection">
+          <div class="section-head" id="uploadToggle" role="button" tabindex="0">
+            <span class="section-label">Attach &amp; Send</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </div>
+          <div class="upload-body">
+            <label class="upload-drop-zone" for="fileInput" id="dropZone">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/>
+                <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+              </svg>
+              <span id="dropZoneText">Click or drag a file here</span>
+            </label>
+            <input type="file" id="fileInput" class="file-input" aria-label="Choose file to upload">
+            <button class="upload-button" id="uploadButton" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/>
+                <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+              </svg>
+              Upload File
+            </button>
+            <p class="upload-status" id="uploadStatus"></p>
+          </div>
+        </div>
+
       </div>
     </aside>
 
     <!-- ── Workspace ── -->
     <main class="workspace-panel">
 
-      <!-- Email Drawer (slides in from right when an inbox item is clicked) -->
-      <div class="email-drawer" id="emailDrawer">
+      <!-- Email Drawer (slides in from right) -->
+      <div class="email-drawer" id="emailDrawer" role="complementary" aria-label="Email viewer">
         <section class="email-panel">
-          <header class="panel-header">
-            <div>
-              <p class="eyebrow">Selected Email</p>
-              <h2>Email Viewer</h2>
+          <header class="drawer-header">
+            <div class="drawer-title">
+              <p class="eyebrow">Email Viewer</p>
             </div>
-            <div style="display:flex;align-items:center;gap:8px;">
-              <button class="mini-button" id="useSenderButton" type="button" disabled>Use sender in chat</button>
-              <button class="drawer-close" id="closeDrawerButton" title="Close">&#x2715;</button>
+            <div class="drawer-actions">
+              <button class="icon-action-btn" id="replyBtn" title="Reply in chat" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/>
+                </svg>
+              </button>
+              <button class="icon-action-btn" id="forwardBtn" title="Forward in chat" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="15 17 20 12 15 7"/><path d="M4 18v-2a4 4 0 0 1 4-4h12"/>
+                </svg>
+              </button>
+              <button class="icon-action-btn" id="starBtn" title="Star email" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+              </button>
+              <button class="icon-action-btn" id="archiveBtn" title="Archive email" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/>
+                  <line x1="10" y1="12" x2="14" y2="12"/>
+                </svg>
+              </button>
+              <button class="icon-action-btn danger" id="trashBtn" title="Move to trash" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                  <path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+                </svg>
+              </button>
+              <button class="drawer-close" id="closeDrawerButton" title="Close">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+              </button>
             </div>
           </header>
           <div class="email-view" id="emailView">
             <div class="email-placeholder">
-              Select an email from the inbox to view the full message here.
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                <path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2l0 12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6z"/>
+                <polyline points="2,6 12,13 22,6"/>
+              </svg>
+              Select an email from the inbox to view it here.
             </div>
           </div>
         </section>
       </div>
 
-      <!-- Chat (fills full workspace) -->
+      <!-- Chat -->
       <section class="chat-panel">
         <header class="panel-header">
-          <div>
-            <p class="eyebrow">Chat Interface</p>
-            <h2>Talk to your Gmail agent</h2>
+          <div class="panel-title">
+            <div class="agent-avatar" aria-hidden="true">G</div>
+            <div>
+              <h2>G-Assistant</h2>
+              <p class="panel-subtitle">Gmail AI Agent · Powered by local LLM</p>
+            </div>
+          </div>
+          <div class="panel-actions">
+            <button class="icon-btn" id="clearChatBtn" title="Clear conversation" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+              </svg>
+            </button>
           </div>
         </header>
 
         <div class="chat-history" id="chatHistory">
           <article class="message agent">
-            <div class="message-meta">Agent</div>
-            <div class="message-body">
-              Welcome! Browse emails on the left, inspect them in the viewer, and ask me to summarize, reply, or send emails.
+            <div class="message-avatar" aria-hidden="true">G</div>
+            <div class="message-content">
+              <div class="message-meta-row">
+                <span class="message-sender">G-Assistant</span>
+                <span class="message-time" data-time="now"></span>
+              </div>
+              <div class="message-body">
+                👋 Welcome to <strong>G-Assistant</strong>! I'm your local AI email agent.<br><br>
+                Browse your inbox on the left, click an email to inspect it, then ask me anything — summarize, reply, classify, translate, and more.<br><br>
+                <em>All processing happens locally. Your data never leaves your machine.</em>
+              </div>
             </div>
           </article>
         </div>
 
-        <form class="composer" id="composerForm">
-          <div class="composer-inner">
-            <textarea
-              id="messageInput"
-              name="message"
-              placeholder="Message your Gmail agent..."
-              rows="1"
-            ></textarea>
-            <button type="submit" id="sendButton" title="Send message"></button>
+        <div class="composer">
+          <div class="upload-indicator" id="uploadIndicator" style="display:none">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+            </svg>
+            <span id="uploadIndicatorName"></span>
+            <button type="button" id="clearUploadBtn" title="Remove file">×</button>
           </div>
-          <p class="composer-hint">Enter to send &nbsp;·&nbsp; Shift+Enter for new line</p>
-        </form>
+          <form class="composer-form" id="composerForm">
+            <div class="composer-inner">
+              <textarea
+                id="messageInput"
+                name="message"
+                placeholder="Ask G-Assistant anything about your emails…"
+                rows="1"
+                autocomplete="off"
+                spellcheck="true"
+              ></textarea>
+              <button type="submit" id="sendButton" title="Send (Enter)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                </svg>
+              </button>
+            </div>
+            <p class="composer-hint">
+              <kbd>Enter</kbd> to send &nbsp;·&nbsp; <kbd>Shift+Enter</kbd> new line
+            </p>
+          </form>
+        </div>
       </section>
 
     </main>
   </div>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
   <script src="/assets/app.js"></script>
 </body>

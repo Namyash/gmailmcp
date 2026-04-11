@@ -183,7 +183,14 @@ def gmail_call(api_callable, retries: int = 3, backoff: float = 1.5):
             last_error = exc
             if attempt < retries - 1:
                 time.sleep(backoff * (attempt + 1))
-    raise RuntimeError(f"Gmail connection error after {retries} attempts: {last_error}") from last_error
+    # Friendly network error — raw WinError codes are not useful to the user
+    raise RuntimeError(
+        "Cannot reach Google's servers. "
+        "Please check: (1) your internet connection is active, "
+        "(2) no VPN/firewall is blocking googleapis.com, "
+        "(3) your system clock is correct (OAuth requires accurate time). "
+        f"Technical detail: {last_error}"
+    ) from last_error
 
 
 # ─── Parsing helpers ──────────────────────────────────────────────────────────
@@ -538,8 +545,8 @@ def update_draft(draft_id: str, body: str) -> dict[str, str]:
     )
     meta = normalize_email(existing.get("message", {}))
     to = meta.get("to", "") or ""
-    if not to and not validate_email_address(to):
-        to = ""  # will be kept blank but won't crash
+    if to and not validate_email_address(to):
+        to = ""  # invalid address — clear so it doesn't cause a send failure
     raw = build_raw_message(
         to=to,
         subject=meta.get("subject", ""),
