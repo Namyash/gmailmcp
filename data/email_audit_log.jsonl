@@ -242,3 +242,1229 @@
 {"timestamp": "2026-04-10T00:47:25", "action": "get_email_by_id:19d7326140e18992"}
 {"timestamp": "2026-04-10T00:47:27", "action": "get_email_by_id:19d7323828e9c1bc"}
 {"timestamp": "2026-04-10T00:47:56", "action": "get_emails:20"}
+{"timestamp": "2026-04-10T11:00:52", "action": "send_email:diyabhavsar30@gmail.com:hello"}
+{"timestamp": "2026-04-10T11:00:59", "action": "get_emails:20"}
+{"timestamp": "2026-04-10T11:01:11", "action": "get_email_by_id:19d75de19c44c600"}
+{"timestamp": "2026-04-10T11:01:14", "action": "get_emails:20"}
+{"timestamp": "2026-04-10T11:03:13", "action": "get_emails:20"}
+{"timestamp": "2026-04-10T11:03:30", "action": "get_emails:20"}
+{"timestamp": "2026-04-10T11:03:51", "action": "get_emails:20"}
+{"timestamp": "2026-04-10T11:04:03", "action": "get_emails:20"}
+{"timestamp": "2026-04-10T11:04:16", "action": "get_emails:20"}
+{"timestamp": "2026-04-10T11:04:57", "action": "get_emails:20"}
+{"timestamp": "2026-04-10T11:05:10", "action": "get_emails:20"}
+{"timestamp": "2026-04-10T11:05:24", "action": "get_emails:20"}
+{"timestamp": "2026-04-10T11:06:06", "action": "get_emails:20"}
+{"timestamp": "2026-04-10T13:34:08", "action": "get_emails:20"}
+{"timestamp": "2026-04-10T13:34:20", "action": "get_emails:20"}
+{"timestamp": "2026-04-10T13:34:47", "action": "get_emails:20"}
+{"timestamp": "2026-04-10T13:35:04", "action": "get_emails:20"}
+{"timestamp": "2026-04-10T13:35:06", "action": "send_email:diyabhavsar30@gmail.com:Leave Application Request"}
+{"timestamp": "2026-04-10T13:35:19", "action": "get_emails:20"}
+{"timestamp": "2026-04-10T13:35:31", "action": "get_email_by_id:19d766c54869c6b8"}
+{"timestamp": "2026-04-10T13:36:52", "action": "get_email_by_id:19d766c56fee63c5"}
+{"timestamp": "2026-04-10T22:24:51", "action": "get_emails:20"}
+{"timestamp": "2026-04-10T22:25:05", "action": "get_emails:20"}
+{"timestamp": "2026-04-10T22:25:57", "action": "get_emails:20"}
+{"timestamp": "2026-04-10T22:26:09", "action": "get_emails:20"}
+{"timestamp": "2026-04-10T22:26:23", "action": "send_email:namya.vishal.shah.campus@gmail.com:Inquiry Regarding Paid Leave Request"}
+{"timestamp": "2026-04-10T22:26:34", "action": "get_emails:20"}
+{"timestamp": "2026-04-10T22:35:16", "action": "get_emails:1"}
+{"timestamp": "2026-04-10T22:35:20", "action": "get_emails:3"}
+{"timestamp": "2026-04-10T22:35:24", "action": "get_emails:5"}
+{"timestamp": "2026-04-10T22:35:30", "action": "get_emails:10"}
+{"timestamp": "2026-04-10T22:35:33", "action": "get_emails:5"}
+{"timestamp": "2026-04-10T22:35:42", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T22:35:52", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T22:36:02", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T22:36:11", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T22:36:21", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T22:36:30", "action": "get_starred_emails"}
+{"timestamp": "2026-04-10T22:36:40", "action": "get_starred_emails"}
+{"timestamp": "2026-04-10T22:36:50", "action": "get_starred_emails"}
+{"timestamp": "2026-04-10T22:36:58", "action": "get_starred_emails"}
+{"timestamp": "2026-04-10T22:37:08", "action": "get_starred_emails"}
+{"timestamp": "2026-04-10T22:37:19", "action": "search_emails:meeting"}
+{"timestamp": "2026-04-10T22:37:28", "action": "search_emails:from:noreply@github.com"}
+{"timestamp": "2026-04-10T22:37:37", "action": "search_emails:subject:invoice"}
+{"timestamp": "2026-04-10T22:37:47", "action": "search_emails:is:unread"}
+{"timestamp": "2026-04-10T22:37:56", "action": "search_emails:after:2024/01/01"}
+{"timestamp": "2026-04-10T22:38:04", "action": "search_emails:from:noreply@google.com"}
+{"timestamp": "2026-04-10T22:38:12", "action": "search_emails:from:noreply@github.com"}
+{"timestamp": "2026-04-10T22:38:13", "action": "search_emails:from:alice@example.com"}
+{"timestamp": "2026-04-10T22:38:13", "action": "search_emails:from:no-reply@example.com"}
+{"timestamp": "2026-04-10T22:38:14", "action": "search_emails:from:info@company.com"}
+{"timestamp": "2026-04-10T22:38:24", "action": "get_emails_by_label:INBOX"}
+{"timestamp": "2026-04-10T22:38:34", "action": "get_emails_by_label:UNREAD"}
+{"timestamp": "2026-04-10T22:38:44", "action": "get_emails_by_label:STARRED"}
+{"timestamp": "2026-04-10T22:38:52", "action": "get_emails_by_label:SENT"}
+{"timestamp": "2026-04-10T22:39:04", "action": "get_emails_by_label:IMPORTANT"}
+{"timestamp": "2026-04-10T22:39:13", "action": "search_emails:after:2024/05/25 before:2024/06/01"}
+{"timestamp": "2026-04-10T22:39:23", "action": "search_emails:after:2024/05/01 before:2024/06/01"}
+{"timestamp": "2026-04-10T22:39:32", "action": "search_emails:after:2024/06/01 before:2024/06/30"}
+{"timestamp": "2026-04-10T22:39:41", "action": "search_emails:after:2024/04/01 before:2024/04/07"}
+{"timestamp": "2026-04-10T22:39:51", "action": "search_emails:after:2024/01/01 before:2024/12/31"}
+{"timestamp": "2026-04-10T22:40:03", "action": "draft_email:test@example.com:Test Draft 1"}
+{"timestamp": "2026-04-10T22:40:04", "action": "draft_email:alice@example.com:Meeting notes"}
+{"timestamp": "2026-04-10T22:40:05", "action": "draft_email:boss@company.com:Weekly update"}
+{"timestamp": "2026-04-10T22:40:06", "action": "draft_email:friend@gmail.com:Quick note"}
+{"timestamp": "2026-04-10T22:40:07", "action": "draft_email:team@company.com:Reminder: deadline Friday"}
+{"timestamp": "2026-04-10T22:40:08", "action": "send_email:test@example.com:Test Send 1"}
+{"timestamp": "2026-04-10T22:40:09", "action": "send_email:test@example.com:Test Send 2"}
+{"timestamp": "2026-04-10T22:40:10", "action": "send_email:test@example.com:Hi"}
+{"timestamp": "2026-04-10T22:40:11", "action": "send_email:test@example.com:Formal Notice"}
+{"timestamp": "2026-04-10T22:40:12", "action": "send_email:test@example.com:Unicode test \u2713"}
+{"timestamp": "2026-04-10T22:40:43", "action": "get_emails:1"}
+{"timestamp": "2026-04-10T22:40:45", "action": "list_labels"}
+{"timestamp": "2026-04-10T22:40:45", "action": "get_emails:3"}
+{"timestamp": "2026-04-10T22:40:45", "action": "list_labels"}
+{"timestamp": "2026-04-10T22:40:46", "action": "list_labels"}
+{"timestamp": "2026-04-10T22:40:47", "action": "list_labels"}
+{"timestamp": "2026-04-10T22:40:47", "action": "list_labels"}
+{"timestamp": "2026-04-10T22:40:48", "action": "create_label:TestLabelA"}
+{"timestamp": "2026-04-10T22:40:48", "action": "get_emails:5"}
+{"timestamp": "2026-04-10T22:40:48", "action": "create_label:TestLabelB"}
+{"timestamp": "2026-04-10T22:40:49", "action": "create_label:TestLabelC"}
+{"timestamp": "2026-04-10T22:40:50", "action": "create_label:TestLabelD"}
+{"timestamp": "2026-04-10T22:40:51", "action": "create_label:TestLabelE"}
+{"timestamp": "2026-04-10T22:40:55", "action": "get_emails:10"}
+{"timestamp": "2026-04-10T22:40:58", "action": "get_emails:5"}
+{"timestamp": "2026-04-10T22:41:07", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T22:41:16", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T22:41:25", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T22:41:35", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T22:41:44", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T22:41:54", "action": "get_starred_emails"}
+{"timestamp": "2026-04-10T22:42:04", "action": "get_starred_emails"}
+{"timestamp": "2026-04-10T22:42:13", "action": "get_starred_emails"}
+{"timestamp": "2026-04-10T22:42:21", "action": "get_starred_emails"}
+{"timestamp": "2026-04-10T22:42:31", "action": "get_starred_emails"}
+{"timestamp": "2026-04-10T22:42:40", "action": "search_emails:meeting"}
+{"timestamp": "2026-04-10T22:42:43", "action": "set_email_reminder:FAKE_MSG_001:2024-12-01 09:00"}
+{"timestamp": "2026-04-10T22:42:43", "action": "set_email_reminder:FAKE_MSG_002:2024-12-02 10:00"}
+{"timestamp": "2026-04-10T22:42:43", "action": "set_email_reminder:FAKE_MSG_003:2024-12-03 11:00"}
+{"timestamp": "2026-04-10T22:42:43", "action": "set_email_reminder:FAKE_MSG_004:2024-12-04 14:00"}
+{"timestamp": "2026-04-10T22:42:43", "action": "set_email_reminder:FAKE_MSG_005:2024-12-05 16:00"}
+{"timestamp": "2026-04-10T22:42:49", "action": "search_emails:from:noreply@github.com"}
+{"timestamp": "2026-04-10T22:42:58", "action": "search_emails:subject:invoice"}
+{"timestamp": "2026-04-10T22:43:07", "action": "search_emails:is:unread"}
+{"timestamp": "2026-04-10T22:43:15", "action": "search_emails:after:2024/01/01"}
+{"timestamp": "2026-04-10T22:43:23", "action": "search_emails:from:noreply@google.com"}
+{"timestamp": "2026-04-10T22:43:31", "action": "search_emails:from:noreply@github.com"}
+{"timestamp": "2026-04-10T22:43:32", "action": "search_emails:from:alice@example.com"}
+{"timestamp": "2026-04-10T22:43:32", "action": "search_emails:from:no-reply@example.com"}
+{"timestamp": "2026-04-10T22:43:33", "action": "search_emails:from:info@company.com"}
+{"timestamp": "2026-04-10T22:43:44", "action": "get_emails_by_label:INBOX"}
+{"timestamp": "2026-04-10T22:43:53", "action": "get_emails_by_label:UNREAD"}
+{"timestamp": "2026-04-10T22:44:03", "action": "get_emails_by_label:STARRED"}
+{"timestamp": "2026-04-10T22:44:11", "action": "get_emails_by_label:SENT"}
+{"timestamp": "2026-04-10T22:44:22", "action": "get_emails_by_label:IMPORTANT"}
+{"timestamp": "2026-04-10T22:44:27", "action": "get_emails:1"}
+{"timestamp": "2026-04-10T22:44:32", "action": "search_emails:after:2024/05/25 before:2024/06/01"}
+{"timestamp": "2026-04-10T22:44:34", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T22:44:39", "action": "get_emails:20"}
+{"timestamp": "2026-04-10T22:44:43", "action": "get_email_by_id:19d786247e9872fb"}
+{"timestamp": "2026-04-10T22:44:43", "action": "search_emails:after:2024/05/01 before:2024/06/01"}
+{"timestamp": "2026-04-10T22:44:44", "action": "reply_email:19d786247e9872fb:propeers.parikh@gmail.com"}
+{"timestamp": "2026-04-10T22:44:52", "action": "search_emails:after:2024/06/01 before:2024/06/30"}
+{"timestamp": "2026-04-10T22:44:55", "action": "get_emails:20"}
+{"timestamp": "2026-04-10T22:45:01", "action": "search_emails:after:2024/04/01 before:2024/04/07"}
+{"timestamp": "2026-04-10T22:45:11", "action": "search_emails:after:2024/01/01 before:2024/12/31"}
+{"timestamp": "2026-04-10T22:45:25", "action": "draft_email:test@example.com:Test Draft 1"}
+{"timestamp": "2026-04-10T22:45:26", "action": "draft_email:alice@example.com:Meeting notes"}
+{"timestamp": "2026-04-10T22:45:27", "action": "draft_email:boss@company.com:Weekly update"}
+{"timestamp": "2026-04-10T22:45:27", "action": "draft_email:friend@gmail.com:Quick note"}
+{"timestamp": "2026-04-10T22:45:28", "action": "draft_email:team@company.com:Reminder: deadline Friday"}
+{"timestamp": "2026-04-10T22:45:29", "action": "send_email:test@example.com:Test Send 1"}
+{"timestamp": "2026-04-10T22:45:30", "action": "send_email:test@example.com:Test Send 2"}
+{"timestamp": "2026-04-10T22:45:31", "action": "send_email:test@example.com:Hi"}
+{"timestamp": "2026-04-10T22:45:32", "action": "send_email:test@example.com:Formal Notice"}
+{"timestamp": "2026-04-10T22:45:33", "action": "send_email:test@example.com:Unicode test \u2713"}
+{"timestamp": "2026-04-10T22:46:00", "action": "auto_label_emails"}
+{"timestamp": "2026-04-10T22:46:05", "action": "list_labels"}
+{"timestamp": "2026-04-10T22:46:06", "action": "list_labels"}
+{"timestamp": "2026-04-10T22:46:07", "action": "list_labels"}
+{"timestamp": "2026-04-10T22:46:07", "action": "list_labels"}
+{"timestamp": "2026-04-10T22:46:09", "action": "list_labels"}
+{"timestamp": "2026-04-10T22:46:09", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T22:46:12", "action": "get_emails:20"}
+{"timestamp": "2026-04-10T22:47:09", "action": "auto_label_emails"}
+{"timestamp": "2026-04-10T22:47:15", "action": "get_emails:20"}
+{"timestamp": "2026-04-10T22:47:18", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T22:48:10", "action": "set_email_reminder:FAKE_MSG_001:2024-12-01 09:00"}
+{"timestamp": "2026-04-10T22:48:10", "action": "set_email_reminder:FAKE_MSG_002:2024-12-02 10:00"}
+{"timestamp": "2026-04-10T22:48:10", "action": "set_email_reminder:FAKE_MSG_003:2024-12-03 11:00"}
+{"timestamp": "2026-04-10T22:48:10", "action": "set_email_reminder:FAKE_MSG_004:2024-12-04 14:00"}
+{"timestamp": "2026-04-10T22:48:10", "action": "set_email_reminder:FAKE_MSG_005:2024-12-05 16:00"}
+{"timestamp": "2026-04-10T22:48:19", "action": "auto_label_emails"}
+{"timestamp": "2026-04-10T22:48:27", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T22:48:31", "action": "get_emails:20"}
+{"timestamp": "2026-04-10T22:48:53", "action": "send_email:namya.vishal.shah.campus@gmail.com:Inquiry Regarding Paid Leave Request"}
+{"timestamp": "2026-04-10T22:49:04", "action": "get_emails:20"}
+{"timestamp": "2026-04-10T22:49:24", "action": "auto_label_emails"}
+{"timestamp": "2026-04-10T22:49:34", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T22:50:23", "action": "auto_label_emails"}
+{"timestamp": "2026-04-10T22:50:33", "action": "search_emails:category:promotions in:inbox"}
+{"timestamp": "2026-04-10T22:50:34", "action": "archive_email:19d7859781a409eb"}
+{"timestamp": "2026-04-10T22:50:35", "action": "archive_email:19d7857428883d92"}
+{"timestamp": "2026-04-10T22:50:36", "action": "archive_email:19d77eed4409950c"}
+{"timestamp": "2026-04-10T22:50:37", "action": "archive_email:19d778c025b41a80"}
+{"timestamp": "2026-04-10T22:50:38", "action": "archive_email:19d7775c7380c327"}
+{"timestamp": "2026-04-10T22:50:39", "action": "archive_email:19d775aac251ff64"}
+{"timestamp": "2026-04-10T22:50:39", "action": "archive_email:19d774453f4e9a6d"}
+{"timestamp": "2026-04-10T22:50:41", "action": "archive_email:19d771c9216188c1"}
+{"timestamp": "2026-04-10T22:50:41", "action": "archive_email:19d771c6891c7b33"}
+{"timestamp": "2026-04-10T22:50:42", "action": "archive_email:19d7709300fd5b4d"}
+{"timestamp": "2026-04-10T22:50:43", "action": "archive_email:19d76f63a7ce67b1"}
+{"timestamp": "2026-04-10T22:50:44", "action": "archive_email:19d76c12de1dd950"}
+{"timestamp": "2026-04-10T22:50:45", "action": "archive_email:19d75b928017d0d0"}
+{"timestamp": "2026-04-10T22:50:46", "action": "archive_email:19d7591c707c65f7"}
+{"timestamp": "2026-04-10T22:50:47", "action": "archive_email:19d7580652bfde89"}
+{"timestamp": "2026-04-10T22:50:47", "action": "auto_archive_promotions:count=15"}
+{"timestamp": "2026-04-10T22:50:56", "action": "search_emails:category:promotions in:inbox"}
+{"timestamp": "2026-04-10T22:50:57", "action": "archive_email:19d74ead6168eb6b"}
+{"timestamp": "2026-04-10T22:50:58", "action": "archive_email:19d7378fda249d31"}
+{"timestamp": "2026-04-10T22:50:59", "action": "archive_email:19d7349e5e86e90f"}
+{"timestamp": "2026-04-10T22:50:59", "action": "archive_email:19d731f27a5dc70d"}
+{"timestamp": "2026-04-10T22:51:00", "action": "archive_email:19d7294893262cf5"}
+{"timestamp": "2026-04-10T22:51:01", "action": "archive_email:19d7187de9b2db14"}
+{"timestamp": "2026-04-10T22:51:02", "action": "archive_email:19d717d25651b9d2"}
+{"timestamp": "2026-04-10T22:51:03", "action": "archive_email:19d717921a24d83d"}
+{"timestamp": "2026-04-10T22:51:04", "action": "archive_email:19d70ce21cf8a3c8"}
+{"timestamp": "2026-04-10T22:51:05", "action": "archive_email:19d709edeb948bb2"}
+{"timestamp": "2026-04-10T22:51:06", "action": "archive_email:19d708b8a61d2602"}
+{"timestamp": "2026-04-10T22:51:07", "action": "archive_email:19d706e6837bcaf3"}
+{"timestamp": "2026-04-10T22:51:08", "action": "archive_email:19d6fdf8f3bb6adb"}
+{"timestamp": "2026-04-10T22:51:08", "action": "archive_email:19d6f1e4e48f39de"}
+{"timestamp": "2026-04-10T22:51:09", "action": "archive_email:19d6dde8c58b1c5e"}
+{"timestamp": "2026-04-10T22:51:09", "action": "auto_archive_promotions:count=15"}
+{"timestamp": "2026-04-10T22:51:19", "action": "search_emails:category:promotions in:inbox"}
+{"timestamp": "2026-04-10T22:51:20", "action": "archive_email:19d6dbcfc0f63555"}
+{"timestamp": "2026-04-10T22:51:21", "action": "archive_email:19d6d84a75d19608"}
+{"timestamp": "2026-04-10T22:51:22", "action": "archive_email:19d6d410cbaccf2e"}
+{"timestamp": "2026-04-10T22:51:23", "action": "archive_email:19d6d07ea98b83f3"}
+{"timestamp": "2026-04-10T22:51:24", "action": "archive_email:19d6c8095fa98d33"}
+{"timestamp": "2026-04-10T22:51:25", "action": "archive_email:19d6bcd6442beab5"}
+{"timestamp": "2026-04-10T22:51:25", "action": "archive_email:19d6b69633c2b202"}
+{"timestamp": "2026-04-10T22:51:26", "action": "archive_email:19d6b5f420b2acec"}
+{"timestamp": "2026-04-10T22:51:27", "action": "archive_email:19d6b3b7fcee03d7"}
+{"timestamp": "2026-04-10T22:51:28", "action": "archive_email:19d6b3375defb4bc"}
+{"timestamp": "2026-04-10T22:51:29", "action": "archive_email:19d692d6a5c9ea4e"}
+{"timestamp": "2026-04-10T22:51:30", "action": "archive_email:19d68536356b2dde"}
+{"timestamp": "2026-04-10T22:51:31", "action": "archive_email:19d67b9e98585987"}
+{"timestamp": "2026-04-10T22:51:32", "action": "archive_email:19d67a9e3422008d"}
+{"timestamp": "2026-04-10T22:51:33", "action": "archive_email:19d673344a1316b0"}
+{"timestamp": "2026-04-10T22:51:33", "action": "auto_archive_promotions:count=15"}
+{"timestamp": "2026-04-10T22:51:42", "action": "search_emails:category:promotions in:inbox"}
+{"timestamp": "2026-04-10T22:51:43", "action": "archive_email:19d672c8622aa841"}
+{"timestamp": "2026-04-10T22:51:43", "action": "archive_email:19d6725a0744522d"}
+{"timestamp": "2026-04-10T22:51:44", "action": "archive_email:19d6703ce8b7a18c"}
+{"timestamp": "2026-04-10T22:51:46", "action": "archive_email:19d66a95afe59640"}
+{"timestamp": "2026-04-10T22:51:46", "action": "archive_email:19d6642effc12a3e"}
+{"timestamp": "2026-04-10T22:51:48", "action": "archive_email:19d660d550ef2f5b"}
+{"timestamp": "2026-04-10T22:51:49", "action": "archive_email:19d6602b5a06ffdf"}
+{"timestamp": "2026-04-10T22:51:50", "action": "archive_email:19d63c9263375e3f"}
+{"timestamp": "2026-04-10T22:51:51", "action": "archive_email:19d63b29098d96bd"}
+{"timestamp": "2026-04-10T22:51:52", "action": "archive_email:19d63a655ab8f776"}
+{"timestamp": "2026-04-10T22:51:53", "action": "archive_email:19d638848c51a68e"}
+{"timestamp": "2026-04-10T22:51:53", "action": "archive_email:19d6370ef2fbe405"}
+{"timestamp": "2026-04-10T22:51:54", "action": "archive_email:19d636b616db24f5"}
+{"timestamp": "2026-04-10T22:51:55", "action": "archive_email:19d6335b0b47f570"}
+{"timestamp": "2026-04-10T22:51:56", "action": "archive_email:19d6328a65975006"}
+{"timestamp": "2026-04-10T22:51:56", "action": "auto_archive_promotions:count=15"}
+{"timestamp": "2026-04-10T22:52:06", "action": "search_emails:category:promotions in:inbox"}
+{"timestamp": "2026-04-10T22:52:07", "action": "archive_email:19d62effb0dc7e06"}
+{"timestamp": "2026-04-10T22:52:08", "action": "archive_email:19d62bf275a8109c"}
+{"timestamp": "2026-04-10T22:52:09", "action": "archive_email:19d62799eeb33190"}
+{"timestamp": "2026-04-10T22:52:10", "action": "archive_email:19d626290ef7922f"}
+{"timestamp": "2026-04-10T22:52:11", "action": "archive_email:19d622cb564da117"}
+{"timestamp": "2026-04-10T22:52:12", "action": "archive_email:19d621d94a2faf71"}
+{"timestamp": "2026-04-10T22:52:12", "action": "archive_email:19d61847550e6c93"}
+{"timestamp": "2026-04-10T22:52:13", "action": "archive_email:19d616c812f2312f"}
+{"timestamp": "2026-04-10T22:52:14", "action": "archive_email:19d6156f8d204299"}
+{"timestamp": "2026-04-10T22:52:15", "action": "archive_email:19d611f492431948"}
+{"timestamp": "2026-04-10T22:52:16", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T22:52:16", "action": "archive_email:19d611e0f788fb28"}
+{"timestamp": "2026-04-10T22:52:17", "action": "archive_email:19d60e6f09832003"}
+{"timestamp": "2026-04-10T22:52:18", "action": "archive_email:19d60e048d064c52"}
+{"timestamp": "2026-04-10T22:52:19", "action": "archive_email:19d60a791d975dbe"}
+{"timestamp": "2026-04-10T22:52:20", "action": "archive_email:19d5eb5278dbf87c"}
+{"timestamp": "2026-04-10T22:52:20", "action": "auto_archive_promotions:count=15"}
+{"timestamp": "2026-04-10T22:52:29", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T22:53:44", "action": "auto_label_emails"}
+{"timestamp": "2026-04-10T22:53:54", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T22:55:24", "action": "auto_label_emails"}
+{"timestamp": "2026-04-10T22:55:44", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T22:57:05", "action": "auto_label_emails"}
+{"timestamp": "2026-04-10T22:57:09", "action": "auto_reply_rules:count=3"}
+{"timestamp": "2026-04-10T22:57:14", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T22:57:18", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T22:58:24", "action": "auto_label_emails"}
+{"timestamp": "2026-04-10T22:58:34", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T22:59:30", "action": "auto_label_emails"}
+{"timestamp": "2026-04-10T22:59:39", "action": "search_emails:category:promotions in:inbox"}
+{"timestamp": "2026-04-10T22:59:40", "action": "archive_email:19d5e825dc423e29"}
+{"timestamp": "2026-04-10T22:59:41", "action": "archive_email:19d5e50e930ca2e0"}
+{"timestamp": "2026-04-10T22:59:42", "action": "archive_email:19d5dc5a154e68fa"}
+{"timestamp": "2026-04-10T22:59:43", "action": "archive_email:19d5dac1817ce834"}
+{"timestamp": "2026-04-10T22:59:44", "action": "archive_email:19d5cdc570016cda"}
+{"timestamp": "2026-04-10T22:59:45", "action": "archive_email:19d5bca38ea0800c"}
+{"timestamp": "2026-04-10T22:59:45", "action": "archive_email:19d58d4a8cdd7991"}
+{"timestamp": "2026-04-10T22:59:46", "action": "archive_email:19d58d2c0bf5f30b"}
+{"timestamp": "2026-04-10T22:59:47", "action": "archive_email:19d58cae0e87429f"}
+{"timestamp": "2026-04-10T22:59:48", "action": "archive_email:19d57db420515819"}
+{"timestamp": "2026-04-10T22:59:49", "action": "archive_email:19d5738c0d5c7651"}
+{"timestamp": "2026-04-10T22:59:50", "action": "archive_email:19d570f9a09dc8b8"}
+{"timestamp": "2026-04-10T22:59:51", "action": "archive_email:19d5709f4130853a"}
+{"timestamp": "2026-04-10T22:59:51", "action": "archive_email:19d569a0252f664d"}
+{"timestamp": "2026-04-10T22:59:52", "action": "archive_email:19d5691fa04c5ac2"}
+{"timestamp": "2026-04-10T22:59:52", "action": "auto_archive_promotions:count=15"}
+{"timestamp": "2026-04-10T22:59:57", "action": "auto_reply_rules:count=4"}
+{"timestamp": "2026-04-10T23:00:02", "action": "search_emails:category:promotions in:inbox"}
+{"timestamp": "2026-04-10T23:00:03", "action": "archive_email:19d5465e0d742ca7"}
+{"timestamp": "2026-04-10T23:00:04", "action": "archive_email:19d534f648677834"}
+{"timestamp": "2026-04-10T23:00:05", "action": "archive_email:19d5334d7493ce39"}
+{"timestamp": "2026-04-10T23:00:05", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T23:00:06", "action": "archive_email:19d529f56fd4eb0b"}
+{"timestamp": "2026-04-10T23:00:06", "action": "archive_email:19d5223805fe11fc"}
+{"timestamp": "2026-04-10T23:00:07", "action": "archive_email:19d521057ccd8fab"}
+{"timestamp": "2026-04-10T23:00:08", "action": "archive_email:19d51c452f9bfa3a"}
+{"timestamp": "2026-04-10T23:00:09", "action": "archive_email:19d51a9153e492fb"}
+{"timestamp": "2026-04-10T23:00:10", "action": "archive_email:19d50873cac9017a"}
+{"timestamp": "2026-04-10T23:00:11", "action": "archive_email:19d506f8865e24fd"}
+{"timestamp": "2026-04-10T23:00:12", "action": "archive_email:19d50302ee6509e4"}
+{"timestamp": "2026-04-10T23:00:13", "action": "archive_email:19d4ffd66ba5909b"}
+{"timestamp": "2026-04-10T23:00:13", "action": "archive_email:19d4f01731359f53"}
+{"timestamp": "2026-04-10T23:00:14", "action": "archive_email:19d4eb7620ecb78d"}
+{"timestamp": "2026-04-10T23:00:15", "action": "archive_email:19d4e66c4b6815de"}
+{"timestamp": "2026-04-10T23:00:15", "action": "auto_archive_promotions:count=15"}
+{"timestamp": "2026-04-10T23:00:25", "action": "search_emails:category:promotions in:inbox"}
+{"timestamp": "2026-04-10T23:00:26", "action": "archive_email:19d4e3024eed8484"}
+{"timestamp": "2026-04-10T23:00:27", "action": "archive_email:19d4e1334e855f63"}
+{"timestamp": "2026-04-10T23:00:27", "action": "archive_email:19d4e01811800b45"}
+{"timestamp": "2026-04-10T23:00:28", "action": "archive_email:19d4dc88f27013c4"}
+{"timestamp": "2026-04-10T23:00:29", "action": "archive_email:19d4dbab85e72cde"}
+{"timestamp": "2026-04-10T23:00:30", "action": "archive_email:19d4d8c4845dc8d7"}
+{"timestamp": "2026-04-10T23:00:31", "action": "archive_email:19d4d06b9446f433"}
+{"timestamp": "2026-04-10T23:00:32", "action": "archive_email:19d4ceb021333dbd"}
+{"timestamp": "2026-04-10T23:00:33", "action": "archive_email:19d4ce5785cbde32"}
+{"timestamp": "2026-04-10T23:00:34", "action": "archive_email:19d4c82a4664ba6a"}
+{"timestamp": "2026-04-10T23:00:34", "action": "archive_email:19d4c54b84d7de7d"}
+{"timestamp": "2026-04-10T23:00:35", "action": "archive_email:19d4a6e709fcea31"}
+{"timestamp": "2026-04-10T23:00:36", "action": "archive_email:19d49ef38dac2532"}
+{"timestamp": "2026-04-10T23:00:37", "action": "archive_email:19d49ce498b03ffc"}
+{"timestamp": "2026-04-10T23:00:38", "action": "archive_email:19d49adc3738c034"}
+{"timestamp": "2026-04-10T23:00:38", "action": "auto_archive_promotions:count=15"}
+{"timestamp": "2026-04-10T23:00:45", "action": "auto_reply_rules:count=4"}
+{"timestamp": "2026-04-10T23:00:48", "action": "search_emails:category:promotions in:inbox"}
+{"timestamp": "2026-04-10T23:00:48", "action": "archive_email:19d498c9fef1d5b3"}
+{"timestamp": "2026-04-10T23:00:50", "action": "archive_email:19d48e49c9f55d94"}
+{"timestamp": "2026-04-10T23:00:50", "action": "archive_email:19d4865ea74153e2"}
+{"timestamp": "2026-04-10T23:00:51", "action": "archive_email:19d482d8f50d3b57"}
+{"timestamp": "2026-04-10T23:00:52", "action": "archive_email:19d47c7b73f92d90"}
+{"timestamp": "2026-04-10T23:00:53", "action": "archive_email:19d47c3e8e799fad"}
+{"timestamp": "2026-04-10T23:00:54", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T23:00:54", "action": "archive_email:19d47b54ca69dfa5"}
+{"timestamp": "2026-04-10T23:00:55", "action": "archive_email:19d479449b557b9c"}
+{"timestamp": "2026-04-10T23:00:56", "action": "archive_email:19d475b911c97ece"}
+{"timestamp": "2026-04-10T23:00:57", "action": "archive_email:19d473d325d8f1cd"}
+{"timestamp": "2026-04-10T23:00:59", "action": "archive_email:19d47285afa377c5"}
+{"timestamp": "2026-04-10T23:01:00", "action": "archive_email:19d46febeb5e8a82"}
+{"timestamp": "2026-04-10T23:01:00", "action": "archive_email:19d46f919730fbd3"}
+{"timestamp": "2026-04-10T23:01:01", "action": "archive_email:19d4652e15807680"}
+{"timestamp": "2026-04-10T23:01:03", "action": "archive_email:19d45a202d53cff1"}
+{"timestamp": "2026-04-10T23:01:03", "action": "auto_archive_promotions:count=15"}
+{"timestamp": "2026-04-10T23:01:15", "action": "search_emails:category:promotions in:inbox"}
+{"timestamp": "2026-04-10T23:01:16", "action": "archive_email:19d453e0d1ba1d8d"}
+{"timestamp": "2026-04-10T23:01:17", "action": "archive_email:19d44c60c4ced762"}
+{"timestamp": "2026-04-10T23:01:18", "action": "archive_email:19d442a5b897a4b0"}
+{"timestamp": "2026-04-10T23:01:19", "action": "archive_email:19d43e3f845ba1eb"}
+{"timestamp": "2026-04-10T23:01:19", "action": "archive_email:19d43e3e1cc281d3"}
+{"timestamp": "2026-04-10T23:01:20", "action": "archive_email:19d43b05587a37be"}
+{"timestamp": "2026-04-10T23:01:21", "action": "archive_email:19d436b979d5ddcd"}
+{"timestamp": "2026-04-10T23:01:22", "action": "archive_email:19d426903830612f"}
+{"timestamp": "2026-04-10T23:01:23", "action": "archive_email:19d424836cd2e56e"}
+{"timestamp": "2026-04-10T23:01:24", "action": "archive_email:19d4239c6cafcab5"}
+{"timestamp": "2026-04-10T23:01:25", "action": "archive_email:19d4207a0bf1eec7"}
+{"timestamp": "2026-04-10T23:01:26", "action": "archive_email:19d41f04da3d3b56"}
+{"timestamp": "2026-04-10T23:01:27", "action": "archive_email:19d419b0c7be0a8f"}
+{"timestamp": "2026-04-10T23:01:28", "action": "archive_email:19d3fcc53a3f13bf"}
+{"timestamp": "2026-04-10T23:01:29", "action": "archive_email:19d3fb499651da99"}
+{"timestamp": "2026-04-10T23:01:29", "action": "auto_archive_promotions:count=15"}
+{"timestamp": "2026-04-10T23:01:32", "action": "auto_reply_rules:count=4"}
+{"timestamp": "2026-04-10T23:01:38", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T23:01:40", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T23:03:18", "action": "auto_reply_rules:count=4"}
+{"timestamp": "2026-04-10T23:03:18", "action": "schedule_email:test@example.com:2024-12-01 09:00"}
+{"timestamp": "2026-04-10T23:03:18", "action": "schedule_email:test@example.com:2024-12-02 10:00"}
+{"timestamp": "2026-04-10T23:03:18", "action": "schedule_email:test@example.com:2024-12-03 11:00"}
+{"timestamp": "2026-04-10T23:03:18", "action": "schedule_email:test@example.com:2024-12-04 14:00"}
+{"timestamp": "2026-04-10T23:03:18", "action": "schedule_email:test@example.com:2024-12-05 16:00"}
+{"timestamp": "2026-04-10T23:03:21", "action": "auto_reply_rules:count=6"}
+{"timestamp": "2026-04-10T23:03:31", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T23:03:32", "action": "get_emails:25"}
+{"timestamp": "2026-04-10T23:03:32", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-10T23:03:46", "action": "get_emails:25"}
+{"timestamp": "2026-04-10T23:03:46", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-10T23:04:00", "action": "get_emails:25"}
+{"timestamp": "2026-04-10T23:04:00", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-10T23:04:09", "action": "auto_reply_rules:count=4"}
+{"timestamp": "2026-04-10T23:04:15", "action": "get_emails:25"}
+{"timestamp": "2026-04-10T23:04:15", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-10T23:04:18", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T23:04:30", "action": "get_emails:25"}
+{"timestamp": "2026-04-10T23:04:30", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-10T23:04:41", "action": "get_emails:20"}
+{"timestamp": "2026-04-10T23:04:51", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T23:05:00", "action": "get_starred_emails"}
+{"timestamp": "2026-04-10T23:05:10", "action": "auto_reply_rules:count=4"}
+{"timestamp": "2026-04-10T23:05:13", "action": "get_emails:25"}
+{"timestamp": "2026-04-10T23:05:13", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-10T23:05:13", "action": "email_activity_summary"}
+{"timestamp": "2026-04-10T23:05:19", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T23:05:24", "action": "get_emails:20"}
+{"timestamp": "2026-04-10T23:05:34", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T23:05:44", "action": "get_starred_emails"}
+{"timestamp": "2026-04-10T23:06:00", "action": "get_emails:25"}
+{"timestamp": "2026-04-10T23:06:00", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-10T23:06:00", "action": "email_activity_summary"}
+{"timestamp": "2026-04-10T23:06:10", "action": "auto_reply_rules:count=4"}
+{"timestamp": "2026-04-10T23:06:11", "action": "get_emails:20"}
+{"timestamp": "2026-04-10T23:06:19", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T23:06:20", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T23:06:28", "action": "get_starred_emails"}
+{"timestamp": "2026-04-10T23:06:42", "action": "get_emails:25"}
+{"timestamp": "2026-04-10T23:06:42", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-10T23:06:42", "action": "email_activity_summary"}
+{"timestamp": "2026-04-10T23:06:53", "action": "get_emails:20"}
+{"timestamp": "2026-04-10T23:07:02", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T23:07:10", "action": "auto_reply_rules:count=4"}
+{"timestamp": "2026-04-10T23:07:10", "action": "schedule_email:test@example.com:2024-12-01 09:00"}
+{"timestamp": "2026-04-10T23:07:10", "action": "schedule_email:test@example.com:2024-12-02 10:00"}
+{"timestamp": "2026-04-10T23:07:10", "action": "schedule_email:test@example.com:2024-12-03 11:00"}
+{"timestamp": "2026-04-10T23:07:10", "action": "schedule_email:test@example.com:2024-12-04 14:00"}
+{"timestamp": "2026-04-10T23:07:10", "action": "schedule_email:test@example.com:2024-12-05 16:00"}
+{"timestamp": "2026-04-10T23:07:11", "action": "get_starred_emails"}
+{"timestamp": "2026-04-10T23:07:24", "action": "get_emails:25"}
+{"timestamp": "2026-04-10T23:07:24", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-10T23:07:24", "action": "email_activity_summary"}
+{"timestamp": "2026-04-10T23:07:25", "action": "get_emails:25"}
+{"timestamp": "2026-04-10T23:07:25", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-10T23:07:36", "action": "get_emails:20"}
+{"timestamp": "2026-04-10T23:07:39", "action": "get_emails:25"}
+{"timestamp": "2026-04-10T23:07:39", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-10T23:07:45", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T23:07:53", "action": "get_emails:25"}
+{"timestamp": "2026-04-10T23:07:53", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-10T23:07:53", "action": "get_starred_emails"}
+{"timestamp": "2026-04-10T23:08:08", "action": "get_emails:25"}
+{"timestamp": "2026-04-10T23:08:08", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-10T23:08:08", "action": "get_emails:25"}
+{"timestamp": "2026-04-10T23:08:08", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-10T23:08:08", "action": "email_activity_summary"}
+{"timestamp": "2026-04-10T23:08:21", "action": "get_emails:25"}
+{"timestamp": "2026-04-10T23:08:21", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-10T23:08:21", "action": "get_emails:25"}
+{"timestamp": "2026-04-10T23:08:21", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-10T23:08:21", "action": "most_frequent_contacts"}
+{"timestamp": "2026-04-10T23:08:33", "action": "get_emails:20"}
+{"timestamp": "2026-04-10T23:08:34", "action": "get_emails:25"}
+{"timestamp": "2026-04-10T23:08:34", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-10T23:08:34", "action": "most_frequent_contacts"}
+{"timestamp": "2026-04-10T23:08:42", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T23:08:50", "action": "get_starred_emails"}
+{"timestamp": "2026-04-10T23:08:50", "action": "get_emails:25"}
+{"timestamp": "2026-04-10T23:08:50", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-10T23:08:50", "action": "most_frequent_contacts"}
+{"timestamp": "2026-04-10T23:09:03", "action": "get_emails:25"}
+{"timestamp": "2026-04-10T23:09:03", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-10T23:09:03", "action": "most_frequent_contacts"}
+{"timestamp": "2026-04-10T23:09:04", "action": "get_emails:25"}
+{"timestamp": "2026-04-10T23:09:04", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-10T23:09:04", "action": "email_activity_summary"}
+{"timestamp": "2026-04-10T23:09:15", "action": "get_emails:20"}
+{"timestamp": "2026-04-10T23:09:17", "action": "get_emails:25"}
+{"timestamp": "2026-04-10T23:09:17", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-10T23:09:17", "action": "most_frequent_contacts"}
+{"timestamp": "2026-04-10T23:09:17", "action": "confirm_action:{\"action\": \"delete email #123\", \"requires_confirmation\": true, \"confirmed\": false}"}
+{"timestamp": "2026-04-10T23:09:17", "action": "confirm_action:{\"action\": \"send email to boss@company.com\", \"requires_confirmation\": true, \"confirmed\": false}"}
+{"timestamp": "2026-04-10T23:09:17", "action": "confirm_action:{\"action\": \"archive 50 emails\", \"requires_confirmation\": true, \"confirmed\": false}"}
+{"timestamp": "2026-04-10T23:09:17", "action": "confirm_action:{\"action\": \"list labels\", \"requires_confirmation\": false, \"confirmed\": true}"}
+{"timestamp": "2026-04-10T23:09:17", "action": "confirm_action:{\"action\": \"restore email from trash\", \"requires_confirmation\": true, \"confirmed\": false}"}
+{"timestamp": "2026-04-10T23:09:17", "action": "sent email to alice@example.com"}
+{"timestamp": "2026-04-10T23:09:17", "action": "archived email ID 12345"}
+{"timestamp": "2026-04-10T23:09:17", "action": "deleted draft ID 67890"}
+{"timestamp": "2026-04-10T23:09:17", "action": "added label IMPORTANT to message abc"}
+{"timestamp": "2026-04-10T23:09:17", "action": "starred email from boss@company.com"}
+{"timestamp": "2026-04-10T23:09:24", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T23:09:33", "action": "get_starred_emails"}
+{"timestamp": "2026-04-10T23:09:46", "action": "get_emails:25"}
+{"timestamp": "2026-04-10T23:09:46", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-10T23:09:46", "action": "email_activity_summary"}
+{"timestamp": "2026-04-10T23:09:57", "action": "get_emails:20"}
+{"timestamp": "2026-04-10T23:10:07", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T23:10:15", "action": "get_starred_emails"}
+{"timestamp": "2026-04-10T23:10:29", "action": "get_emails:25"}
+{"timestamp": "2026-04-10T23:10:29", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-10T23:10:29", "action": "email_activity_summary"}
+{"timestamp": "2026-04-10T23:10:42", "action": "get_emails:20"}
+{"timestamp": "2026-04-10T23:10:50", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T23:10:58", "action": "get_starred_emails"}
+{"timestamp": "2026-04-10T23:11:12", "action": "get_emails:25"}
+{"timestamp": "2026-04-10T23:11:12", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-10T23:11:12", "action": "email_activity_summary"}
+{"timestamp": "2026-04-10T23:11:23", "action": "get_emails:20"}
+{"timestamp": "2026-04-10T23:11:32", "action": "get_unread_emails"}
+{"timestamp": "2026-04-10T23:11:42", "action": "get_starred_emails"}
+{"timestamp": "2026-04-10T23:11:55", "action": "get_emails:25"}
+{"timestamp": "2026-04-10T23:11:55", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-10T23:11:55", "action": "email_activity_summary"}
+{"timestamp": "2026-04-10T23:12:10", "action": "get_emails:25"}
+{"timestamp": "2026-04-10T23:12:10", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-10T23:12:10", "action": "most_frequent_contacts"}
+{"timestamp": "2026-04-10T23:12:24", "action": "get_emails:25"}
+{"timestamp": "2026-04-10T23:12:24", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-10T23:12:24", "action": "most_frequent_contacts"}
+{"timestamp": "2026-04-10T23:12:37", "action": "get_emails:25"}
+{"timestamp": "2026-04-10T23:12:37", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-10T23:12:37", "action": "most_frequent_contacts"}
+{"timestamp": "2026-04-10T23:12:50", "action": "get_emails:25"}
+{"timestamp": "2026-04-10T23:12:50", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-10T23:12:50", "action": "most_frequent_contacts"}
+{"timestamp": "2026-04-10T23:13:03", "action": "get_emails:25"}
+{"timestamp": "2026-04-10T23:13:03", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-10T23:13:03", "action": "most_frequent_contacts"}
+{"timestamp": "2026-04-10T23:13:03", "action": "confirm_action:{\"action\": \"delete email #123\", \"requires_confirmation\": true, \"confirmed\": false}"}
+{"timestamp": "2026-04-10T23:13:03", "action": "confirm_action:{\"action\": \"send email to boss@company.com\", \"requires_confirmation\": true, \"confirmed\": false}"}
+{"timestamp": "2026-04-10T23:13:03", "action": "confirm_action:{\"action\": \"archive 50 emails\", \"requires_confirmation\": true, \"confirmed\": false}"}
+{"timestamp": "2026-04-10T23:13:03", "action": "confirm_action:{\"action\": \"list labels\", \"requires_confirmation\": false, \"confirmed\": true}"}
+{"timestamp": "2026-04-10T23:13:03", "action": "confirm_action:{\"action\": \"restore email from trash\", \"requires_confirmation\": true, \"confirmed\": false}"}
+{"timestamp": "2026-04-10T23:13:03", "action": "sent email to alice@example.com"}
+{"timestamp": "2026-04-10T23:13:03", "action": "archived email ID 12345"}
+{"timestamp": "2026-04-10T23:13:03", "action": "deleted draft ID 67890"}
+{"timestamp": "2026-04-10T23:13:03", "action": "added label IMPORTANT to message abc"}
+{"timestamp": "2026-04-10T23:13:03", "action": "starred email from boss@company.com"}
+{"timestamp": "2026-04-11T00:01:41", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T00:01:51", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T00:02:10", "action": "draft_email:namya.vishal.shah.campus@gmail.com:Hi"}
+{"timestamp": "2026-04-11T00:02:22", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T00:05:18", "action": "send_email:namya.vishal.shah.campus@gmail.com:Hi"}
+{"timestamp": "2026-04-11T00:05:30", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T00:06:26", "action": "search_emails:after:2026/04/11 before:2026/04/12"}
+{"timestamp": "2026-04-11T00:06:38", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T00:06:40", "action": "search_emails:after:2024/05/17 before:2024/05/17"}
+{"timestamp": "2026-04-11T00:06:51", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T00:07:13", "action": "get_emails:10"}
+{"timestamp": "2026-04-11T00:07:14", "action": "draft_email:test@example.com:[TEST DRAFT 1] Auto-generated"}
+{"timestamp": "2026-04-11T00:07:15", "action": "draft_email:test@example.com:[TEST DRAFT 2] Auto-generated"}
+{"timestamp": "2026-04-11T00:07:16", "action": "draft_email:test@example.com:[TEST DRAFT 3] Auto-generated"}
+{"timestamp": "2026-04-11T00:07:16", "action": "draft_email:test@example.com:[TEST DRAFT 4] Auto-generated"}
+{"timestamp": "2026-04-11T00:07:17", "action": "draft_email:test@example.com:[TEST DRAFT 5] Auto-generated"}
+{"timestamp": "2026-04-11T00:07:18", "action": "list_labels"}
+{"timestamp": "2026-04-11T00:07:18", "action": "send_email:test+trash@example.com:[TEST-TRASH-1] Safe to delete"}
+{"timestamp": "2026-04-11T00:07:19", "action": "send_email:test+trash@example.com:[TEST-TRASH-2] Safe to delete"}
+{"timestamp": "2026-04-11T00:07:20", "action": "send_email:test+trash@example.com:[TEST-TRASH-3] Safe to delete"}
+{"timestamp": "2026-04-11T00:07:21", "action": "send_email:test+trash@example.com:[TEST-TRASH-4] Safe to delete"}
+{"timestamp": "2026-04-11T00:07:22", "action": "send_email:test+trash@example.com:[TEST-TRASH-5] Safe to delete"}
+{"timestamp": "2026-04-11T00:07:23", "action": "get_emails:1"}
+{"timestamp": "2026-04-11T00:07:25", "action": "get_emails:3"}
+{"timestamp": "2026-04-11T00:07:28", "action": "get_emails:5"}
+{"timestamp": "2026-04-11T00:07:34", "action": "get_emails:10"}
+{"timestamp": "2026-04-11T00:07:38", "action": "get_emails:5"}
+{"timestamp": "2026-04-11T00:07:48", "action": "get_unread_emails"}
+{"timestamp": "2026-04-11T00:07:58", "action": "get_unread_emails"}
+{"timestamp": "2026-04-11T00:08:06", "action": "get_unread_emails"}
+{"timestamp": "2026-04-11T00:08:15", "action": "get_unread_emails"}
+{"timestamp": "2026-04-11T00:08:24", "action": "get_unread_emails"}
+{"timestamp": "2026-04-11T00:08:33", "action": "get_starred_emails"}
+{"timestamp": "2026-04-11T00:08:43", "action": "get_starred_emails"}
+{"timestamp": "2026-04-11T00:08:52", "action": "get_starred_emails"}
+{"timestamp": "2026-04-11T00:09:02", "action": "get_starred_emails"}
+{"timestamp": "2026-04-11T00:09:11", "action": "get_starred_emails"}
+{"timestamp": "2026-04-11T00:09:20", "action": "search_emails:meeting"}
+{"timestamp": "2026-04-11T00:09:30", "action": "search_emails:from:google.com"}
+{"timestamp": "2026-04-11T00:09:38", "action": "search_emails:subject:invoice"}
+{"timestamp": "2026-04-11T00:09:47", "action": "search_emails:is:unread"}
+{"timestamp": "2026-04-11T00:09:57", "action": "search_emails:after:2024/01/01"}
+{"timestamp": "2026-04-11T00:10:06", "action": "search_emails:from:noreply@google.com"}
+{"timestamp": "2026-04-11T00:10:14", "action": "search_emails:from:noreply@github.com"}
+{"timestamp": "2026-04-11T00:10:22", "action": "search_emails:from:no-reply@accounts.google.com"}
+{"timestamp": "2026-04-11T00:10:23", "action": "search_emails:after:2026/04/11 before:2026/04/12"}
+{"timestamp": "2026-04-11T00:10:23", "action": "search_emails:from:info@company.com"}
+{"timestamp": "2026-04-11T00:10:23", "action": "search_emails:from:support@github.com"}
+{"timestamp": "2026-04-11T00:10:32", "action": "search_emails:newer_than:1d"}
+{"timestamp": "2026-04-11T00:10:34", "action": "get_emails_by_label:INBOX"}
+{"timestamp": "2026-04-11T00:10:35", "action": "get_emails:5"}
+{"timestamp": "2026-04-11T00:10:44", "action": "get_emails_by_label:UNREAD"}
+{"timestamp": "2026-04-11T00:10:56", "action": "get_emails_by_label:STARRED"}
+{"timestamp": "2026-04-11T00:11:05", "action": "get_emails_by_label:SENT"}
+{"timestamp": "2026-04-11T00:11:16", "action": "get_emails_by_label:IMPORTANT"}
+{"timestamp": "2026-04-11T00:11:26", "action": "search_emails:after:2024/05/25 before:2024/06/01"}
+{"timestamp": "2026-04-11T00:11:35", "action": "search_emails:newer_than:1d"}
+{"timestamp": "2026-04-11T00:11:36", "action": "search_emails:after:2024/05/01 before:2024/06/01"}
+{"timestamp": "2026-04-11T00:11:44", "action": "search_emails:after:2024/06/01 before:2024/06/30"}
+{"timestamp": "2026-04-11T00:11:45", "action": "search_emails:newer_than:1d"}
+{"timestamp": "2026-04-11T00:11:53", "action": "search_emails:after:2024/04/01 before:2024/04/07"}
+{"timestamp": "2026-04-11T00:11:58", "action": "search_emails:newer_than:1d"}
+{"timestamp": "2026-04-11T00:12:05", "action": "search_emails:after:2024/01/01 before:2024/12/31"}
+{"timestamp": "2026-04-11T00:12:05", "action": "get_email_by_id:19d78ad517e9474f"}
+{"timestamp": "2026-04-11T00:12:06", "action": "get_email_by_id:19d78aa72b2d0bf9"}
+{"timestamp": "2026-04-11T00:12:07", "action": "get_email_by_id:19d78aa022908729"}
+{"timestamp": "2026-04-11T00:12:08", "action": "get_email_by_id:19d789b85a8f917b"}
+{"timestamp": "2026-04-11T00:12:09", "action": "get_email_by_id:19d78814c5aaaf36"}
+{"timestamp": "2026-04-11T00:12:09", "action": "get_email_thread:19d78ad517e9474f"}
+{"timestamp": "2026-04-11T00:12:10", "action": "get_email_thread:19d78aa72b2d0bf9"}
+{"timestamp": "2026-04-11T00:12:10", "action": "get_email_thread:19d78ad517e9474f"}
+{"timestamp": "2026-04-11T00:12:11", "action": "get_email_thread:19d78aa72b2d0bf9"}
+{"timestamp": "2026-04-11T00:12:12", "action": "get_email_thread:19d78ad517e9474f"}
+{"timestamp": "2026-04-11T00:12:12", "action": "draft_email:test@example.com:Test Draft 1"}
+{"timestamp": "2026-04-11T00:12:13", "action": "draft_email:alice@example.com:Meeting notes"}
+{"timestamp": "2026-04-11T00:12:14", "action": "draft_email:boss@company.com:Weekly update"}
+{"timestamp": "2026-04-11T00:12:15", "action": "draft_email:friend@gmail.com:Quick note"}
+{"timestamp": "2026-04-11T00:12:15", "action": "draft_email:team@company.com:Reminder: deadline Friday"}
+{"timestamp": "2026-04-11T00:12:16", "action": "send_email:test@example.com:Test Send 1"}
+{"timestamp": "2026-04-11T00:12:17", "action": "send_email:test@example.com:Test Send 2"}
+{"timestamp": "2026-04-11T00:12:18", "action": "send_email:test@example.com:Hi"}
+{"timestamp": "2026-04-11T00:12:19", "action": "send_email:test@example.com:Formal Notice"}
+{"timestamp": "2026-04-11T00:12:20", "action": "send_email:test@example.com:Unicode test"}
+{"timestamp": "2026-04-11T00:12:22", "action": "send_email_with_attachment:test@example.com:C:\\Users\\Admin\\Desktop\\all Importants\\MCP project\\gmailmcp\\.env.example"}
+{"timestamp": "2026-04-11T00:12:24", "action": "send_email_with_attachment:test@example.com:C:\\Users\\Admin\\Desktop\\all Importants\\MCP project\\gmailmcp\\pyproject.toml"}
+{"timestamp": "2026-04-11T00:12:25", "action": "send_email_with_attachment:test@example.com:C:\\Users\\Admin\\Desktop\\all Importants\\MCP project\\gmailmcp\\app\\tools\\calculator.py"}
+{"timestamp": "2026-04-11T00:12:26", "action": "send_email_with_attachment:test@example.com:C:\\Users\\Admin\\Desktop\\all Importants\\MCP project\\gmailmcp\\app\\core\\config.py"}
+{"timestamp": "2026-04-11T00:12:28", "action": "send_email_with_attachment:test@example.com:C:\\Users\\Admin\\Desktop\\all Importants\\MCP project\\gmailmcp\\app\\tools\\filesystem.py"}
+{"timestamp": "2026-04-11T00:12:29", "action": "update_draft:r-1710090965586888607"}
+{"timestamp": "2026-04-11T00:12:30", "action": "update_draft:r-6745521800246106013"}
+{"timestamp": "2026-04-11T00:12:32", "action": "update_draft:r3554016287632661428"}
+{"timestamp": "2026-04-11T00:12:33", "action": "update_draft:r-3313995792911288236"}
+{"timestamp": "2026-04-11T00:12:34", "action": "update_draft:r1219648674268826912"}
+{"timestamp": "2026-04-11T00:12:35", "action": "delete_draft:r-1710090965586888607"}
+{"timestamp": "2026-04-11T00:12:36", "action": "search_emails:after:2026/04/11 before:2026/04/12"}
+{"timestamp": "2026-04-11T00:12:36", "action": "delete_draft:r-6745521800246106013"}
+{"timestamp": "2026-04-11T00:12:37", "action": "delete_draft:r3554016287632661428"}
+{"timestamp": "2026-04-11T00:12:38", "action": "delete_draft:r-3313995792911288236"}
+{"timestamp": "2026-04-11T00:12:39", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T00:12:39", "action": "delete_draft:r1219648674268826912"}
+{"timestamp": "2026-04-11T00:12:40", "action": "get_email_by_id:19d78ad517e9474f"}
+{"timestamp": "2026-04-11T00:12:41", "action": "reply_email:19d78ad517e9474f:namya.vishal.shah.campus@gmail.com"}
+{"timestamp": "2026-04-11T00:12:42", "action": "get_email_by_id:19d78aa72b2d0bf9"}
+{"timestamp": "2026-04-11T00:12:42", "action": "reply_email:19d78aa72b2d0bf9:namya.vishal.shah.campus@gmail.com"}
+{"timestamp": "2026-04-11T00:12:43", "action": "get_email_by_id:19d78aa022908729"}
+{"timestamp": "2026-04-11T00:12:44", "action": "reply_email:19d78aa022908729:hello@allhealthy.com"}
+{"timestamp": "2026-04-11T00:12:45", "action": "get_email_by_id:19d789b85a8f917b"}
+{"timestamp": "2026-04-11T00:12:46", "action": "reply_email:19d789b85a8f917b:no-reply@mail.instagram.com"}
+{"timestamp": "2026-04-11T00:12:47", "action": "get_email_by_id:19d78814c5aaaf36"}
+{"timestamp": "2026-04-11T00:12:48", "action": "reply_email:19d78814c5aaaf36:noreply@glassdoor.com"}
+{"timestamp": "2026-04-11T00:12:48", "action": "get_email_by_id:19d78ad517e9474f"}
+{"timestamp": "2026-04-11T00:12:49", "action": "reply_all:19d78ad517e9474f"}
+{"timestamp": "2026-04-11T00:12:50", "action": "get_email_by_id:19d78aa72b2d0bf9"}
+{"timestamp": "2026-04-11T00:12:50", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T00:12:51", "action": "reply_all:19d78aa72b2d0bf9"}
+{"timestamp": "2026-04-11T00:12:51", "action": "get_email_by_id:19d78aa022908729"}
+{"timestamp": "2026-04-11T00:12:52", "action": "reply_all:19d78aa022908729"}
+{"timestamp": "2026-04-11T00:12:53", "action": "get_email_by_id:19d789b85a8f917b"}
+{"timestamp": "2026-04-11T00:12:54", "action": "reply_all:19d789b85a8f917b"}
+{"timestamp": "2026-04-11T00:12:54", "action": "get_email_by_id:19d78814c5aaaf36"}
+{"timestamp": "2026-04-11T00:12:55", "action": "reply_all:19d78814c5aaaf36"}
+{"timestamp": "2026-04-11T00:12:56", "action": "get_email_by_id:19d78ad517e9474f"}
+{"timestamp": "2026-04-11T00:12:57", "action": "send_email:forward1@example.com:Fwd: Hi"}
+{"timestamp": "2026-04-11T00:12:57", "action": "forward_email:19d78ad517e9474f:forward1@example.com"}
+{"timestamp": "2026-04-11T00:12:57", "action": "get_email_by_id:19d78aa72b2d0bf9"}
+{"timestamp": "2026-04-11T00:12:58", "action": "send_email:forward2@example.com:Fwd: Hi"}
+{"timestamp": "2026-04-11T00:12:58", "action": "forward_email:19d78aa72b2d0bf9:forward2@example.com"}
+{"timestamp": "2026-04-11T00:12:59", "action": "get_email_by_id:19d78aa022908729"}
+{"timestamp": "2026-04-11T00:13:00", "action": "send_email:forward3@example.com:Fwd: This one mineral may slow aging"}
+{"timestamp": "2026-04-11T00:13:00", "action": "forward_email:19d78aa022908729:forward3@example.com"}
+{"timestamp": "2026-04-11T00:13:00", "action": "get_email_by_id:19d789b85a8f917b"}
+{"timestamp": "2026-04-11T00:13:01", "action": "send_email:forward4@example.com:Fwd: namyakidsworld, see bkshivani, narendramodi and more in your feed"}
+{"timestamp": "2026-04-11T00:13:01", "action": "forward_email:19d789b85a8f917b:forward4@example.com"}
+{"timestamp": "2026-04-11T00:13:02", "action": "get_email_by_id:19d78814c5aaaf36"}
+{"timestamp": "2026-04-11T00:13:02", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T00:13:03", "action": "send_email:forward5@example.com:Fwd: Data Science Intern at GE Aerospace and 11 more jobs in India for you. Apply Now."}
+{"timestamp": "2026-04-11T00:13:03", "action": "forward_email:19d78814c5aaaf36:forward5@example.com"}
+{"timestamp": "2026-04-11T00:13:04", "action": "list_labels"}
+{"timestamp": "2026-04-11T00:13:05", "action": "list_labels"}
+{"timestamp": "2026-04-11T00:13:06", "action": "list_labels"}
+{"timestamp": "2026-04-11T00:13:07", "action": "list_labels"}
+{"timestamp": "2026-04-11T00:13:07", "action": "list_labels"}
+{"timestamp": "2026-04-11T00:13:08", "action": "create_label:TestLbl_A_46238"}
+{"timestamp": "2026-04-11T00:13:09", "action": "create_label:TestLbl_B_46238"}
+{"timestamp": "2026-04-11T00:13:09", "action": "create_label:TestLbl_C_46238"}
+{"timestamp": "2026-04-11T00:13:10", "action": "create_label:TestLbl_D_46238"}
+{"timestamp": "2026-04-11T00:13:11", "action": "create_label:TestLbl_E_46238"}
+{"timestamp": "2026-04-11T00:13:12", "action": "add_label:19d78ad517e9474f:STARRED"}
+{"timestamp": "2026-04-11T00:13:13", "action": "add_label:19d78aa72b2d0bf9:IMPORTANT"}
+{"timestamp": "2026-04-11T00:13:14", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T00:13:14", "action": "add_label:19d78aa022908729:STARRED"}
+{"timestamp": "2026-04-11T00:13:16", "action": "add_label:19d789b85a8f917b:IMPORTANT"}
+{"timestamp": "2026-04-11T00:13:17", "action": "add_label:19d78814c5aaaf36:STARRED"}
+{"timestamp": "2026-04-11T00:13:18", "action": "remove_label:19d78ad517e9474f:STARRED"}
+{"timestamp": "2026-04-11T00:13:20", "action": "remove_label:19d78aa72b2d0bf9:IMPORTANT"}
+{"timestamp": "2026-04-11T00:13:21", "action": "remove_label:19d78aa022908729:STARRED"}
+{"timestamp": "2026-04-11T00:13:22", "action": "search_emails:after:2026/04/11 before:2026/04/12"}
+{"timestamp": "2026-04-11T00:13:22", "action": "remove_label:19d789b85a8f917b:IMPORTANT"}
+{"timestamp": "2026-04-11T00:13:24", "action": "remove_label:19d78814c5aaaf36:STARRED"}
+{"timestamp": "2026-04-11T00:13:25", "action": "mark_as_read:19d78ad517e9474f"}
+{"timestamp": "2026-04-11T00:13:25", "action": "mark_as_read:19d78aa72b2d0bf9"}
+{"timestamp": "2026-04-11T00:13:26", "action": "mark_as_read:19d78aa022908729"}
+{"timestamp": "2026-04-11T00:13:27", "action": "mark_as_read:19d789b85a8f917b"}
+{"timestamp": "2026-04-11T00:13:28", "action": "mark_as_read:19d78814c5aaaf36"}
+{"timestamp": "2026-04-11T00:13:29", "action": "mark_as_unread:19d78ad517e9474f"}
+{"timestamp": "2026-04-11T00:13:29", "action": "mark_as_unread:19d78aa72b2d0bf9"}
+{"timestamp": "2026-04-11T00:13:30", "action": "mark_as_unread:19d78aa022908729"}
+{"timestamp": "2026-04-11T00:13:31", "action": "mark_as_unread:19d789b85a8f917b"}
+{"timestamp": "2026-04-11T00:13:32", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T00:13:32", "action": "mark_as_unread:19d78814c5aaaf36"}
+{"timestamp": "2026-04-11T00:13:33", "action": "star_email:19d78ad517e9474f"}
+{"timestamp": "2026-04-11T00:13:34", "action": "star_email:19d78aa72b2d0bf9"}
+{"timestamp": "2026-04-11T00:13:34", "action": "get_emails:5"}
+{"timestamp": "2026-04-11T00:13:34", "action": "star_email:19d78aa022908729"}
+{"timestamp": "2026-04-11T00:13:35", "action": "star_email:19d789b85a8f917b"}
+{"timestamp": "2026-04-11T00:13:36", "action": "star_email:19d78814c5aaaf36"}
+{"timestamp": "2026-04-11T00:13:37", "action": "unstar_email:19d78ad517e9474f"}
+{"timestamp": "2026-04-11T00:13:38", "action": "unstar_email:19d78aa72b2d0bf9"}
+{"timestamp": "2026-04-11T00:13:39", "action": "unstar_email:19d78aa022908729"}
+{"timestamp": "2026-04-11T00:13:40", "action": "unstar_email:19d789b85a8f917b"}
+{"timestamp": "2026-04-11T00:13:41", "action": "unstar_email:19d78814c5aaaf36"}
+{"timestamp": "2026-04-11T00:13:42", "action": "archive_email:19d78ad517e9474f"}
+{"timestamp": "2026-04-11T00:13:43", "action": "archive_email:19d78aa72b2d0bf9"}
+{"timestamp": "2026-04-11T00:13:44", "action": "archive_email:19d78aa022908729"}
+{"timestamp": "2026-04-11T00:13:44", "action": "archive_email:19d789b85a8f917b"}
+{"timestamp": "2026-04-11T00:13:45", "action": "archive_email:19d78814c5aaaf36"}
+{"timestamp": "2026-04-11T00:13:46", "action": "unarchive_email:19d78ad517e9474f"}
+{"timestamp": "2026-04-11T00:13:47", "action": "unarchive_email:19d78aa72b2d0bf9"}
+{"timestamp": "2026-04-11T00:13:48", "action": "unarchive_email:19d78aa022908729"}
+{"timestamp": "2026-04-11T00:13:49", "action": "unarchive_email:19d789b85a8f917b"}
+{"timestamp": "2026-04-11T00:13:50", "action": "unarchive_email:19d78814c5aaaf36"}
+{"timestamp": "2026-04-11T00:13:51", "action": "archive_email:19d78ad517e9474f"}
+{"timestamp": "2026-04-11T00:13:52", "action": "add_label:19d78ad517e9474f:INBOX"}
+{"timestamp": "2026-04-11T00:13:52", "action": "move_to_folder:19d78ad517e9474f:INBOX"}
+{"timestamp": "2026-04-11T00:13:53", "action": "archive_email:19d78aa72b2d0bf9"}
+{"timestamp": "2026-04-11T00:13:54", "action": "add_label:19d78aa72b2d0bf9:STARRED"}
+{"timestamp": "2026-04-11T00:13:54", "action": "move_to_folder:19d78aa72b2d0bf9:STARRED"}
+{"timestamp": "2026-04-11T00:13:55", "action": "archive_email:19d78aa022908729"}
+{"timestamp": "2026-04-11T00:13:55", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T00:13:56", "action": "add_label:19d78aa022908729:IMPORTANT"}
+{"timestamp": "2026-04-11T00:13:56", "action": "move_to_folder:19d78aa022908729:IMPORTANT"}
+{"timestamp": "2026-04-11T00:13:57", "action": "archive_email:19d789b85a8f917b"}
+{"timestamp": "2026-04-11T00:13:59", "action": "add_label:19d789b85a8f917b:INBOX"}
+{"timestamp": "2026-04-11T00:13:59", "action": "move_to_folder:19d789b85a8f917b:INBOX"}
+{"timestamp": "2026-04-11T00:14:00", "action": "archive_email:19d78814c5aaaf36"}
+{"timestamp": "2026-04-11T00:14:01", "action": "add_label:19d78814c5aaaf36:STARRED"}
+{"timestamp": "2026-04-11T00:14:01", "action": "move_to_folder:19d78814c5aaaf36:STARRED"}
+{"timestamp": "2026-04-11T00:14:02", "action": "trash_email:19d78af26e3e570b"}
+{"timestamp": "2026-04-11T00:14:03", "action": "trash_email:19d78af2aaf55310"}
+{"timestamp": "2026-04-11T00:14:04", "action": "trash_email:19d78af2d2a4c31f"}
+{"timestamp": "2026-04-11T00:14:05", "action": "trash_email:19d78af3106d9959"}
+{"timestamp": "2026-04-11T00:14:06", "action": "trash_email:19d78af34f873c93"}
+{"timestamp": "2026-04-11T00:14:06", "action": "restore_email:19d78af26e3e570b"}
+{"timestamp": "2026-04-11T00:14:07", "action": "restore_email:19d78af2aaf55310"}
+{"timestamp": "2026-04-11T00:14:08", "action": "restore_email:19d78af2d2a4c31f"}
+{"timestamp": "2026-04-11T00:14:09", "action": "restore_email:19d78af3106d9959"}
+{"timestamp": "2026-04-11T00:14:10", "action": "restore_email:19d78af34f873c93"}
+{"timestamp": "2026-04-11T00:14:13", "action": "get_email_by_id:19d786457cca90b3"}
+{"timestamp": "2026-04-11T00:14:13", "action": "get_attachments:19d786457cca90b3"}
+{"timestamp": "2026-04-11T00:14:14", "action": "get_email_by_id:19d786457cca90b3"}
+{"timestamp": "2026-04-11T00:14:14", "action": "get_attachments:19d786457cca90b3"}
+{"timestamp": "2026-04-11T00:14:15", "action": "get_email_by_id:19d78ad517e9474f"}
+{"timestamp": "2026-04-11T00:14:15", "action": "get_attachments:19d78ad517e9474f"}
+{"timestamp": "2026-04-11T00:14:15", "action": "get_email_by_id:19d78aa72b2d0bf9"}
+{"timestamp": "2026-04-11T00:14:15", "action": "get_attachments:19d78aa72b2d0bf9"}
+{"timestamp": "2026-04-11T00:14:17", "action": "get_email_by_id:19d78aa022908729"}
+{"timestamp": "2026-04-11T00:14:17", "action": "get_attachments:19d78aa022908729"}
+{"timestamp": "2026-04-11T00:14:18", "action": "get_email_by_id:19d786457cca90b3"}
+{"timestamp": "2026-04-11T00:14:18", "action": "download_attachment:19d786457cca90b3:ANGjdJ-FE2L1kUI5eZ8IhDkx4Ab63inm5h3tRYBhOWL22Mz-1D8h5jmiaI8Np-Pco6GrQpC2KFDrUjgUpj2Kq4_QJXni1BG8QmmyUeoSt_SRsP97eKyq7hF9lmT9Gln_pb78Vd7A1HeRY-a9vLnl9HEMFwuTuPhU2M-j6x-Qde2o28N9JFwfGkKwPYiGQFYBfypQqzxJKom_xfNJwn4GdH58n4plp2vgb8eWcfrPVLo3mD2CzY1GveEdc88MtRWgPNwgc7pw31_fEmiVHrW6FWxf3ra2AwEABNwgE_XLM_dgdBlQhX3ORTfV6goW5HUFOLO-ed7o4jeoH5iMhFp1eB1F_7ElLVqrVEHEf-mxROsh4u-CCsV6ZIGiZHOiM-UFg2aaWF6BZg1AFsZieOmS"}
+{"timestamp": "2026-04-11T00:14:19", "action": "get_email_by_id:19d786457cca90b3"}
+{"timestamp": "2026-04-11T00:14:19", "action": "download_attachment:19d786457cca90b3:ANGjdJ-FE2L1kUI5eZ8IhDkx4Ab63inm5h3tRYBhOWL22Mz-1D8h5jmiaI8Np-Pco6GrQpC2KFDrUjgUpj2Kq4_QJXni1BG8QmmyUeoSt_SRsP97eKyq7hF9lmT9Gln_pb78Vd7A1HeRY-a9vLnl9HEMFwuTuPhU2M-j6x-Qde2o28N9JFwfGkKwPYiGQFYBfypQqzxJKom_xfNJwn4GdH58n4plp2vgb8eWcfrPVLo3mD2CzY1GveEdc88MtRWgPNwgc7pw31_fEmiVHrW6FWxf3ra2AwEABNwgE_XLM_dgdBlQhX3ORTfV6goW5HUFOLO-ed7o4jeoH5iMhFp1eB1F_7ElLVqrVEHEf-mxROsh4u-CCsV6ZIGiZHOiM-UFg2aaWF6BZg1AFsZieOmS"}
+{"timestamp": "2026-04-11T00:14:21", "action": "get_email_by_id:19d786457cca90b3"}
+{"timestamp": "2026-04-11T00:14:21", "action": "download_attachment:19d786457cca90b3:ANGjdJ-FE2L1kUI5eZ8IhDkx4Ab63inm5h3tRYBhOWL22Mz-1D8h5jmiaI8Np-Pco6GrQpC2KFDrUjgUpj2Kq4_QJXni1BG8QmmyUeoSt_SRsP97eKyq7hF9lmT9Gln_pb78Vd7A1HeRY-a9vLnl9HEMFwuTuPhU2M-j6x-Qde2o28N9JFwfGkKwPYiGQFYBfypQqzxJKom_xfNJwn4GdH58n4plp2vgb8eWcfrPVLo3mD2CzY1GveEdc88MtRWgPNwgc7pw31_fEmiVHrW6FWxf3ra2AwEABNwgE_XLM_dgdBlQhX3ORTfV6goW5HUFOLO-ed7o4jeoH5iMhFp1eB1F_7ElLVqrVEHEf-mxROsh4u-CCsV6ZIGiZHOiM-UFg2aaWF6BZg1AFsZieOmS"}
+{"timestamp": "2026-04-11T00:14:22", "action": "get_email_by_id:19d786457cca90b3"}
+{"timestamp": "2026-04-11T00:14:22", "action": "download_attachment:19d786457cca90b3:ANGjdJ-FE2L1kUI5eZ8IhDkx4Ab63inm5h3tRYBhOWL22Mz-1D8h5jmiaI8Np-Pco6GrQpC2KFDrUjgUpj2Kq4_QJXni1BG8QmmyUeoSt_SRsP97eKyq7hF9lmT9Gln_pb78Vd7A1HeRY-a9vLnl9HEMFwuTuPhU2M-j6x-Qde2o28N9JFwfGkKwPYiGQFYBfypQqzxJKom_xfNJwn4GdH58n4plp2vgb8eWcfrPVLo3mD2CzY1GveEdc88MtRWgPNwgc7pw31_fEmiVHrW6FWxf3ra2AwEABNwgE_XLM_dgdBlQhX3ORTfV6goW5HUFOLO-ed7o4jeoH5iMhFp1eB1F_7ElLVqrVEHEf-mxROsh4u-CCsV6ZIGiZHOiM-UFg2aaWF6BZg1AFsZieOmS"}
+{"timestamp": "2026-04-11T00:14:24", "action": "get_email_by_id:19d786457cca90b3"}
+{"timestamp": "2026-04-11T00:14:24", "action": "download_attachment:19d786457cca90b3:ANGjdJ-FE2L1kUI5eZ8IhDkx4Ab63inm5h3tRYBhOWL22Mz-1D8h5jmiaI8Np-Pco6GrQpC2KFDrUjgUpj2Kq4_QJXni1BG8QmmyUeoSt_SRsP97eKyq7hF9lmT9Gln_pb78Vd7A1HeRY-a9vLnl9HEMFwuTuPhU2M-j6x-Qde2o28N9JFwfGkKwPYiGQFYBfypQqzxJKom_xfNJwn4GdH58n4plp2vgb8eWcfrPVLo3mD2CzY1GveEdc88MtRWgPNwgc7pw31_fEmiVHrW6FWxf3ra2AwEABNwgE_XLM_dgdBlQhX3ORTfV6goW5HUFOLO-ed7o4jeoH5iMhFp1eB1F_7ElLVqrVEHEf-mxROsh4u-CCsV6ZIGiZHOiM-UFg2aaWF6BZg1AFsZieOmS"}
+{"timestamp": "2026-04-11T00:14:25", "action": "get_email_by_id:19d786457cca90b3"}
+{"timestamp": "2026-04-11T00:14:25", "action": "download_attachment:19d786457cca90b3:ANGjdJ-FE2L1kUI5eZ8IhDkx4Ab63inm5h3tRYBhOWL22Mz-1D8h5jmiaI8Np-Pco6GrQpC2KFDrUjgUpj2Kq4_QJXni1BG8QmmyUeoSt_SRsP97eKyq7hF9lmT9Gln_pb78Vd7A1HeRY-a9vLnl9HEMFwuTuPhU2M-j6x-Qde2o28N9JFwfGkKwPYiGQFYBfypQqzxJKom_xfNJwn4GdH58n4plp2vgb8eWcfrPVLo3mD2CzY1GveEdc88MtRWgPNwgc7pw31_fEmiVHrW6FWxf3ra2AwEABNwgE_XLM_dgdBlQhX3ORTfV6goW5HUFOLO-ed7o4jeoH5iMhFp1eB1F_7ElLVqrVEHEf-mxROsh4u-CCsV6ZIGiZHOiM-UFg2aaWF6BZg1AFsZieOmS"}
+{"timestamp": "2026-04-11T00:14:25", "action": "set_email_reminder:19d78ad517e9474f:2024-12-01 09:00"}
+{"timestamp": "2026-04-11T00:14:25", "action": "set_email_reminder:19d78aa72b2d0bf9:2024-12-02 10:00"}
+{"timestamp": "2026-04-11T00:14:25", "action": "set_email_reminder:19d78aa022908729:2024-12-03 11:00"}
+{"timestamp": "2026-04-11T00:14:25", "action": "set_email_reminder:19d789b85a8f917b:2024-12-04 14:00"}
+{"timestamp": "2026-04-11T00:14:25", "action": "set_email_reminder:19d78814c5aaaf36:2024-12-05 16:00"}
+{"timestamp": "2026-04-11T00:16:14", "action": "get_unread_emails"}
+{"timestamp": "2026-04-11T00:16:35", "action": "auto_label_emails"}
+{"timestamp": "2026-04-11T00:16:44", "action": "get_unread_emails"}
+{"timestamp": "2026-04-11T00:17:04", "action": "auto_label_emails"}
+{"timestamp": "2026-04-11T00:17:13", "action": "get_unread_emails"}
+{"timestamp": "2026-04-11T00:17:33", "action": "auto_label_emails"}
+{"timestamp": "2026-04-11T00:17:42", "action": "get_unread_emails"}
+{"timestamp": "2026-04-11T00:18:01", "action": "auto_label_emails"}
+{"timestamp": "2026-04-11T00:18:09", "action": "get_unread_emails"}
+{"timestamp": "2026-04-11T00:18:29", "action": "auto_label_emails"}
+{"timestamp": "2026-04-11T00:18:39", "action": "search_emails:category:promotions in:inbox"}
+{"timestamp": "2026-04-11T00:18:40", "action": "archive_email:19d789b85a8f917b"}
+{"timestamp": "2026-04-11T00:18:41", "action": "archive_email:19d3f98d4d20648a"}
+{"timestamp": "2026-04-11T00:18:42", "action": "archive_email:19d3f63ab9388a92"}
+{"timestamp": "2026-04-11T00:18:43", "action": "archive_email:19d3f25b234edbf0"}
+{"timestamp": "2026-04-11T00:18:44", "action": "archive_email:19d3f1611c538423"}
+{"timestamp": "2026-04-11T00:18:45", "action": "archive_email:19d3eff32926995f"}
+{"timestamp": "2026-04-11T00:18:46", "action": "archive_email:19d3eaff9fa82a75"}
+{"timestamp": "2026-04-11T00:18:48", "action": "archive_email:19d3e9113c61dbd9"}
+{"timestamp": "2026-04-11T00:18:49", "action": "archive_email:19d3e87649c06d41"}
+{"timestamp": "2026-04-11T00:18:50", "action": "archive_email:19d3e7dc621cfee2"}
+{"timestamp": "2026-04-11T00:18:51", "action": "archive_email:19d3e62ec673cab2"}
+{"timestamp": "2026-04-11T00:18:52", "action": "archive_email:19d3e4b75022248c"}
+{"timestamp": "2026-04-11T00:18:53", "action": "archive_email:19d3df1ae8199a9f"}
+{"timestamp": "2026-04-11T00:18:54", "action": "archive_email:19d3d780327a4b8d"}
+{"timestamp": "2026-04-11T00:18:55", "action": "archive_email:19d3d4dfb2b667b5"}
+{"timestamp": "2026-04-11T00:18:55", "action": "auto_archive_promotions:count=15"}
+{"timestamp": "2026-04-11T00:19:06", "action": "search_emails:category:promotions in:inbox"}
+{"timestamp": "2026-04-11T00:19:07", "action": "archive_email:19d3d144d6655d9d"}
+{"timestamp": "2026-04-11T00:19:08", "action": "archive_email:19d3ce52b7bda5ef"}
+{"timestamp": "2026-04-11T00:19:09", "action": "archive_email:19d3cdb9cdf28a2e"}
+{"timestamp": "2026-04-11T00:19:10", "action": "archive_email:19d3b4d47e4c14bd"}
+{"timestamp": "2026-04-11T00:19:11", "action": "archive_email:19d3ab0268d06101"}
+{"timestamp": "2026-04-11T00:19:11", "action": "archive_email:19d3a832d0434919"}
+{"timestamp": "2026-04-11T00:19:12", "action": "archive_email:19d3a24e94d9cdc6"}
+{"timestamp": "2026-04-11T00:19:13", "action": "archive_email:19d3a0a399b9542b"}
+{"timestamp": "2026-04-11T00:19:14", "action": "archive_email:19d39efa77018efc"}
+{"timestamp": "2026-04-11T00:19:15", "action": "archive_email:19d39d562bf0102b"}
+{"timestamp": "2026-04-11T00:19:15", "action": "archive_email:19d39932b9cf6547"}
+{"timestamp": "2026-04-11T00:19:16", "action": "archive_email:19d3940c8e33345d"}
+{"timestamp": "2026-04-11T00:19:17", "action": "archive_email:19d38e7b18b266f9"}
+{"timestamp": "2026-04-11T00:19:18", "action": "archive_email:19d38dc8d84e9e47"}
+{"timestamp": "2026-04-11T00:19:19", "action": "archive_email:19d3843cb5c18148"}
+{"timestamp": "2026-04-11T00:19:19", "action": "auto_archive_promotions:count=15"}
+{"timestamp": "2026-04-11T00:19:29", "action": "search_emails:category:promotions in:inbox"}
+{"timestamp": "2026-04-11T00:19:30", "action": "archive_email:19d377c50e5e4e6e"}
+{"timestamp": "2026-04-11T00:19:31", "action": "archive_email:19d3610d7a6fc460"}
+{"timestamp": "2026-04-11T00:19:32", "action": "archive_email:19d353c051c6c184"}
+{"timestamp": "2026-04-11T00:19:32", "action": "archive_email:19d352f4abae8a3a"}
+{"timestamp": "2026-04-11T00:19:33", "action": "archive_email:19d350b1d8fd3224"}
+{"timestamp": "2026-04-11T00:19:34", "action": "archive_email:19d34c954e47486a"}
+{"timestamp": "2026-04-11T00:19:35", "action": "archive_email:19d34adcc5b1c68c"}
+{"timestamp": "2026-04-11T00:19:36", "action": "archive_email:19d338cdcee81b42"}
+{"timestamp": "2026-04-11T00:19:37", "action": "archive_email:19d33807feda3636"}
+{"timestamp": "2026-04-11T00:19:38", "action": "archive_email:19d332c11fcc0d54"}
+{"timestamp": "2026-04-11T00:19:38", "action": "archive_email:19d32fe78eb1b52b"}
+{"timestamp": "2026-04-11T00:19:39", "action": "archive_email:19d32fad697d2612"}
+{"timestamp": "2026-04-11T00:19:40", "action": "archive_email:19d3294237c09b77"}
+{"timestamp": "2026-04-11T00:19:41", "action": "archive_email:19d32906ceafe1fb"}
+{"timestamp": "2026-04-11T00:19:42", "action": "archive_email:19d325606658079c"}
+{"timestamp": "2026-04-11T00:19:42", "action": "auto_archive_promotions:count=15"}
+{"timestamp": "2026-04-11T00:19:51", "action": "search_emails:category:promotions in:inbox"}
+{"timestamp": "2026-04-11T00:19:52", "action": "archive_email:19d32144cd0082f9"}
+{"timestamp": "2026-04-11T00:19:53", "action": "archive_email:19d312bf3001ac52"}
+{"timestamp": "2026-04-11T00:19:54", "action": "archive_email:19d304ebee1a8f7a"}
+{"timestamp": "2026-04-11T00:19:55", "action": "archive_email:19d302e434f1107f"}
+{"timestamp": "2026-04-11T00:19:55", "action": "archive_email:19d2fa70d0eb6ca8"}
+{"timestamp": "2026-04-11T00:19:56", "action": "archive_email:19d2fa2e57bff866"}
+{"timestamp": "2026-04-11T00:19:57", "action": "archive_email:19d2f5d715682ba0"}
+{"timestamp": "2026-04-11T00:19:58", "action": "archive_email:19d2ea51bfa57878"}
+{"timestamp": "2026-04-11T00:19:59", "action": "archive_email:19d2e539d91b5d21"}
+{"timestamp": "2026-04-11T00:20:00", "action": "archive_email:19d2e2d1a985e8b1"}
+{"timestamp": "2026-04-11T00:20:00", "action": "archive_email:19d2e27c9e81a330"}
+{"timestamp": "2026-04-11T00:20:02", "action": "archive_email:19d2dd671ce46ade"}
+{"timestamp": "2026-04-11T00:20:03", "action": "archive_email:19d2db46b43d312b"}
+{"timestamp": "2026-04-11T00:20:04", "action": "archive_email:19d2d9d7bb215468"}
+{"timestamp": "2026-04-11T00:20:04", "action": "archive_email:19d2d945a0f0d660"}
+{"timestamp": "2026-04-11T00:20:04", "action": "auto_archive_promotions:count=15"}
+{"timestamp": "2026-04-11T00:20:14", "action": "search_emails:category:promotions in:inbox"}
+{"timestamp": "2026-04-11T00:20:14", "action": "archive_email:19d2d69b607ada57"}
+{"timestamp": "2026-04-11T00:20:15", "action": "archive_email:19d2c7b9e359aa74"}
+{"timestamp": "2026-04-11T00:20:16", "action": "archive_email:19d2af33c233ebbb"}
+{"timestamp": "2026-04-11T00:20:17", "action": "archive_email:19d2ac8624063883"}
+{"timestamp": "2026-04-11T00:20:18", "action": "archive_email:19d2ac4aed9497db"}
+{"timestamp": "2026-04-11T00:20:19", "action": "archive_email:19d2aa02c7af34f6"}
+{"timestamp": "2026-04-11T00:20:19", "action": "archive_email:19d2a885bbdf39e9"}
+{"timestamp": "2026-04-11T00:20:20", "action": "archive_email:19d2a7c8c5309947"}
+{"timestamp": "2026-04-11T00:20:21", "action": "archive_email:19d29b2cda74f785"}
+{"timestamp": "2026-04-11T00:20:22", "action": "archive_email:19d299bc6cf9be54"}
+{"timestamp": "2026-04-11T00:20:23", "action": "archive_email:19d2996a52b1551a"}
+{"timestamp": "2026-04-11T00:20:24", "action": "archive_email:19d2981c0a80cdff"}
+{"timestamp": "2026-04-11T00:20:24", "action": "archive_email:19d2973e7a59210f"}
+{"timestamp": "2026-04-11T00:20:25", "action": "archive_email:19d28f1857eb0598"}
+{"timestamp": "2026-04-11T00:20:26", "action": "archive_email:19d28da165a1dd0a"}
+{"timestamp": "2026-04-11T00:20:26", "action": "auto_archive_promotions:count=15"}
+{"timestamp": "2026-04-11T00:20:35", "action": "get_unread_emails"}
+{"timestamp": "2026-04-11T00:21:02", "action": "auto_reply_rules:count=1"}
+{"timestamp": "2026-04-11T00:21:10", "action": "get_unread_emails"}
+{"timestamp": "2026-04-11T00:21:47", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T00:21:56", "action": "search_emails:after:2026/04/10 before:2026/04/11"}
+{"timestamp": "2026-04-11T00:22:08", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T00:22:36", "action": "auto_reply_rules:count=3"}
+{"timestamp": "2026-04-11T00:22:44", "action": "get_unread_emails"}
+{"timestamp": "2026-04-11T00:22:44", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T00:24:03", "action": "auto_reply_rules:count=4"}
+{"timestamp": "2026-04-11T00:24:11", "action": "get_unread_emails"}
+{"timestamp": "2026-04-11T00:24:42", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T00:24:47", "action": "get_emails:1"}
+{"timestamp": "2026-04-11T00:24:58", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T00:25:15", "action": "auto_reply_rules:count=4"}
+{"timestamp": "2026-04-11T00:25:23", "action": "get_unread_emails"}
+{"timestamp": "2026-04-11T00:25:31", "action": "search_emails:after:2026/04/10 before:2026/04/11"}
+{"timestamp": "2026-04-11T00:25:42", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T00:26:11", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T00:26:47", "action": "auto_reply_rules:count=3"}
+{"timestamp": "2026-04-11T00:26:47", "action": "schedule_email:test@example.com:2024-12-01 09:00"}
+{"timestamp": "2026-04-11T00:26:47", "action": "schedule_email:test@example.com:2024-12-02 10:00"}
+{"timestamp": "2026-04-11T00:26:47", "action": "schedule_email:test@example.com:2024-12-03 11:00"}
+{"timestamp": "2026-04-11T00:26:47", "action": "schedule_email:test@example.com:2024-12-04 14:00"}
+{"timestamp": "2026-04-11T00:26:47", "action": "schedule_email:test@example.com:2024-12-05 16:00"}
+{"timestamp": "2026-04-11T00:26:54", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T00:27:00", "action": "get_emails:25"}
+{"timestamp": "2026-04-11T00:27:00", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-11T00:27:12", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T00:27:13", "action": "get_emails:25"}
+{"timestamp": "2026-04-11T00:27:13", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-11T00:27:29", "action": "get_emails:25"}
+{"timestamp": "2026-04-11T00:27:29", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-11T00:27:44", "action": "get_emails:25"}
+{"timestamp": "2026-04-11T00:27:44", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-11T00:27:58", "action": "get_emails:25"}
+{"timestamp": "2026-04-11T00:27:58", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-11T00:28:12", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T00:28:21", "action": "get_unread_emails"}
+{"timestamp": "2026-04-11T00:28:32", "action": "get_starred_emails"}
+{"timestamp": "2026-04-11T00:28:44", "action": "get_emails:25"}
+{"timestamp": "2026-04-11T00:28:44", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-11T00:28:44", "action": "email_activity_summary"}
+{"timestamp": "2026-04-11T00:28:57", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T00:29:07", "action": "get_unread_emails"}
+{"timestamp": "2026-04-11T00:29:17", "action": "get_starred_emails"}
+{"timestamp": "2026-04-11T00:29:31", "action": "get_emails:25"}
+{"timestamp": "2026-04-11T00:29:31", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-11T00:29:31", "action": "email_activity_summary"}
+{"timestamp": "2026-04-11T00:29:45", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T00:29:53", "action": "get_unread_emails"}
+{"timestamp": "2026-04-11T00:30:01", "action": "get_starred_emails"}
+{"timestamp": "2026-04-11T00:30:15", "action": "get_emails:25"}
+{"timestamp": "2026-04-11T00:30:15", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-11T00:30:15", "action": "email_activity_summary"}
+{"timestamp": "2026-04-11T00:30:26", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T00:30:34", "action": "get_unread_emails"}
+{"timestamp": "2026-04-11T00:30:45", "action": "get_starred_emails"}
+{"timestamp": "2026-04-11T00:30:59", "action": "get_emails:25"}
+{"timestamp": "2026-04-11T00:30:59", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-11T00:30:59", "action": "email_activity_summary"}
+{"timestamp": "2026-04-11T00:31:13", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T00:31:22", "action": "get_unread_emails"}
+{"timestamp": "2026-04-11T00:31:31", "action": "get_starred_emails"}
+{"timestamp": "2026-04-11T00:31:48", "action": "get_emails:25"}
+{"timestamp": "2026-04-11T00:31:48", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-11T00:31:48", "action": "email_activity_summary"}
+{"timestamp": "2026-04-11T00:32:06", "action": "get_emails:25"}
+{"timestamp": "2026-04-11T00:32:06", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-11T00:32:06", "action": "most_frequent_contacts"}
+{"timestamp": "2026-04-11T00:32:06", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T00:32:18", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T00:32:20", "action": "get_emails:25"}
+{"timestamp": "2026-04-11T00:32:20", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-11T00:32:20", "action": "most_frequent_contacts"}
+{"timestamp": "2026-04-11T00:32:28", "action": "send_email:shahnamya60@gmail.com:and"}
+{"timestamp": "2026-04-11T00:32:35", "action": "get_emails:25"}
+{"timestamp": "2026-04-11T00:32:35", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-11T00:32:35", "action": "most_frequent_contacts"}
+{"timestamp": "2026-04-11T00:32:40", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T00:32:50", "action": "get_emails:25"}
+{"timestamp": "2026-04-11T00:32:50", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-11T00:32:50", "action": "most_frequent_contacts"}
+{"timestamp": "2026-04-11T00:33:05", "action": "get_emails:25"}
+{"timestamp": "2026-04-11T00:33:05", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-11T00:33:05", "action": "most_frequent_contacts"}
+{"timestamp": "2026-04-11T00:33:05", "action": "confirm_action:{\"action\": \"delete email #123\", \"requires_confirmation\": true, \"confirmed\": false}"}
+{"timestamp": "2026-04-11T00:33:05", "action": "confirm_action:{\"action\": \"send email to boss@company.com\", \"requires_confirmation\": true, \"confirmed\": false}"}
+{"timestamp": "2026-04-11T00:33:05", "action": "confirm_action:{\"action\": \"archive 50 emails\", \"requires_confirmation\": true, \"confirmed\": false}"}
+{"timestamp": "2026-04-11T00:33:05", "action": "confirm_action:{\"action\": \"list labels\", \"requires_confirmation\": false, \"confirmed\": true}"}
+{"timestamp": "2026-04-11T00:33:05", "action": "confirm_action:{\"action\": \"restore email from trash\", \"requires_confirmation\": true, \"confirmed\": false}"}
+{"timestamp": "2026-04-11T00:33:05", "action": "sent email to alice@example.com"}
+{"timestamp": "2026-04-11T00:33:05", "action": "archived email ID 12345"}
+{"timestamp": "2026-04-11T00:33:05", "action": "deleted draft ID 67890"}
+{"timestamp": "2026-04-11T00:33:05", "action": "added label IMPORTANT to message abc"}
+{"timestamp": "2026-04-11T00:33:05", "action": "starred email from boss@company.com"}
+{"timestamp": "2026-04-11T00:33:10", "action": "draft_email:shahnamya60@gmail.com:Request for Paid Leave"}
+{"timestamp": "2026-04-11T00:33:22", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T00:34:16", "action": "send_email:shahnamya60@gmail.com:Request for Paid Leave"}
+{"timestamp": "2026-04-11T00:34:29", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T00:35:51", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T00:36:39", "action": "draft_email:namyashah60@gmail.com:Checking in on you"}
+{"timestamp": "2026-04-11T00:36:54", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T00:37:28", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T00:37:47", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:04:31", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:04:36", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:04:37", "action": "get_emails:10"}
+{"timestamp": "2026-04-11T11:04:49", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:04:57", "action": "get_emails:10"}
+{"timestamp": "2026-04-11T11:05:08", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:05:20", "action": "get_starred_emails"}
+{"timestamp": "2026-04-11T11:05:32", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:05:42", "action": "search_emails:from:glassdoor"}
+{"timestamp": "2026-04-11T11:05:54", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:06:03", "action": "search_emails:from:noreply@glassdoor.com"}
+{"timestamp": "2026-04-11T11:06:16", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:06:28", "action": "get_emails_by_label:INBOX"}
+{"timestamp": "2026-04-11T11:06:40", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:06:40", "action": "search_emails:newer_than:7d"}
+{"timestamp": "2026-04-11T11:06:52", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:08:00", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:08:32", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:08:32", "action": "send_email:namya.vishal.shah.campus@gmail.com:Test"}
+{"timestamp": "2026-04-11T11:08:46", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:09:01", "action": "send_email:namya.vishal.shah.campus@gmail.com:Draft Test"}
+{"timestamp": "2026-04-11T11:09:15", "action": "get_email_by_id:19d7b08aeb993e8f"}
+{"timestamp": "2026-04-11T11:09:16", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:09:17", "action": "reply_email:19d7b08aeb993e8f:no-reply@accounts.google.com"}
+{"timestamp": "2026-04-11T11:09:30", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:09:30", "action": "get_email_by_id:19d7b08aeb993e8f"}
+{"timestamp": "2026-04-11T11:09:32", "action": "reply_email:19d7b08aeb993e8f:no-reply@accounts.google.com"}
+{"timestamp": "2026-04-11T11:09:45", "action": "get_email_by_id:19d7b08aeb993e8f"}
+{"timestamp": "2026-04-11T11:09:46", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:09:46", "action": "send_email:namya.vishal.shah.campus@gmail.com:Fwd: Security alert"}
+{"timestamp": "2026-04-11T11:09:46", "action": "forward_email:19d7b08aeb993e8f:namya.vishal.shah.campus@gmail.com"}
+{"timestamp": "2026-04-11T11:09:58", "action": "send_email:namya.vishal.shah.campus@gmail.com:Reminder"}
+{"timestamp": "2026-04-11T11:09:59", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:10:13", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:10:16", "action": "send_email:namya.vishal.shah.campus@gmail.com:With File"}
+{"timestamp": "2026-04-11T11:10:29", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:15:47", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:15:53", "action": "draft_email:namya.vishal.shah.campus@gmail.com:Draft Test"}
+{"timestamp": "2026-04-11T11:16:05", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:16:27", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:16:41", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:16:59", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:17:01", "action": "schedule_email:namya.vishal.shah.campus@gmail.com:2026-12-01 10:00"}
+{"timestamp": "2026-04-11T11:17:14", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:17:57", "action": "send_email_with_attachment:namya.vishal.shah.campus@gmail.com:app/core/config.py"}
+{"timestamp": "2026-04-11T11:18:11", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:20:41", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:20:48", "action": "send_email:namya.vishal.shah.campus@gmail.com:Test"}
+{"timestamp": "2026-04-11T11:20:56", "action": "draft_email:namya.vishal.shah.campus@gmail.com:Draft Test"}
+{"timestamp": "2026-04-11T11:21:02", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:21:14", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:21:19", "action": "get_emails:10"}
+{"timestamp": "2026-04-11T11:21:20", "action": "get_email_by_id:19d7b17e71989993"}
+{"timestamp": "2026-04-11T11:21:21", "action": "reply_email:19d7b17e71989993:namya.vishal.shah.campus@gmail.com"}
+{"timestamp": "2026-04-11T11:21:32", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:21:38", "action": "get_email_by_id:19d7b17c42a9074b"}
+{"timestamp": "2026-04-11T11:21:39", "action": "reply_all:19d7b17c42a9074b"}
+{"timestamp": "2026-04-11T11:21:49", "action": "get_email_by_id:19d7b152992e5f0a"}
+{"timestamp": "2026-04-11T11:21:50", "action": "send_email:namya.vishal.shah.campus@gmail.com:Fwd: With File"}
+{"timestamp": "2026-04-11T11:21:50", "action": "forward_email:19d7b152992e5f0a:namya.vishal.shah.campus@gmail.com"}
+{"timestamp": "2026-04-11T11:21:50", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:21:59", "action": "schedule_email:namya.vishal.shah.campus@gmail.com:2026-12-01 10:00"}
+{"timestamp": "2026-04-11T11:22:04", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:22:16", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:22:23", "action": "send_email_with_attachment:namya.vishal.shah.campus@gmail.com:app/core/config.py"}
+{"timestamp": "2026-04-11T11:22:34", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:25:55", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:26:03", "action": "send_email:namya.vishal.shah.campus@gmail.com:Reminder"}
+{"timestamp": "2026-04-11T11:26:03", "action": "schedule_email:sent_immediately:namya.vishal.shah.campus@gmail.com"}
+{"timestamp": "2026-04-11T11:26:15", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:29:24", "action": "send_email:test@example.com:Scheduled 1"}
+{"timestamp": "2026-04-11T11:29:24", "action": "schedule_email:sent:test@example.com:2024-12-01 09:00"}
+{"timestamp": "2026-04-11T11:29:25", "action": "send_email:test@example.com:Scheduled 2"}
+{"timestamp": "2026-04-11T11:29:25", "action": "schedule_email:sent:test@example.com:2024-12-02 10:00"}
+{"timestamp": "2026-04-11T11:29:26", "action": "send_email:test@example.com:Scheduled 3"}
+{"timestamp": "2026-04-11T11:29:26", "action": "schedule_email:sent:test@example.com:2024-12-03 11:00"}
+{"timestamp": "2026-04-11T11:29:28", "action": "send_email:test@example.com:Scheduled 4"}
+{"timestamp": "2026-04-11T11:29:28", "action": "schedule_email:sent:test@example.com:2024-12-04 14:00"}
+{"timestamp": "2026-04-11T11:29:29", "action": "send_email:test@example.com:Scheduled 5"}
+{"timestamp": "2026-04-11T11:29:29", "action": "schedule_email:sent:test@example.com:2024-12-05 16:00"}
+{"timestamp": "2026-04-11T11:29:30", "action": "send_email:test@example.com:Scheduled 1"}
+{"timestamp": "2026-04-11T11:29:30", "action": "schedule_email:sent:test@example.com:2024-12-01 09:00"}
+{"timestamp": "2026-04-11T11:29:31", "action": "send_email:test@example.com:Scheduled 2"}
+{"timestamp": "2026-04-11T11:29:31", "action": "schedule_email:sent:test@example.com:2024-12-02 10:00"}
+{"timestamp": "2026-04-11T11:29:32", "action": "send_email:test@example.com:Scheduled 3"}
+{"timestamp": "2026-04-11T11:29:32", "action": "schedule_email:sent:test@example.com:2024-12-03 11:00"}
+{"timestamp": "2026-04-11T11:29:33", "action": "send_email:test@example.com:Scheduled 4"}
+{"timestamp": "2026-04-11T11:29:33", "action": "schedule_email:sent:test@example.com:2024-12-04 14:00"}
+{"timestamp": "2026-04-11T11:29:34", "action": "send_email:test@example.com:Scheduled 5"}
+{"timestamp": "2026-04-11T11:29:34", "action": "schedule_email:sent:test@example.com:2024-12-05 16:00"}
+{"timestamp": "2026-04-11T11:29:36", "action": "send_email:test@example.com:Scheduled 1"}
+{"timestamp": "2026-04-11T11:29:36", "action": "schedule_email:sent:test@example.com:2024-12-01 09:00"}
+{"timestamp": "2026-04-11T11:29:37", "action": "send_email:test@example.com:Scheduled 2"}
+{"timestamp": "2026-04-11T11:29:37", "action": "schedule_email:sent:test@example.com:2024-12-02 10:00"}
+{"timestamp": "2026-04-11T11:29:38", "action": "send_email:namya.vishal.shah.campus@gmail.com:Reminder"}
+{"timestamp": "2026-04-11T11:29:38", "action": "schedule_email:immediate:namya.vishal.shah.campus@gmail.com"}
+{"timestamp": "2026-04-11T11:29:38", "action": "send_email:test@example.com:Scheduled 3"}
+{"timestamp": "2026-04-11T11:29:38", "action": "schedule_email:sent:test@example.com:2024-12-03 11:00"}
+{"timestamp": "2026-04-11T11:29:39", "action": "send_email:test@example.com:Scheduled 4"}
+{"timestamp": "2026-04-11T11:29:39", "action": "schedule_email:sent:test@example.com:2024-12-04 14:00"}
+{"timestamp": "2026-04-11T11:29:40", "action": "send_email:test@example.com:Scheduled 5"}
+{"timestamp": "2026-04-11T11:29:40", "action": "schedule_email:sent:test@example.com:2024-12-05 16:00"}
+{"timestamp": "2026-04-11T11:29:43", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:29:55", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:30:45", "action": "draft_email:namya.vishal.shah.campus@gmail.com:Meeting"}
+{"timestamp": "2026-04-11T11:30:54", "action": "draft_email:namya.vishal.shah.campus@gmail.com:Meeting"}
+{"timestamp": "2026-04-11T11:30:58", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:31:06", "action": "send_email:namya.vishal.shah.campus@gmail.com:Meeting"}
+{"timestamp": "2026-04-11T11:31:10", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:31:22", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:31:24", "action": "list_labels"}
+{"timestamp": "2026-04-11T11:31:37", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:31:42", "action": "list_labels"}
+{"timestamp": "2026-04-11T11:31:55", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:32:33", "action": "get_starred_emails"}
+{"timestamp": "2026-04-11T11:32:45", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:32:57", "action": "get_starred_emails"}
+{"timestamp": "2026-04-11T11:33:11", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:35:23", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:35:24", "action": "create_label:MyTestLabel"}
+{"timestamp": "2026-04-11T11:35:38", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:35:46", "action": "get_starred_emails"}
+{"timestamp": "2026-04-11T11:35:58", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:36:20", "action": "get_starred_emails"}
+{"timestamp": "2026-04-11T11:36:29", "action": "mark_as_read:19d78aa72b2d0bf9"}
+{"timestamp": "2026-04-11T11:36:31", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:36:45", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:37:20", "action": "mark_as_read:19d78aa72b2d0bf9"}
+{"timestamp": "2026-04-11T11:37:25", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:37:33", "action": "mark_as_read:19d78aa72b2d0bf9"}
+{"timestamp": "2026-04-11T11:37:36", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:37:48", "action": "get_emails:10"}
+{"timestamp": "2026-04-11T11:37:50", "action": "mark_as_read:19d7b220072c0b42"}
+{"timestamp": "2026-04-11T11:37:52", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:38:04", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:38:18", "action": "get_unread_emails"}
+{"timestamp": "2026-04-11T11:38:32", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:38:54", "action": "get_unread_emails"}
+{"timestamp": "2026-04-11T11:38:54", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:39:12", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:39:14", "action": "get_unread_emails"}
+{"timestamp": "2026-04-11T11:39:26", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:39:31", "action": "trash_email:19d7b1fed7aa95bc"}
+{"timestamp": "2026-04-11T11:39:44", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:39:58", "action": "get_email_by_id:19d7b213354e0074"}
+{"timestamp": "2026-04-11T11:40:10", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:40:26", "action": "get_email_by_id:19d7b213354e0074"}
+{"timestamp": "2026-04-11T11:40:43", "action": "get_emails:10"}
+{"timestamp": "2026-04-11T11:40:46", "action": "get_email_by_id:19d7b29b0b37942f"}
+{"timestamp": "2026-04-11T11:40:48", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:41:00", "action": "get_email_by_id:19d7b29b0b37942f"}
+{"timestamp": "2026-04-11T11:41:01", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:41:14", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:41:36", "action": "get_email_by_id:19d7b29b0b37942f"}
+{"timestamp": "2026-04-11T11:41:40", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:41:52", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:45:00", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:45:10", "action": "get_emails:10"}
+{"timestamp": "2026-04-11T11:45:12", "action": "get_email_by_id:19d7b29b0b37942f"}
+{"timestamp": "2026-04-11T11:45:12", "action": "get_attachments:19d7b29b0b37942f"}
+{"timestamp": "2026-04-11T11:45:25", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:45:39", "action": "get_email_by_id:19d7b29b0b37942f"}
+{"timestamp": "2026-04-11T11:45:39", "action": "get_attachments:19d7b29b0b37942f"}
+{"timestamp": "2026-04-11T11:45:46", "action": "get_email_by_id:19d7b29b0b37942f"}
+{"timestamp": "2026-04-11T11:45:46", "action": "get_attachments:19d7b29b0b37942f"}
+{"timestamp": "2026-04-11T11:45:51", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:46:04", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:46:11", "action": "set_email_reminder:19d7b29b0b37942f:2026-04-11 11:56"}
+{"timestamp": "2026-04-11T11:46:26", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:50:22", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:50:22", "action": "get_emails:10"}
+{"timestamp": "2026-04-11T11:50:23", "action": "get_email_by_id:19d7b29b0b37942f"}
+{"timestamp": "2026-04-11T11:50:23", "action": "get_attachments:19d7b29b0b37942f"}
+{"timestamp": "2026-04-11T11:50:34", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:54:39", "action": "get_email_by_id:19d7b29b0b37942f"}
+{"timestamp": "2026-04-11T11:54:39", "action": "get_attachments:19d7b29b0b37942f"}
+{"timestamp": "2026-04-11T11:54:57", "action": "get_emails:10"}
+{"timestamp": "2026-04-11T11:54:58", "action": "get_email_by_id:19d7b29b0b37942f"}
+{"timestamp": "2026-04-11T11:54:58", "action": "get_attachments:19d7b29b0b37942f"}
+{"timestamp": "2026-04-11T11:54:58", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:54:59", "action": "get_email_by_id:19d7b29b0b37942f"}
+{"timestamp": "2026-04-11T11:54:59", "action": "download_attachment:19d7b29b0b37942f:ANGjdJ-0owzN90kr1lq4EZkuk5mCfwo3EwGIeUfHmnCKAWoMUXGPS9e6kk3cj_KJtCoVMeJ1zPB4XV87KPWXabs1Cmy8XOa2sciU_Ud1JI2ypCAUg-WsSIyBvUSnoqzNWSCIwl_smwu6JddEb9rFbYvF9q-fNNB7jy5z-cGf_xf94ya3p1cMJgjUbkobz9bfnmO2u6jGH8tEw7fsBDQXkr6ct0SrJoUkOoj1s3QjQMnOqnAYEwb6CP1VFNeSHJCDc4yWG8DmTsHQENjUH4TFrGLtX0HTL61y7iL9apMd5LQL6znRilIHVzmD00QgIt0"}
+{"timestamp": "2026-04-11T11:55:12", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:59:32", "action": "get_emails:10"}
+{"timestamp": "2026-04-11T11:59:35", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T11:59:36", "action": "get_email_by_id:19d7b29b0b37942f"}
+{"timestamp": "2026-04-11T11:59:36", "action": "get_attachments:19d7b29b0b37942f"}
+{"timestamp": "2026-04-11T11:59:37", "action": "download_attachment:19d7b29b0b37942f:ANGjdJ_BXvrj7lpVoPFSQIA2uWxCQxqsbeaoHB0yxhv_vmklSNO_Ga1i2T55LtGoXTm7ymOcj9rzjBy6bcuKUpi82OFMXmmWuqGYsxejX6qhA0rNhPIOQlz95aFG5Ib3H42PKShTBLG9PQJXmftGys0DYmm0AaS4EuNoxWmqYu_r9cV9qsxkaD0HhjcTX76-8K279Gb2qxAJTHAxXOHm999nJKl2rGfch3qYPvb5AHOFECZ0n6DjmGK-G1VJwj1CztC-8uW0YkwiyGjZGEJyjMCjcD_rEKluWUDadPqtzK3oSjWpSeM_9jxG46HNc-s"}
+{"timestamp": "2026-04-11T11:59:50", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:00:22", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:00:26", "action": "search_emails:newer_than:1d"}
+{"timestamp": "2026-04-11T12:00:32", "action": "get_email_by_id:19d7b29b0b37942f"}
+{"timestamp": "2026-04-11T12:00:39", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:00:43", "action": "get_email_by_id:19d7b220072c0b42"}
+{"timestamp": "2026-04-11T12:00:52", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:01:04", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:01:08", "action": "get_email_by_id:19d7b29b0b37942f"}
+{"timestamp": "2026-04-11T12:01:13", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:01:15", "action": "get_email_by_id:19d7b220072c0b42"}
+{"timestamp": "2026-04-11T12:01:25", "action": "get_email_by_id:19d7b213354e0074"}
+{"timestamp": "2026-04-11T12:01:25", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:01:34", "action": "get_email_by_id:19d7b29b0b37942f"}
+{"timestamp": "2026-04-11T12:01:37", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:01:47", "action": "get_email_by_id:19d7b220072c0b42"}
+{"timestamp": "2026-04-11T12:01:49", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:01:58", "action": "get_email_by_id:19d7b29b0b37942f"}
+{"timestamp": "2026-04-11T12:02:02", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:02:12", "action": "get_email_by_id:19d7b213354e0074"}
+{"timestamp": "2026-04-11T12:02:12", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:02:24", "action": "get_email_by_id:19d7b29b0b37942f"}
+{"timestamp": "2026-04-11T12:02:25", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:02:38", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:02:49", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:02:49", "action": "get_email_by_id:19d7b213354e0074"}
+{"timestamp": "2026-04-11T12:03:02", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:03:17", "action": "get_email_by_id:19d7b29b0b37942f"}
+{"timestamp": "2026-04-11T12:03:17", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:03:26", "action": "get_email_by_id:19d7b29b0b37942f"}
+{"timestamp": "2026-04-11T12:03:28", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:03:33", "action": "get_email_by_id:19d7b29b0b37942f"}
+{"timestamp": "2026-04-11T12:03:42", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:03:53", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:04:05", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:06:21", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:06:38", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:06:47", "action": "get_emails:10"}
+{"timestamp": "2026-04-11T12:07:02", "action": "search_emails:newer_than:1d"}
+{"timestamp": "2026-04-11T12:07:02", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:07:16", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:07:28", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:07:41", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:27:05", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:27:17", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:27:29", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:27:40", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:27:53", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:28:05", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:28:16", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:28:27", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:28:38", "action": "get_email_by_id:19d7b29b0b37942f"}
+{"timestamp": "2026-04-11T12:28:38", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:28:49", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:29:00", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:29:24", "action": "get_unread_emails"}
+{"timestamp": "2026-04-11T12:29:49", "action": "auto_label_emails"}
+{"timestamp": "2026-04-11T12:30:02", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:30:38", "action": "get_emails:25"}
+{"timestamp": "2026-04-11T12:30:38", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-11T12:30:49", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:31:02", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:31:08", "action": "get_emails:25"}
+{"timestamp": "2026-04-11T12:31:08", "action": "count_emails_by_sender"}
+{"timestamp": "2026-04-11T12:31:08", "action": "most_frequent_contacts"}
+{"timestamp": "2026-04-11T12:31:20", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:31:34", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:31:40", "action": "search_emails:newer_than:1d"}
+{"timestamp": "2026-04-11T12:31:52", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:32:46", "action": "search_emails:after:2026/04/10 before:2026/04/11"}
+{"timestamp": "2026-04-11T12:32:58", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:33:15", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:33:48", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:34:11", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:37:14", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:37:52", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:38:06", "action": "send_email:shahnamya60@gmail.com:Hi"}
+{"timestamp": "2026-04-11T12:38:18", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T12:38:22", "action": "draft_email:shahnamya60@gmail.com:Hi"}
+{"timestamp": "2026-04-11T14:08:11", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T14:08:26", "action": "send_email:shahnamya60@gmail.com:Hi"}
+{"timestamp": "2026-04-11T14:08:37", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T14:09:15", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T14:10:57", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T14:11:09", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T14:12:15", "action": "send_email:shahnamya60@gmail.com:[No subject provided in the request, using context if available]"}
+{"timestamp": "2026-04-11T14:12:26", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T14:17:59", "action": "send_email:namya.vishal.shah.campus@gmail.com:hi"}
+{"timestamp": "2026-04-11T14:18:13", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T14:18:59", "action": "get_emails:20"}
+{"timestamp": "2026-04-11T14:19:06", "action": "send_email_with_attachment:namya.vishal.shah.campus@gmail.com:C:\\Users\\Admin\\Desktop\\all Importants\\MCP project\\gmailmcp\\data\\uploads\\28th_ticket__1__3.pdf"}
+{"timestamp": "2026-04-11T14:19:18", "action": "get_emails:20"}

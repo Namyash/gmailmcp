@@ -37,6 +37,31 @@ function renderMarkdown(text) {
     .replace(/\n/g, "<br>");
 }
 
+function renderAgentMessage(text) {
+  // Split out any [DOWNLOAD_BUTTON|filename|att_id] markers
+  const parts = text.split(/(\[DOWNLOAD_BUTTON\|[^\]]+\])/g);
+  const container = document.createDocumentFragment();
+
+  parts.forEach((part) => {
+    const match = part.match(/^\[DOWNLOAD_BUTTON\|([^|]+)\|([^\]]+)\]$/);
+    if (match) {
+      const filename = match[1];
+      const btn = document.createElement("a");
+      btn.href = "/api/download_attachment";
+      btn.download = filename;
+      btn.className = "download-btn";
+      btn.innerHTML = `⬇ Download <strong>${escapeHtml(filename)}</strong>`;
+      container.appendChild(btn);
+    } else if (part.trim()) {
+      const span = document.createElement("span");
+      span.innerHTML = renderMarkdown(part);
+      container.appendChild(span);
+    }
+  });
+
+  return container;
+}
+
 function appendMessage(role, text) {
   const article = document.createElement("article");
   article.className = `message ${role}`;
@@ -48,7 +73,7 @@ function appendMessage(role, text) {
   const body = document.createElement("div");
   body.className = "message-body";
   if (role === "agent") {
-    body.innerHTML = renderMarkdown(text);
+    body.appendChild(renderAgentMessage(text));
   } else {
     body.textContent = text;
   }

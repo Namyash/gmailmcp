@@ -616,3 +616,22 @@ body {
   .workspace-panel { height: 90vh; }
   .email-drawer { width: calc(100% - var(--pad) * 2); }
 }
+
+
+/* ── Download button ── */
+.download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 7px 14px;
+  background: #1a73e8;
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.download-btn:hover { background: #1558b0; }

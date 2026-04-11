@@ -6,6 +6,7 @@ import sys
 
 from app.core.mcp import MCPServer
 from app.core.orchestrator import run_agent
+from app.integrations.gmail.core import _ensure_scheduler_running
 from app.integrations.gmail.registry import GMAIL_TOOLS
 from app.tools.calculator import calculator
 from app.tools.filesystem import list_files, read_file
@@ -28,6 +29,9 @@ def build_server() -> MCPServer:
     # from app.integrations.calendar.registry import CALENDAR_TOOLS
     # for tool_name, tool_func in CALENDAR_TOOLS.items():
     #     mcp.register_tool(tool_name, tool_func)
+
+    # Start the email scheduler watcher (picks up any pending jobs from store)
+    _ensure_scheduler_running()
 
     return mcp
 

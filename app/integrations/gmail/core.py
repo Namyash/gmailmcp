@@ -6,12 +6,14 @@ import base64
 import html
 import json
 import re
+import threading
 import time
 from datetime import datetime
 from email import encoders
 from email.mime.base import MIMEBase
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
+from pathlib import Path
 from typing import Any
 
 from google.auth.transport.requests import Request
@@ -28,10 +30,13 @@ from app.core.config import (
     DOWNLOADS_DIR,
     DRAFTS_STORE,
     GMAIL_SCOPES as SCOPES,
+    PROJECT_ROOT,
     REMINDER_STORE,
     SCHEDULE_STORE,
     TOKEN_FILE,
 )
+
+BASE_DIR = PROJECT_ROOT  # base for resolving relative file paths
 
 
 # ─── Utility ──────────────────────────────────────────────────────────────────
@@ -780,13 +785,14 @@ def move_to_folder(message_id: str, folder: str) -> dict[str, Any]:
 
 
 def delete_email(message_id: str) -> dict[str, str]:
-    """Permanently delete an email (cannot be undone)."""
-    service = authenticate_gmail()
-    gmail_call(
-        lambda: service.users().messages().delete(userId="me", id=message_id).execute()
-    )
-    log_email_action(f"delete_email:{message_id}")
-    return {"status": "deleted", "message_id": message_id}
+    """Delete an email by moving it to Trash.
+
+    Permanent deletion requires the https://mail.google.com/ scope which is
+    beyond gmail.modify. Trashing is the safe equivalent within the current scope.
+    """
+    result = trash_email(message_id)
+    log_email_action(f"delete_email(trashed):{message_id}")
+    return {"status": "deleted", "message_id": message_id, "note": "moved to Trash"}
 
 
 def trash_email(message_id: str) -> dict[str, Any]:
@@ -821,7 +827,7 @@ def get_attachments(message_id: str) -> list[dict[str, str]]:
     return attachments
 
 
-def download_attachment(message_id: str, attachment_id: str) -> dict[str, str]:
+def download_attachment(message_id: str, attachment_id: str, filename: str = "") -> dict[str, str]:
     """Download an attachment into a local cache (use save_attachment_to_disk to persist)."""
     service = authenticate_gmail()
     attachment = gmail_call(
@@ -833,11 +839,12 @@ def download_attachment(message_id: str, attachment_id: str) -> dict[str, str]:
     if not raw_data:
         raise ValueError("Attachment data is empty.")
     decoded = base64.urlsafe_b64decode(raw_data.encode("utf-8"))
-    email = get_email_by_id(message_id)
-    filename = next(
-        (item["filename"] for item in email.get("attachments", []) if item.get("attachment_id") == attachment_id),
-        f"attachment_{attachment_id[:8]}.bin",
-    )
+    if not filename:
+        email_data = get_email_by_id(message_id)
+        filename = next(
+            (item["filename"] for item in email_data.get("attachments", []) if item.get("attachment_id") == attachment_id),
+            f"attachment_{attachment_id[:8]}.bin",
+        )
     save_json_file(ATTACHMENT_CACHE_FILE, {
         "message_id": message_id,
         "attachment_id": attachment_id,
@@ -871,34 +878,146 @@ def save_attachment_to_disk(path: str) -> dict[str, str]:
 
 # ─── Scheduling / Reminder tools ─────────────────────────────────────────────
 
-def schedule_email(to: str, subject: str, body: str, time: str) -> dict[str, str]:
-    """Store a scheduled email locally.
+# ── Persistent scheduler ──────────────────────────────────────────────────────
+# Gmail API v1 does NOT expose native scheduled sending to the public.
+# We implement a persistent scheduler: jobs are saved to SCHEDULE_STORE and a
+# background watcher thread fires them at the right time even after restarts.
 
-    Note: This saves the intent locally only. You must run a separate scheduler
-    (e.g. a cron job calling send_email) to actually deliver it at the given time.
+_SCHEDULER_STARTED = False
+_SCHEDULER_LOCK = threading.Lock()
+
+
+def _parse_schedule_time(time_str: str) -> datetime | None:
+    """Try multiple formats and return a datetime or None."""
+    # Normalise AM/PM variants: "11:27 am" → "11:27 AM"
+    time_str = re.sub(r'\s*(am|pm)\s*$', lambda m: ' ' + m.group(1).upper(), time_str.strip(), flags=re.IGNORECASE)
+    formats = [
+        "%Y-%m-%d %H:%M",
+        "%Y/%m/%d %H:%M",
+        "%Y-%m-%dT%H:%M",
+        "%Y-%m-%d %I:%M %p",
+        "%Y/%m/%d %I:%M %p",
+        "%Y-%m-%d %I:%M%p",
+    ]
+    for fmt in formats:
+        try:
+            return datetime.strptime(time_str, fmt)
+        except ValueError:
+            continue
+    return None
+
+
+def _scheduler_worker() -> None:
+    """Background daemon thread: polls SCHEDULE_STORE every 30 s and fires due jobs."""
+    while True:
+        try:
+            store = load_json_file(SCHEDULE_STORE, [])
+            changed = False
+            for item in store:
+                if item.get("status") != "pending":
+                    continue
+                target_dt = _parse_schedule_time(item.get("scheduled_time", ""))
+                if target_dt is None:
+                    item["status"] = "error"
+                    item["error"] = "unparseable time"
+                    changed = True
+                    continue
+                if datetime.now() >= target_dt:
+                    try:
+                        send_email(
+                            to=item["to"],
+                            subject=item["subject"],
+                            body=item["body"],
+                        )
+                        item["status"] = "sent"
+                        item["sent_at"] = now_iso()
+                        log_email_action(f"schedule_email:sent:{item['to']}:{item['scheduled_time']}")
+                    except Exception as exc:
+                        item["status"] = "error"
+                        item["error"] = str(exc)
+                        log_email_action(f"schedule_email:error:{item['to']}:{exc}")
+                    changed = True
+            if changed:
+                save_json_file(SCHEDULE_STORE, store)
+        except Exception:
+            pass  # never crash the watcher
+        time.sleep(30)
+
+
+def _ensure_scheduler_running() -> None:
+    """Start the background watcher thread once per process."""
+    global _SCHEDULER_STARTED
+    with _SCHEDULER_LOCK:
+        if not _SCHEDULER_STARTED:
+            t = threading.Thread(target=_scheduler_worker, daemon=True, name="email-scheduler")
+            t.start()
+            _SCHEDULER_STARTED = True
+
+
+def schedule_email(to: str, subject: str, body: str, time: str) -> dict[str, str]:
+    """Schedule an email to be sent at a specified future time.
+
+    The job is persisted to SCHEDULE_STORE so it survives server restarts.
+    A background watcher thread checks every 30 seconds and sends via Gmail API
+    when the scheduled time arrives.
+
+    Note: Gmail API v1 does not expose native 'Scheduled' folder scheduling to
+    third-party apps — the email will appear in Sent (not Scheduled) once delivered.
     """
     if not validate_email_address(to):
         raise ValueError(f"Invalid recipient email address: '{to}'")
     if not isinstance(time, str) or not time.strip():
-        raise ValueError("time must be a non-empty string (e.g. '2025-06-01 09:00').")
-    scheduled = load_json_file(SCHEDULE_STORE, [])
-    item = {
-        "id": f"schedule-{len(scheduled) + 1}",
+        raise ValueError("time must be a non-empty string (e.g. '2026-12-01 09:00').")
+
+    target_dt = _parse_schedule_time(time)
+    if target_dt is None:
+        raise ValueError(
+            f"Could not parse time '{time}'. "
+            "Use format: YYYY-MM-DD HH:MM  or  YYYY-MM-DD HH:MM AM/PM"
+        )
+
+    now = datetime.now()
+    delay_secs = (target_dt - now).total_seconds()
+
+    # If time is already past (or within 60 s) send immediately
+    if delay_secs <= 60:
+        result = send_email(to=to, subject=subject, body=body)
+        log_email_action(f"schedule_email:immediate:{to}")
+        return {
+            "status": "sent",
+            "scheduled_time": time,
+            "note": "Scheduled time was in the past or too soon — email sent immediately.",
+        }
+
+    # Persist the job
+    store = load_json_file(SCHEDULE_STORE, [])
+    item_id = f"schedule-{len(store) + 1}"
+    store.append({
+        "id": item_id,
         "to": to,
         "subject": subject,
         "body": body,
         "scheduled_time": time.strip(),
         "created_at": now_iso(),
         "status": "pending",
-    }
-    scheduled.append(item)
-    save_json_file(SCHEDULE_STORE, scheduled)
-    log_email_action(f"schedule_email:{to}:{time}")
+    })
+    save_json_file(SCHEDULE_STORE, store)
+    log_email_action(f"schedule_email:queued:{to}:{time}")
+
+    # Make sure the watcher is running
+    _ensure_scheduler_running()
+
+    hrs, mins = divmod(int(delay_secs // 60), 60)
+    when_str = f"{hrs}h {mins}m" if hrs else f"{mins}m"
+
     return {
         "status": "scheduled",
-        "schedule_id": item["id"],
+        "schedule_id": item_id,
         "scheduled_time": time,
-        "note": "Stored locally. A background process must send it at the scheduled time.",
+        "note": (
+            f"Email queued — will be sent automatically in {when_str} (at {time}). "
+            "It will appear in your Sent folder once delivered."
+        ),
     }
 
 
