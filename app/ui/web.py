@@ -52,6 +52,10 @@ class AgentWebServer:
                     self._handle_email_detail()
                     return
 
+                if self.path.startswith("/api/download_attachment"):
+                    self._handle_download_attachment()
+                    return
+
                 if self.path.startswith("/assets/"):
                     relative_path = self.path.removeprefix("/")
                     self._serve_file(relative_path)
@@ -160,6 +164,33 @@ class AgentWebServer:
                     return
 
                 self._send_json({"email": result.get("result", {})})
+
+            def _handle_download_attachment(self) -> None:
+                """Serve the cached attachment as a browser file download."""
+                import base64
+                from app.core.config import ATTACHMENT_CACHE_FILE
+                from app.integrations.gmail.core import load_json_file
+
+                cache = load_json_file(ATTACHMENT_CACHE_FILE, {})
+                if not cache or "content_b64" not in cache:
+                    self._send_json({"error": "No attachment cached. Download it via chat first."}, status=HTTPStatus.NOT_FOUND)
+                    return
+
+                filename = cache.get("filename", "attachment.bin")
+                data = base64.b64decode(cache["content_b64"].encode("utf-8"))
+                mime_type, _ = mimetypes.guess_type(filename)
+                mime_type = mime_type or "application/octet-stream"
+
+                safe_filename = re.sub(r'[^\w.\-]', '_', filename)
+                self.send_response(HTTPStatus.OK)
+                self.send_header("Content-Type", mime_type)
+                self.send_header("Content-Length", str(len(data)))
+                self.send_header("Content-Disposition", f'attachment; filename="{safe_filename}"')
+                self.end_headers()
+                try:
+                    self.wfile.write(data)
+                except (BrokenPipeError, ConnectionAbortedError, ConnectionResetError):
+                    pass
 
             def _handle_upload(self) -> None:
                 """Accept a multipart file upload and remember it for this session."""

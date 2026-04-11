@@ -32,6 +32,7 @@ Your speciality is Gmail, and your mission is to expand across all of Google Wor
 ━━━ ⚠️  CRITICAL RULES — MUST FOLLOW ━━━
 
 **ACT FIRST — do NOT ask for clarification when you have enough to act.**
+0. CONTEXT FOLLOW-UPS: If the user says a short phrase like "give me today's", "show yesterday's", "what about last week", "now show this month's" — look at the prior conversation. If you were just discussing emails, treat it as an email request and call search_emails with the right date query using today's date as reference.
 1. If the user says "write the body yourself" or "you decide" → compose a professional body and call the tool.
 2. If the user says "draft it", "save it", "send it", "do it" → extract to/subject/body from history and call the tool.
 3. If the user says "send to both emails" → call send_email TWICE (once per recipient).
@@ -194,16 +195,33 @@ def _init_state(state: dict[str, Any]) -> None:
     state.setdefault("last_send_args", None)
     state.setdefault("last_send_file_args", None)
     state.setdefault("last_uploaded_file", None)
+    # Draft state
+    state.setdefault("last_draft_id", None)
+    state.setdefault("last_draft_args", None)
+    # Pending tool call (when Gemma leaks raw tool call text before user confirms)
+    state.setdefault("pending_action", None)
 
 
-_MAX_HISTORY_MSG_CHARS = 1500  # cap any single message stored in history
+_MAX_HISTORY_MSG_CHARS = 800   # cap per message stored in history
+_MAX_TOTAL_PAYLOAD_CHARS = 12_000  # hard cap on total chars sent to LM Studio
+
+
+def _clean_content(content: str) -> str:
+    """Strip HTML noise, zero-width chars, and excessive whitespace from content."""
+    # Remove zero-width / invisible Unicode spacers (common in email newsletters)
+    content = re.sub(r"[\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff\u00ad]", "", content)
+    # Collapse runs of whitespace/newlines
+    content = re.sub(r"\n{3,}", "\n\n", content)
+    content = re.sub(r"[ \t]{2,}", " ", content)
+    return content.strip()
 
 
 def _trim_for_history(content: str) -> str:
-    """Truncate a message so the rolling history doesn't overflow the model context."""
+    """Clean and truncate a message so the rolling history doesn't overflow the model context."""
+    content = _clean_content(content)
     if len(content) <= _MAX_HISTORY_MSG_CHARS:
         return content
-    return content[:_MAX_HISTORY_MSG_CHARS] + "\n…[truncated for context]"
+    return content[:_MAX_HISTORY_MSG_CHARS] + "\n[truncated]"
 
 
 def _add_to_history(state: dict[str, Any], role: str, content: str) -> None:
@@ -214,17 +232,65 @@ def _add_to_history(state: dict[str, Any], role: str, content: str) -> None:
         state["conversation_history"] = state["conversation_history"][-CONTEXT_WINDOW:]
 
 
+def _enforce_payload_limit(messages: list[dict[str, str]]) -> list[dict[str, str]]:
+    """Ensure the total chars in the payload stays under _MAX_TOTAL_PAYLOAD_CHARS.
+
+    Keeps the system message(s) and the last user turn intact.
+    Drops or trims the oldest history messages first.
+    """
+    total = sum(len(m["content"]) for m in messages)
+    if total <= _MAX_TOTAL_PAYLOAD_CHARS:
+        return messages
+
+    # Separate: system messages (keep), history (trim from oldest)
+    system_msgs = [m for m in messages if m["role"] == "system"]
+    other_msgs = [m for m in messages if m["role"] != "system"]
+
+    system_budget = sum(len(m["content"]) for m in system_msgs)
+    available = _MAX_TOTAL_PAYLOAD_CHARS - system_budget
+
+    # Always keep the last user message (the current query)
+    if other_msgs:
+        last = other_msgs[-1]
+        other_msgs = other_msgs[:-1]
+        available -= len(last["content"])
+
+    # Fill from newest history backwards
+    kept = []
+    for msg in reversed(other_msgs):
+        chunk = len(msg["content"])
+        if available - chunk >= 0:
+            kept.insert(0, msg)
+            available -= chunk
+        else:
+            # Partial: trim to fit
+            if available > 100:
+                trimmed = dict(msg)
+                trimmed["content"] = msg["content"][:available] + "[truncated]"
+                kept.insert(0, trimmed)
+            break
+
+    return system_msgs + kept + ([last] if other_msgs is not None else [])
+
+
 def _build_llm_messages(state: dict[str, Any], user_input: str) -> list[dict[str, str]]:
     """Build the full message list for the LLM including system prompt and history."""
     messages: list[dict[str, str]] = [
         {"role": "system", "content": SYSTEM_PROMPT},
     ]
 
-    # Inject current email context so the LLM can reference "last email"
+    # Inject current email context — only essential fields, body capped at 500 chars
     last = _get_last_email(state)
     if last:
-        ctx = {k: last.get(k, "") for k in
-               ("id", "thread_id", "from", "to", "subject", "date", "snippet", "body")}
+        body_preview = _clean_content(last.get("body", "") or last.get("snippet", ""))[:500]
+        ctx = {
+            "id": last.get("id", ""),
+            "from": last.get("from", ""),
+            "to": last.get("to", ""),
+            "subject": last.get("subject", ""),
+            "date": last.get("date", ""),
+            "body": body_preview,
+        }
         messages.append({
             "role": "system",
             "content": (
@@ -244,9 +310,11 @@ def _build_llm_messages(state: dict[str, Any], user_input: str) -> list[dict[str
     messages.extend(state["conversation_history"])
 
     # Replace the last user message with the current input
-    # (it was already added to history before this call, so pop it then re-add)
     if messages and messages[-1]["role"] == "user":
         messages[-1]["content"] = user_input
+
+    # Hard cap: drop/trim oldest history if total payload is too large
+    messages = _enforce_payload_limit(messages)
 
     return messages
 
@@ -315,6 +383,8 @@ def _sanitize_llm_reply(text: str) -> str:
     cleaned = _normalise_model_markup(text)
     # Strip <|tool_call>... blocks entirely
     cleaned = re.sub(r"<\|tool_call\b[^>]*>[\s\S]*?(?=\n\n|\Z)", "", cleaned).strip()
+    # Strip residual call:tool_name{...} artifacts left after token removal
+    cleaned = re.sub(r"\bcall:\s*\w+\s*\{[\s\S]*?\}", "", cleaned).strip()
     # Strip residual <|...|> tokens
     cleaned = re.sub(r"<\|[^|>]+\|?>", "", cleaned).strip()
     cleaned = re.sub(r"\}\s*$", "", cleaned).strip() if cleaned.count("{") < cleaned.count("}") else cleaned
@@ -468,11 +538,11 @@ def _fmt_email(email: dict[str, Any], body: bool = False) -> str:
         f"   **Date:** {email.get('date', '')}",
         f"   **ID:** {email.get('id', '')}",
     ]
-    snippet = email.get("snippet", "").strip()
+    snippet = _clean_content(email.get("snippet", "") or "")
     if snippet and not body:
-        lines.append(f"   **Preview:** {snippet}")
+        lines.append(f"   **Preview:** {snippet[:200]}")
     if body:
-        b = email.get("body", "").strip()
+        b = _clean_content(email.get("body", "") or "")
         if b:
             lines.append(f"\n{b}")
     atts = email.get("attachments", [])
@@ -712,6 +782,13 @@ def _execute(tool_name: str, tool_args: Any, mcp, state: dict[str, Any]) -> str:
             state["last_send_args"] = dict(tool_args) if isinstance(tool_args, dict) else {}
         if tool_name == "send_email_with_attachment":
             state["last_send_file_args"] = dict(tool_args) if isinstance(tool_args, dict) else {}
+        if tool_name == "draft_email":
+            r = result.get("result") or {}
+            if isinstance(r, dict):
+                state["last_draft_id"] = r.get("draft_id", "")
+            state["last_draft_args"] = dict(tool_args) if isinstance(tool_args, dict) else {}
+            # Clear pending action — draft was just saved
+            state["pending_action"] = None
     return _format_result(tool_name, result, state)
 
 
@@ -746,62 +823,85 @@ def _extract_email_address(text: str) -> str | None:
     return m.group(0) if m else None
 
 
-def _parse_send_command(text: str) -> dict[str, str] | None:
-    email = _extract_email_address(text)
-    if not email:
+def _parse_compose_command(text: str) -> dict[str, str] | None:
+    """Parse any compose-style command into fields: to, subject, body, [file_path], [time].
+
+    Handles all variants:
+      - send / draft / schedule an email to X with subject Y and body Z
+      - send ... attach the file PATH
+      - send ... at DATETIME (schedule)
+    Returns a dict with guaranteed 'to', 'subject', 'body' plus optional 'file_path' and 'time'.
+    Returns None if the text doesn't look like a compose command.
+    """
+    to_addr = _extract_email_address(text)
+    if not to_addr:
         return None
 
-    if not re.search(r"\b(send|mail|email|write)\b", text, re.IGNORECASE):
+    # Must have a compose verb
+    if not re.search(r"\b(send|draft|compose|write|schedule|mail)\b", text, re.IGNORECASE):
         return None
 
-    subject_match = re.search(
-        r"subject(?:\s+as)?\s+(?P<subject>.+?)(?=\s+(?:and\s+)?(?:body|message|saying)\b|$)",
-        text,
-        re.IGNORECASE | re.DOTALL,
-    )
-    body_match = re.search(
-        r"(?:\b(?:body|message)(?:\s+as)?\s+|(?:\bsaying\s+))(?P<body>.+)$",
-        text,
-        re.IGNORECASE | re.DOTALL,
+    # ── subject ── everything between "subject" keyword and "body/message/saying/attach/at <datetime>"
+    subject_m = re.search(
+        r'\bsubject(?:\s+(?:as|is|:))?\s+"?(?P<subject>.+?)"?'
+        r'(?=\s+(?:and\s+)?(?:body|message|saying|attach|with\s+body)\b'
+        r'|\s+at\s+\d{4}[-/]\d{1,2}[-/]\d{1,2}'
+        r'|$)',
+        text, re.IGNORECASE | re.DOTALL,
     )
 
-    if subject_match and body_match:
-        return {
-            "to": email.strip().strip(".,"),
-            "subject": subject_match.group("subject").strip().strip("\"' "),
-            "body": body_match.group("body").strip().strip("\"' "),
-        }
-
-    m = re.search(
-        r"send\s+(?:an?\s+)?(?:mail|email)\s+to\s+(?P<to>\S+)"
-        r"(?:\s+with)?\s+subject(?:\s+as)?\s+(?P<subject>.+?)"
-        r"(?:\s+and)?\s+body(?:\s+as)?\s+(?P<body>.+)$",
-        text,
-        re.IGNORECASE | re.DOTALL,
+    # ── body ── everything after body/message/saying keyword, stop before "attach" or "at <datetime>"
+    body_m = re.search(
+        r'\b(?:body|message|saying)(?:\s+(?:as|is|:))?\s+"?(?P<body>.+?)"?'
+        r'(?=\s+(?:attach|with\s+file|at\s+\d{4}[-/]\d{1,2}[-/]\d{1,2})\b|$)',
+        text, re.IGNORECASE | re.DOTALL,
     )
-    if not m:
+
+    if not subject_m or not body_m:
         return None
-    return {
-        "to": m.group("to").strip().strip(".,"),
-        "subject": m.group("subject").strip().strip("\"' "),
-        "body": m.group("body").strip().strip("\"' "),
+
+    result: dict[str, str] = {
+        "to": to_addr.strip(),
+        "subject": subject_m.group("subject").strip().strip("\"' "),
+        "body": body_m.group("body").strip().strip("\"' "),
     }
+
+    # ── file attachment ── "attach the file PATH" / "attach PATH" / "with file PATH"
+    attach_m = re.search(
+        r'\b(?:attach(?:ment)?(?:\s+the)?|with\s+(?:the\s+)?file)\s+'
+        r'(?:file\s+)?(?P<path>\S+)',
+        text, re.IGNORECASE,
+    )
+    if attach_m:
+        result["file_path"] = attach_m.group("path").strip().strip("\"' ")
+
+    # ── schedule time ── "at YYYY-MM-DD HH:MM" / "at YYYY/MM/DD HH:MM"
+    time_m = re.search(
+        r'\bat\s+(?P<time>\d{4}[-/]\d{1,2}[-/]\d{1,2}\s+\d{1,2}:\d{2})',
+        text, re.IGNORECASE,
+    )
+    if time_m:
+        # Normalize to YYYY-MM-DD HH:MM
+        raw_time = time_m.group("time").replace("/", "-")
+        result["time"] = raw_time
+
+    return result
+
+
+def _parse_send_command(text: str) -> dict[str, str] | None:
+    """Legacy wrapper — returns only send fields (no file_path/time)."""
+    r = _parse_compose_command(text)
+    if r and "file_path" not in r and "time" not in r:
+        return r
+    return None
 
 
 def _parse_send_file_command(text: str) -> dict[str, str] | None:
-    pattern = (
-        r"send\s+(?:this\s+|the\s+|attached\s+)?file\s+to\s+(?P<to>\S+)"
-        r"(?:\s+with\s+subject(?:\s+as)?\s+(?P<subject>[^,]+?))?"
-        r"(?:\s+(?:and\s+)?body(?:\s+as)?\s+(?P<body>.+))?$"
-    )
-    m = re.search(pattern, text, re.IGNORECASE)
-    if not m:
-        return None
-    return {
-        "to": m.group("to").strip().strip(".,"),
-        "subject": (m.group("subject") or "File from G-Assistant").strip().strip("\"' "),
-        "body": (m.group("body") or "Please find the attached file.").strip().strip("\"' "),
-    }
+    """Legacy wrapper — returns only attachment fields."""
+    r = _parse_compose_command(text)
+    if r and "file_path" in r:
+        return r
+    return None
 
 
 def _parse_reply_command(text: str, state: dict[str, Any]) -> tuple[str, str] | None:
@@ -928,13 +1028,28 @@ _EMAIL_INTENT_WORDS = re.compile(
 )
 
 
+_GENERAL_KNOWLEDGE_PATTERNS = re.compile(
+    r"^(what\s+(is|are|does|do)|who\s+(is|are|was|were)|how\s+(does|do|did|is|are)|"
+    r"why\s+(is|are|does|do|did)|when\s+(is|are|was|were|did)|where\s+(is|are|was)|"
+    r"explain\s+(me\s+)?(about|what|how|why|the)?|"
+    r"tell\s+me\s+(about|what|how|why)|"
+    r"define\s+|definition\s+of\s+|"
+    r"describe\s+|difference\s+between\s+|"
+    r"can\s+you\s+explain|give\s+me\s+(?:an?\s+)?(?:overview|explanation|summary)\s+of)",
+    re.IGNORECASE,
+)
+
+
 def _is_casual_chat(text: str) -> bool:
-    """Return True if the input is pure casual conversation with no email intent."""
+    """Return True if the input is pure casual conversation or general knowledge with no email intent."""
     stripped = text.strip()
     if _CASUAL_PATTERNS.match(stripped):
         return True
     # Short inputs with no email keywords are probably casual
     if len(stripped.split()) <= 3 and not _EMAIL_INTENT_WORDS.search(stripped):
+        return True
+    # General knowledge questions with no email intent
+    if _GENERAL_KNOWLEDGE_PATTERNS.match(stripped) and not _EMAIL_INTENT_WORDS.search(stripped):
         return True
     return False
 
@@ -945,12 +1060,10 @@ def _handle_casual(user_input: str, state: dict[str, Any]) -> str:
         {
             "role": "system",
             "content": (
-                f"You are {AGENT_NAME}, a friendly AI workspace assistant. "
-                "Respond naturally and warmly to the user's message. "
-                "You specialise in Gmail and Google Workspace. "
-                "If the user asks what you can do, mention email tasks like reading, "
-                "sending, summarising, classifying emails, and more. "
-                "Keep responses concise and friendly."
+                f"You are {AGENT_NAME}, a friendly and knowledgeable AI assistant. "
+                "Answer any general knowledge question — science, technology, history, concepts, definitions, etc. — accurately and concisely. "
+                "You also have full Gmail and Google Workspace capabilities (reading, sending, summarising, classifying emails, and more). "
+                "Never refuse or deflect a general knowledge question. Respond naturally."
             ),
         },
     ]
@@ -1026,6 +1139,16 @@ def _extract_draft_context_from_history(state: dict[str, Any]) -> dict[str, str]
                     body = "\n".join(lines[:10])
                     break
 
+    # Last resort: try to extract from a pending action stored in state
+    if not to_addr and state.get("pending_action"):
+        pending_raw = state["pending_action"].get("raw", "")
+        tc = _parse_tool_call(pending_raw)
+        if tc and isinstance(tc.get("args"), dict):
+            args = tc["args"]
+            to_addr = args.get("to", "") or to_addr
+            subject = args.get("subject", "") or subject
+            body = args.get("body", "") or body
+
     if not to_addr:
         return None
 
@@ -1046,9 +1169,31 @@ def _history_text(content: str) -> str:
 
 # ─── Direct route (deterministic, no LLM cost) ────────────────────────────────
 
+_CONFIRM_PATTERNS = re.compile(
+    r"^(yes|yeah|yep|yup|correct|that'?s?\s+(?:correct|right|fine|good|perfect)|"
+    r"ok+|okay|sure|go\s+ahead|proceed|confirm|do\s+it|"
+    r"sounds?\s+good|perfect|great|alright|looks?\s+good|this\s+is\s+correct|"
+    r"this\s+looks?\s+(good|correct|fine|perfect|great))[\s!.?]*$",
+    re.IGNORECASE,
+)
+
+
 def _run_direct_route(user_input: str, mcp, state: dict[str, Any]) -> str | None:  # noqa: C901
     """Handle unambiguous email intents without LLM. Returns None to fall through."""
     lowered = user_input.lower().strip()
+
+    # ── Pending action confirmation ──────────────────────────────────────────
+    # When Gemma leaked a raw tool call and the user confirms it, execute now.
+    if _CONFIRM_PATTERNS.match(lowered) and state.get("pending_action"):
+        pending = state.pop("pending_action")
+        tc = _parse_tool_call(pending.get("raw", ""))
+        if tc:
+            tool_name = str(tc.get("tool", "")).strip()
+            tool_args = tc.get("args", {})
+            if not isinstance(tool_args, dict):
+                tool_args = {}
+            return _execute(tool_name, tool_args, mcp, state)
+        # Couldn't re-parse — fall through to LLM
 
     # ── Multi-recipient initial send: "send email to a@b.com and c@d.com saying ..." ──
     _INITIAL_SEND = re.compile(
@@ -1097,28 +1242,94 @@ def _run_direct_route(user_input: str, mcp, state: dict[str, Any]) -> str | None
         if sp:
             return _execute("draft_email", sp, mcp, state)
 
-    # ── File send ──
-    sf = _parse_send_file_command(user_input)
-    if sf:
-        lf = state.get("last_uploaded_file")
-        if not lf:
-            return "No uploaded file available. Please upload a file first, then ask me to send it."
-        sf["file_path"] = str(lf)
-        return _execute("send_email_with_attachment", sf, mcp, state)
+    # ── Compose dispatcher — handles send / draft / schedule / attachment ──────
+    # Detect intent FIRST, then parse fields.  Order matters:
+    #   draft intent   → draft_email
+    #   schedule intent → schedule_email
+    #   attachment intent → send_email_with_attachment
+    #   send intent    → send_email
 
-    # ── Send email ──
-    se = _parse_send_command(user_input)
-    if se:
-        return _execute("send_email", se, mcp, state)
+    _composed = _parse_compose_command(user_input)
 
-    # ── Draft it / save as draft ──
-    _DRAFT_TRIGGERS = re.compile(
-        r"^(draft\s+it|save\s+(it|this|the\s+email)\s*(as\s+a?\s*draft)?|"
-        r"save\s+as\s+(a\s+)?draft|create\s+(a\s+)?draft|"
-        r"save\s+it\s+as\s+(a\s+)?draft|draft\s+and\s+save)[\s!.?]*$",
+    # ── "send this file to X" shortcut — uploaded file without full compose syntax ──
+    _send_file_shortcut = re.search(
+        r"\b(?:send|mail|share)\s+(?:this\s+|the\s+|my\s+)?(?:file|attachment|it)\s+(?:to\s+)?",
+        lowered,
+    )
+    if _send_file_shortcut and not _composed:
+        _to_addr = _extract_email_address(user_input)
+        _uploaded = state.get("last_uploaded_file")
+        _uploaded_name = state.get("last_uploaded_file_name", "")
+        if _to_addr and _uploaded:
+            _subj = f"Attachment: {_uploaded_name}" if _uploaded_name else "File attachment"
+            _body = f"Please find the attached file: {_uploaded_name}" if _uploaded_name else "Please find the attached file."
+            return _execute("send_email_with_attachment", {
+                "to": _to_addr,
+                "subject": _subj,
+                "body": _body,
+                "file_path": str(_uploaded),
+            }, mcp, state)
+
+    # Is the user asking to DRAFT (not send)?
+    _draft_now_pat = re.compile(
+        r"\b(draft|save\s+as\s+draft|create\s+draft|keep\s+as\s+draft)\b",
         re.IGNORECASE,
     )
-    if _DRAFT_TRIGGERS.match(lowered):
+    _draft_now = bool(_draft_now_pat.search(lowered))
+
+    # Is there an explicit file attachment in the parsed command?
+    _has_attachment = _composed and "file_path" in _composed
+
+    # Is there a schedule time in the parsed command?
+    _has_schedule = _composed and "time" in _composed
+
+    if _composed:
+        if _draft_now and not _has_schedule:
+            # "draft an email to X..."
+            args = {k: _composed[k] for k in ("to", "subject", "body")}
+            return _execute("draft_email", args, mcp, state)
+
+        if _has_schedule:
+            # "schedule an email... at 2026-12-01 10:00"
+            args = {k: _composed[k] for k in ("to", "subject", "body", "time")}
+            return _execute("schedule_email", args, mcp, state)
+
+        if _has_attachment:
+            # "send... attach the file PATH"
+            fp = _composed["file_path"]
+            # Resolve uploaded file if user said "attach my file" without a path
+            if not fp and state.get("last_uploaded_file"):
+                fp = str(state["last_uploaded_file"])
+            if not fp:
+                return "Please specify the file path to attach."
+            args = {k: _composed[k] for k in ("to", "subject", "body")}
+            args["file_path"] = fp
+            return _execute("send_email_with_attachment", args, mcp, state)
+
+        # Plain send
+        if re.search(r"\b(send|mail)\b", lowered):
+            args = {k: _composed[k] for k in ("to", "subject", "body")}
+            return _execute("send_email", args, mcp, state)
+
+    # ── Draft it / save as draft (follow-up, no inline content) ──
+    _DRAFT_TRIGGERS = re.compile(
+        r"^(draft\s+it|save\s+(it|this|the\s+email)\s*(as\s+a?\s*draft)?|"
+        r"save\s+as\s+(a\s+)?draft(\s+as\s+of\s+now)?(\s+please)?|"
+        r"create\s+(a\s+)?draft|save\s+it\s+as\s+(a\s+)?draft|"
+        r"draft\s+and\s+save|save\s+(?:it\s+)?as\s+of\s+now|"
+        r"save\s+(?:it\s+)?for\s+now|just\s+(?:save|draft)\s+it|"
+        r"keep\s+(?:it\s+)?as\s+(a\s+)?draft)[\s!.?]*$",
+        re.IGNORECASE,
+    )
+    _is_draft_intent = (
+        _DRAFT_TRIGGERS.match(lowered)
+        or (
+            "draft" in lowered
+            and ("save" in lowered or "keep" in lowered)
+            and len(lowered.split()) <= 10
+        )
+    )
+    if _is_draft_intent:
         ctx = _extract_draft_context_from_history(state)
         if ctx:
             return _execute("draft_email", ctx, mcp, state)
@@ -1186,20 +1397,32 @@ def _run_direct_route(user_input: str, mcp, state: dict[str, Any]) -> str | None
                 return "\n\n".join(results)
 
     # ── Send from recent compose context / resend ──
-    send_confirm_patterns = {
-        "send it", "send this", "send email", "send mail", "send now",
-        "send the mail", "send the email", "send the mail please", "send the email please",
-        "please send it", "please send the mail", "please send the email",
-    }
-    if lowered in send_confirm_patterns:
+    _SEND_CONFIRM_PAT = re.compile(
+        r"^(send\s+it|send\s+this|send\s+email|send\s+mail|send\s+now|"
+        r"send\s+the\s+mail|send\s+the\s+email|"
+        r"send\s+the\s+mail\s+(now|please|now\s+please)|"
+        r"send\s+the\s+email\s+(now|please|now\s+please)|"
+        r"send\s+it\s+(now|please|now\s+please)|"
+        r"send\s+this\s+(now|please|now\s+please)|"
+        r"please\s+send\s+(it|this|the\s+mail|the\s+email)|"
+        r"go\s+ahead\s+and\s+send(\s+it)?|"
+        r"send\s+(it\s+)?now\s+please|yes\s+send\s+it)[\s!.?]*$",
+        re.IGNORECASE,
+    )
+    if _SEND_CONFIRM_PAT.match(lowered):
         if state.get("last_send_file_args"):
             return _execute("send_email_with_attachment", state["last_send_file_args"], mcp, state)
         if state.get("last_send_args"):
             return _execute("send_email", state["last_send_args"], mcp, state)
+        # If a draft was just created, send using the exact draft args (preserves full body)
+        if state.get("last_draft_args") and isinstance(state["last_draft_args"], dict):
+            draft_args = state["last_draft_args"]
+            if draft_args.get("to"):
+                return _execute("send_email", draft_args, mcp, state)
         ctx = _extract_draft_context_from_history(state)
         if ctx and ctx.get("to"):
             return _execute("send_email", ctx, mcp, state)
-        return "No previous send request to resend."
+        return "No previous email to send. Please tell me who to send it to."
 
     # ── Reply ──
     rp = _parse_reply_command(user_input, state)
@@ -1221,19 +1444,176 @@ def _run_direct_route(user_input: str, mcp, state: dict[str, Any]) -> str | None
     if any(p in lowered for p in _READ_INBOX_PATTERNS):
         return _execute("get_emails", {"limit": 10}, mcp, state)
 
-    # "today's emails" / "emails of today" / "read my today's emails"
-    if re.search(r"\btoday'?s?\s+(?:emails?|mails?)\b|\bemails?\s+(?:of|from)\s+today\b"
-                 r"|\bread\s+my\s+today'?s?\b", lowered):
-        start, end = _today_range()
-        return _execute("search_emails",
-                        {"query": f"after:{start} before:{end}"}, mcp, state)
+    # ── Dynamic date-aware email search ──────────────────────────────────────────
+    # Resolves any date expression relative to the current system date/time.
+    # Supports: today, yesterday, last N days/weeks/months, this week/month,
+    #           specific dates ("10th April", "April 10 2026", "10/04/2026"), and
+    #           combinations with "unread".
+    # Returns (gmail_query_string | None, is_unread_filter)
+    def _resolve_date_query(text: str) -> tuple[str | None, bool]:
+        t = text.lower()
+        now = datetime.now()
+        today = now.date()
+        is_unread = bool(re.search(r"\bunread\b", t))
 
+        def _range_query(start, end=None, *, use_newer_than: int | None = None) -> str:
+            prefix = "is:unread " if is_unread else ""
+            if use_newer_than is not None:
+                return f"{prefix}newer_than:{use_newer_than}d"
+            if end is None:
+                end = start + timedelta(days=1)
+            return f"{prefix}after:{start.strftime('%Y/%m/%d')} before:{end.strftime('%Y/%m/%d')}"
+
+        # ── "today" ──
+        if re.search(r"\btoday\b", t):
+            # newer_than:1d is more reliable than after/before for same-day timezone edge cases
+            prefix = "is:unread " if is_unread else ""
+            return f"{prefix}newer_than:1d", is_unread
+
+        # ── "yesterday" ──
+        if re.search(r"\byesterday\b", t):
+            yesterday = today - timedelta(days=1)
+            return _range_query(yesterday, today), is_unread
+
+        # ── "last N days" / "past N days" ──
+        m = re.search(r"\b(?:last|past)\s+(\d+)\s+days?\b", t)
+        if m:
+            n = max(1, min(int(m.group(1)), 365))
+            return _range_query(None, use_newer_than=n), is_unread
+
+        # ── "last N weeks" / "past N weeks" ──
+        m = re.search(r"\b(?:last|past)\s+(\d+)\s+weeks?\b", t)
+        if m:
+            n = max(1, min(int(m.group(1)), 52))
+            return _range_query(None, use_newer_than=n * 7), is_unread
+
+        # ── "last N months" / "past N months" ──
+        m = re.search(r"\b(?:last|past)\s+(\d+)\s+months?\b", t)
+        if m:
+            n = max(1, min(int(m.group(1)), 12))
+            return _range_query(None, use_newer_than=n * 30), is_unread
+
+        # ── "this week" ──
+        if re.search(r"\bthis\s+week\b", t):
+            return _range_query(None, use_newer_than=7), is_unread
+
+        # ── "this month" ──
+        if re.search(r"\bthis\s+month\b", t):
+            start_of_month = today.replace(day=1)
+            return _range_query(start_of_month, today + timedelta(days=1)), is_unread
+
+        # ── "last week" ──
+        if re.search(r"\blast\s+week\b", t):
+            start_of_this_week = today - timedelta(days=today.weekday())
+            start_of_last_week = start_of_this_week - timedelta(weeks=1)
+            return _range_query(start_of_last_week, start_of_this_week), is_unread
+
+        # ── "last month" ──
+        if re.search(r"\blast\s+month\b", t):
+            first_of_this_month = today.replace(day=1)
+            last_month_end = first_of_this_month - timedelta(days=1)
+            last_month_start = last_month_end.replace(day=1)
+            return _range_query(last_month_start, first_of_this_month), is_unread
+
+        # ── Specific date formats ──
+        _MONTH_MAP = {
+            "january": 1, "jan": 1, "february": 2, "feb": 2, "march": 3, "mar": 3,
+            "april": 4, "apr": 4, "may": 5, "june": 6, "jun": 6,
+            "july": 7, "jul": 7, "august": 8, "aug": 8,
+            "september": 9, "sep": 9, "sept": 9,
+            "october": 10, "oct": 10, "november": 11, "nov": 11,
+            "december": 12, "dec": 12,
+        }
+        month_names = "|".join(_MONTH_MAP)
+
+        # "10th April 2026" / "10 April" / "10-April-2026"
+        m = re.search(
+            rf"\b(\d{{1,2}})(?:st|nd|rd|th)?[\s\-/]+({month_names})[\s\-/,]*(\d{{4}})?\b",
+            t, re.IGNORECASE,
+        )
+        if m:
+            try:
+                day = int(m.group(1))
+                month = _MONTH_MAP[m.group(2).lower()]
+                year = int(m.group(3)) if m.group(3) else today.year
+                from datetime import date as _date_cls
+                d = _date_cls(year, month, day)
+                return _range_query(d, d + timedelta(days=1)), is_unread
+            except (ValueError, KeyError):
+                pass
+
+        # "April 10, 2026" / "April 10th"
+        m = re.search(
+            rf"\b({month_names})[\s\-/]+(\d{{1,2}})(?:st|nd|rd|th)?[\s\-/,]*(\d{{4}})?\b",
+            t, re.IGNORECASE,
+        )
+        if m:
+            try:
+                month = _MONTH_MAP[m.group(1).lower()]
+                day = int(m.group(2))
+                year = int(m.group(3)) if m.group(3) else today.year
+                from datetime import date as _date_cls
+                d = _date_cls(year, month, day)
+                return _range_query(d, d + timedelta(days=1)), is_unread
+            except (ValueError, KeyError):
+                pass
+
+        # "DD/MM/YYYY" or "MM/DD/YYYY" (try DD/MM first for non-US)
+        m = re.search(r"\b(\d{1,2})[/\-](\d{1,2})[/\-](\d{4})\b", t)
+        if m:
+            try:
+                from datetime import date as _date_cls
+                # Try DD/MM/YYYY
+                d = _date_cls(int(m.group(3)), int(m.group(2)), int(m.group(1)))
+                return _range_query(d, d + timedelta(days=1)), is_unread
+            except ValueError:
+                try:
+                    # Fallback: MM/DD/YYYY
+                    d = _date_cls(int(m.group(3)), int(m.group(1)), int(m.group(2)))
+                    return _range_query(d, d + timedelta(days=1)), is_unread
+                except ValueError:
+                    pass
+
+        # "YYYY-MM-DD"
+        m = re.search(r"\b(\d{4})[/\-](\d{1,2})[/\-](\d{1,2})\b", t)
+        if m:
+            try:
+                from datetime import date as _date_cls
+                d = _date_cls(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+                return _range_query(d, d + timedelta(days=1)), is_unread
+            except ValueError:
+                pass
+
+        return None, is_unread
+
+    # Apply dynamic date resolution when the message is about emails
+    _is_email_query = any(w in lowered for w in ["email", "mail", "inbox", "messages"])
+
+    # Context carry-over: if prior interaction fetched emails, short date-only follow-ups
+    # like "give me today's" / "what about yesterday?" / "show last week" count as email queries.
+    _prior_email_context = bool(state.get("last_emails") or state.get("last_email"))
+    _short_followup = len(lowered.split()) <= 8  # short phrase — likely a follow-up
+    _date_words = [
+        "today", "yesterday", "last", "past", "this week", "this month",
+        "last week", "last month", "january", "february", "march", "april",
+        "may", "june", "july", "august", "september", "october", "november", "december",
+        "jan", "feb", "mar", "apr", "jun", "jul", "aug", "sep", "oct", "nov", "dec",
+    ]
+    _has_date_hint = (
+        any(w in lowered for w in _date_words)
+        or re.search(r"\b\d{1,2}[/\-]\d{1,2}[/\-]\d{2,4}\b|\b\d{4}[/\-]\d{1,2}[/\-]\d{1,2}\b", lowered)
+    )
+    # Treat as email query if: explicitly mentions email/mail OR (prior context + date hint + short)
+    _treat_as_email_query = _is_email_query or (_prior_email_context and _has_date_hint and _short_followup)
+
+    if _treat_as_email_query and _has_date_hint:
+        _date_query, _is_unread_only = _resolve_date_query(lowered)
+        if _date_query:
+            result = _execute("search_emails", {"query": _date_query}, mcp, state)
+            return result
+
+    # ── Unread emails (no date filter) ──
     if "unread" in lowered and any(w in lowered for w in ["email", "mail", "inbox", "messages"]):
-        # "unread of today" / "today's unread"
-        if "today" in lowered:
-            start, end = _today_range()
-            return _execute("search_emails",
-                            {"query": f"is:unread after:{start} before:{end}"}, mcp, state)
         return _execute("get_unread_emails", {}, mcp, state)
 
     if "starred" in lowered and any(w in lowered for w in ["email", "mail"]):
@@ -1261,23 +1641,47 @@ def _run_direct_route(user_input: str, mcp, state: dict[str, Any]) -> str | None
     idx = _extract_email_index(user_input)
     if idx is not None:
         last_list = state.get("last_emails", [])
+        # Auto-fetch if list is empty or index is out of range
+        if not last_list or idx > len(last_list):
+            fetch_limit = max(idx + 2, 10)
+            fetch_result = mcp.execute_tool("get_emails", {"limit": fetch_limit})
+            if fetch_result.get("success"):
+                fetched = fetch_result.get("result", [])
+                state["last_emails"] = fetched
+                last_list = fetched
         if last_list and 1 <= idx <= len(last_list):
             target = last_list[idx - 1]
             target_id = target.get("id", "")
             if target_id:
-                # "reply to the Nth email saying ..."
-                lowered_for_reply = user_input.lower()
+                # Extract reply body — try quoted string first, then keyword-based
                 body = ""
-                for kw in ("saying ", "with body ", "body ", "message ", "with ", "reply "):
-                    ki = lowered_for_reply.find(kw)
-                    if ki != -1:
-                        candidate = user_input[ki + len(kw):].strip().strip("\"' ")
-                        if len(candidate) > 2 and not re.search(r"\b(mail|email)\b", candidate[:20], re.I):
-                            body = candidate
-                            break
-                if any(w in lowered for w in ["reply", "respond", "write back"]) and body:
+                # Quoted: saying "..." or with "..." (straight or curly quotes)
+                qm = re.search(
+                    r'(?:saying|with body|body|message|with)\s+[\u201c"\u2018\']([^\u201d"\u2019\']+)[\u201d"\u2019\']',
+                    user_input, re.IGNORECASE,
+                )
+                if qm:
+                    body = qm.group(1).strip()
+                else:
+                    lowered_for_reply = user_input.lower()
+                    for kw in ("saying ", "with body ", "body ", "message "):
+                        ki = lowered_for_reply.find(kw)
+                        if ki != -1:
+                            candidate = user_input[ki + len(kw):].strip().strip("\u201c\u201d\u2018\u2019\"' ")
+                            if len(candidate) > 2 and not re.search(r"\b(mail|email)\b", candidate[:20], re.I):
+                                body = candidate
+                                break
+
+                _is_reply_all = bool(re.search(r"\breply[\s\-]all\b", lowered))
+                _is_reply = any(w in lowered for w in ["reply", "respond", "write back"])
+
+                if _is_reply_all and body:
+                    return _execute("reply_all", {"message_id": target_id, "body": body}, mcp, state)
+                if _is_reply_all:
+                    return _execute("reply_all", {"message_id": target_id, "body": ""}, mcp, state)
+                if _is_reply and body:
                     return _execute("reply_email", {"message_id": target_id, "body": body}, mcp, state)
-                if any(w in lowered for w in ["reply", "draft reply", "draft a reply"]):
+                if _is_reply:
                     return _format_result("draft_reply",
                                          mcp.execute_tool("draft_reply", {"email": target}), state)
                 if any(w in lowered for w in ["forward"]):
@@ -1293,6 +1697,79 @@ def _run_direct_route(user_input: str, mcp, state: dict[str, Any]) -> str | None
                     return _execute("trash_email", {"message_id": target_id}, mcp, state)
                 if any(w in lowered for w in ["star"]) and "unstar" not in lowered:
                     return _execute("star_email", {"message_id": target_id}, mcp, state)
+                if "unstar" in lowered:
+                    return _execute("unstar_email", {"message_id": target_id}, mcp, state)
+                if "mark" in lowered and "unread" in lowered:
+                    return _execute("mark_as_unread", {"message_id": target_id}, mcp, state)
+                if "mark" in lowered and "read" in lowered:
+                    return _execute("mark_as_read", {"message_id": target_id}, mcp, state)
+                # add/remove label with ordinal
+                add_lbl2 = re.search(r"\badd\s+label\s+[\"']?([A-Za-z0-9_\-]+)[\"']?", user_input, re.IGNORECASE)
+                if add_lbl2:
+                    return _execute("add_label", {"message_id": target_id, "label": add_lbl2.group(1).strip()}, mcp, state)
+                rem_lbl2 = re.search(r"\b(?:remove|delete)\s+label\s+[\"']?([A-Za-z0-9_\-]+)[\"']?", user_input, re.IGNORECASE)
+                if rem_lbl2:
+                    return _execute("remove_label", {"message_id": target_id, "label": rem_lbl2.group(1).strip()}, mcp, state)
+                # download attachment — always fetch fresh attachment list for real attachment_id
+                _is_dl = re.search(r"\bdownload\b.*\battachment\b|\battachment\b.*\bdownload\b|\bdownload\s+(?:it|this|the\s+file)\b|\bdownload\s+(?:the\s+)?attachment\b", lowered)
+                # get attachments (only if not a download request)
+                if not _is_dl and re.search(r"\b(get|show|list|view)\s+(?:the\s+)?attachments?\b|\battachments?\b", lowered):
+                    return _execute("get_attachments", {"message_id": target_id}, mcp, state)
+                if _is_dl:
+                    ar = mcp.execute_tool("get_attachments", {"message_id": target_id})
+                    atts = ar.get("result", []) if ar.get("success") else []
+                    if not atts or (atts and "info" in atts[0]):
+                        return "No attachments found on that email."
+                    state["last_attachments"] = atts
+                    state["last_attachment_msg_id"] = target_id
+                    results = []
+                    for att in atts:
+                        att_id = att.get("attachment_id", "")
+                        filename = att.get("filename", "attachment")
+                        if att_id:
+                            results.append(_execute("download_attachment", {"message_id": target_id, "attachment_id": att_id, "filename": filename}, mcp, state))
+                            results.append(f"[DOWNLOAD_BUTTON|{filename}|{att_id}]")
+                    return "\n".join(results) if results else "No downloadable attachments found."
+                # set reminder
+                if re.search(r"\breminder\b|\bremind\b", lowered):
+                    now2 = datetime.now()
+                    rel_m2 = re.search(r'\bin\s+(\d+)\s+(minute|hour|day)s?\b', lowered)
+                    if rel_m2:
+                        n2, unit2 = int(rel_m2.group(1)), rel_m2.group(2)
+                        delta2 = {"minute": 1, "hour": 60, "day": 1440}[unit2]
+                        from datetime import timedelta
+                        rt = (now2 + timedelta(minutes=n2 * delta2)).strftime("%Y-%m-%d %H:%M")
+                    else:
+                        from datetime import timedelta
+                        rt = (now2 + timedelta(hours=1)).strftime("%Y-%m-%d %H:%M")
+                    return _execute("set_email_reminder", {"message_id": target_id, "time": rt}, mcp, state)
+                # ── AI analysis on specific ordinal email ──
+                ai_ops = [
+                    (["classify", "category", "categorize", "what type"], "classify_email"),
+                    (["urgent", "urgency", "how urgent", "priority"], "detect_urgency"),
+                    (["action required", "need action", "requires action", "check if.*action", "requires any action"], "detect_action_required"),
+                    (["sentiment", "feeling", "mood"], "sentiment_analysis"),
+                    (["extract tasks", "what tasks", "to-do", "action items"], "extract_tasks"),
+                    (["extract dates", "deadlines", "when is", "dates mentioned"], "extract_dates"),
+                    (["extract contacts", "contact info", "contacts from"], "extract_contacts"),
+                    (["links", "urls", "hyperlinks", "extract.*links", "all links"], "extract_links"),
+                    (["draft.*reply", "write.*reply", "suggest.*reply", "generate.*reply"], "draft_reply"),
+                    (["follow.?up", "follow up"], "generate_followup"),
+                    (["auto.?reply", "auto reply", "acknowledge", "quick reply"], "auto_reply"),
+                ]
+                for kws, ai_tool in ai_ops:
+                    if any(re.search(kw, lowered) for kw in kws):
+                        return _format_result(ai_tool, mcp.execute_tool(ai_tool, {"email": target}), state)
+                # Translate
+                lang_m2 = re.search(r"translate\s+(?:this\s+|the\s+)?(?:email\s+)?(?:to|into)\s+([A-Za-z]+)", user_input, re.IGNORECASE)
+                if lang_m2:
+                    return _format_result("translate_email", mcp.execute_tool("translate_email", {"email": target, "language": lang_m2.group(1).strip()}), state)
+                # Rewrite
+                tone_m2 = re.search(r"rewrite\s+(?:this\s+|the\s+)?(?:email\s+)?(?:in\s+a?\s*)?([A-Za-z]+)\s+tone", user_input, re.IGNORECASE)
+                if tone_m2:
+                    return _format_result("rewrite_email", mcp.execute_tool("rewrite_email", {"email": target, "tone": tone_m2.group(1).strip()}), state)
+                if "rewrite" in lowered:
+                    return _format_result("rewrite_email", mcp.execute_tool("rewrite_email", {"email": target, "tone": "professional"}), state)
                 # Default: show the email detail
                 return _execute("get_email_by_id", {"message_id": target_id}, mcp, state)
 
@@ -1347,8 +1824,7 @@ def _run_direct_route(user_input: str, mcp, state: dict[str, Any]) -> str | None
 
     # ── Summarise today ──
     if "today" in lowered and "summar" in lowered and any(w in lowered for w in ["email", "mail"]):
-        start, end = _today_range()
-        sr = mcp.execute_tool("search_emails", {"query": f"after:{start} before:{end}"})
+        sr = mcp.execute_tool("search_emails", {"query": "newer_than:1d"})
         if not sr.get("success"):
             return _format_result("search_emails", sr, state)
         emails = sr.get("result", [])
@@ -1431,15 +1907,164 @@ def _run_direct_route(user_input: str, mcp, state: dict[str, Any]) -> str | None
                                                    {"email": last, "tone": "professional"}), state)
 
     # ── Label ops ──
-    if any(p in lowered for p in ["list labels", "show labels", "my labels"]):
+    if any(p in lowered for p in ["list labels", "show labels", "my labels", "all labels", "all my labels"]):
         return _execute("list_labels", {}, mcp, state)
 
-    lbl_m = re.search(r"(?:create|new|add)\s+label\s+[\"']?([A-Za-z0-9 _\-]+)[\"']?",
-                      user_input, re.IGNORECASE)
-    if lbl_m:
-        return _execute("create_label", {"label_name": lbl_m.group(1).strip()}, mcp, state)
+    # "create a label called X" / "create label X" / "new label X" / "make a label X"
+    create_lbl_m = re.search(
+        r"\b(?:create|make|new)\s+(?:a\s+)?label\s+(?:called|named|as)?\s*[\"']?([A-Za-z0-9 _\-]+)[\"']?",
+        user_input, re.IGNORECASE,
+    )
+    if create_lbl_m:
+        return _execute("create_label", {"label_name": create_lbl_m.group(1).strip()}, mcp, state)
 
-    # ── Message flag ops ──
+    # "add label X to the Nth email" / "add label X to email ID"
+    add_lbl_m = re.search(
+        r"\badd\s+label\s+[\"']?([A-Za-z0-9_\-]+)[\"']?\s+to\b",
+        user_input, re.IGNORECASE,
+    )
+    if add_lbl_m:
+        label_name = add_lbl_m.group(1).strip()
+        # Resolve target email — ordinal or explicit ID
+        idx2 = _extract_email_index(user_input)
+        mid_lbl = None
+        if idx2 is not None:
+            last_list = state.get("last_emails", [])
+            if not last_list or idx2 > len(last_list):
+                fr = mcp.execute_tool("get_emails", {"limit": max(idx2 + 2, 10)})
+                if fr.get("success"):
+                    state["last_emails"] = fr.get("result", [])
+                    last_list = state["last_emails"]
+            if last_list and 1 <= idx2 <= len(last_list):
+                mid_lbl = last_list[idx2 - 1].get("id", "")
+        if not mid_lbl:
+            mid_lbl = _extract_message_id(user_input)
+        if mid_lbl:
+            return _execute("add_label", {"message_id": mid_lbl, "label": label_name}, mcp, state)
+
+    # "remove label X from the Nth email" / "remove label X from email ID"
+    rem_lbl_m = re.search(
+        r"\b(?:remove|delete|unset)\s+label\s+[\"']?([A-Za-z0-9_\-]+)[\"']?\s+from\b",
+        user_input, re.IGNORECASE,
+    )
+    if rem_lbl_m:
+        label_name = rem_lbl_m.group(1).strip()
+        idx2 = _extract_email_index(user_input)
+        mid_lbl = None
+        if idx2 is not None:
+            last_list = state.get("last_emails", [])
+            if not last_list or idx2 > len(last_list):
+                fr = mcp.execute_tool("get_emails", {"limit": max(idx2 + 2, 10)})
+                if fr.get("success"):
+                    state["last_emails"] = fr.get("result", [])
+                    last_list = state["last_emails"]
+            if last_list and 1 <= idx2 <= len(last_list):
+                mid_lbl = last_list[idx2 - 1].get("id", "")
+        if not mid_lbl:
+            mid_lbl = _extract_message_id(user_input)
+        if mid_lbl:
+            return _execute("remove_label", {"message_id": mid_lbl, "label": label_name}, mcp, state)
+
+    # ── Attachment operations (ordinal + explicit ID) ─────────────────────────
+    def _resolve_email_id_from_input(text: str, s: dict) -> tuple[str | None, dict | None]:
+        """Return (message_id, email_dict) by ordinal or explicit ID, auto-fetching if needed."""
+        i = _extract_email_index(text)
+        if i is not None:
+            lst = s.get("last_emails", [])
+            if not lst or i > len(lst):
+                fr = mcp.execute_tool("get_emails", {"limit": max(i + 2, 10)})
+                if fr.get("success"):
+                    s["last_emails"] = fr.get("result", [])
+                    lst = s["last_emails"]
+            if lst and 1 <= i <= len(lst):
+                e = lst[i - 1]
+                return e.get("id", ""), e
+        mid = _extract_message_id(text)
+        if mid:
+            last = s.get("last_email")
+            if last and last.get("id") == mid:
+                return mid, last
+            return mid, None
+        # fallback: last_email
+        last = s.get("last_email")
+        if last:
+            return last.get("id", ""), last
+        return None, None
+
+    _is_attach_get = re.search(
+        r"\b(get|show|list|find|view)\s+(?:the\s+)?attachments?\b"
+        r"|\battachments?\s+(?:from|of|in)\b"
+        r"|\bwhat\s+(?:are\s+)?(?:the\s+)?attachments?\b",
+        lowered,
+    )
+    _is_attach_download = re.search(
+        r"\b(download|fetch|save|get)\s+(?:the\s+)?attachment\b"
+        r"|\bdownload\s+(?:it|this|the\s+file)\b",
+        lowered,
+    )
+    _is_save_disk = re.search(
+        r"\bsave\s+(?:the\s+)?attachment\s+to\b"
+        r"|\bsave\s+(?:it\s+)?to\s+(?:disk|file|path|folder|downloads?)\b",
+        lowered,
+    )
+    _is_reminder = re.search(r"\b(set|add|create)\s+(?:a\s+)?reminder\b|\bremind\s+me\b", lowered)
+
+    if _is_attach_get and not _is_attach_download:
+        mid_a, _ = _resolve_email_id_from_input(user_input, state)
+        if mid_a:
+            return _execute("get_attachments", {"message_id": mid_a}, mcp, state)
+
+    if _is_attach_download:
+        mid_a, email_obj = _resolve_email_id_from_input(user_input, state)
+        if mid_a:
+            # Always call get_attachments to get the real attachment_id list
+            att_res = mcp.execute_tool("get_attachments", {"message_id": mid_a})
+            atts = att_res.get("result", []) if att_res.get("success") else []
+            if not atts or (isinstance(atts, list) and atts and "info" in atts[0]):
+                return "No attachments found on that email."
+            state["last_attachments"] = atts
+            state["last_attachment_msg_id"] = mid_a
+            results = []
+            for att in atts:
+                att_id = att.get("attachment_id") or att.get("id", "")
+                filename = att.get("filename", "attachment")
+                if att_id:
+                    r = _execute("download_attachment", {"message_id": mid_a, "attachment_id": att_id, "filename": filename}, mcp, state)
+                    results.append(r)
+                    # Append a special marker the UI will detect to render a download button
+                    results.append(f"[DOWNLOAD_BUTTON|{filename}|{att_id}]")
+            return "\n".join(results) if results else "Could not download attachment."
+
+    if _is_save_disk:
+        # Extract target path from input
+        path_m = re.search(
+            r'\bto\s+(?:disk\s+at\s+|path\s+|folder\s+|file\s+)?["\']?([^\s"\']+)["\']?\s*$',
+            user_input, re.IGNORECASE,
+        )
+        path = path_m.group(1).strip() if path_m else "data/downloads"
+        return _execute("save_attachment_to_disk", {"path": path}, mcp, state)
+
+    if _is_reminder:
+        mid_a, _ = _resolve_email_id_from_input(user_input, state)
+        if mid_a:
+            # Parse time — "in N minutes/hours" or absolute datetime
+            now = datetime.now()
+            rel_m = re.search(r'\bin\s+(\d+)\s+(minute|hour|day)s?\b', lowered)
+            abs_m = re.search(r'\bat\s+(\d{4}[-/]\d{1,2}[-/]\d{1,2}\s+\d{1,2}:\d{2})', lowered)
+            if rel_m:
+                n, unit = int(rel_m.group(1)), rel_m.group(2)
+                delta = {"minute": 1, "hour": 60, "day": 1440}[unit]
+                from datetime import timedelta
+                reminder_dt = now + timedelta(minutes=n * delta)
+                reminder_time = reminder_dt.strftime("%Y-%m-%d %H:%M")
+            elif abs_m:
+                reminder_time = abs_m.group(1).replace("/", "-")
+            else:
+                from datetime import timedelta
+                reminder_time = (now + timedelta(hours=1)).strftime("%Y-%m-%d %H:%M")
+            return _execute("set_email_reminder", {"message_id": mid_a, "time": reminder_time}, mcp, state)
+
+    # ── Message flag ops (explicit message ID only) ──
     mid2 = _extract_message_id(user_input)
     if mid2:
         flag_map = {
@@ -1450,7 +2075,6 @@ def _run_direct_route(user_input: str, mcp, state: dict[str, Any]) -> str | None
             ("trash",): ("trash_email", {"message_id": mid2}),
             ("restore",): ("restore_email", {"message_id": mid2}),
             ("delete",): ("delete_email", {"message_id": mid2}),
-            ("attachment",): ("get_attachments", {"message_id": mid2}),
         }
         for phrases, (tname, targs) in flag_map.items():
             if any(p in lowered for p in phrases):
@@ -1519,8 +2143,27 @@ def _llm_route(user_input: str, mcp, state: dict[str, Any]) -> str:
                     ),
                 })
                 continue  # retry with correction injected
-            # Plain text answer — sanitize any leaked model tokens then return
-            return _sanitize_llm_reply(raw)
+
+            sanitized = _sanitize_llm_reply(raw)
+
+            # Escape hatch: sanitization stripped <|tool_call> tokens but left
+            # call:tool_name{...} artifacts — try once more to parse and execute.
+            _LEFTOVER_TOOL = re.compile(r'\bcall:\s*(\w+)\s*\{|"tool"\s*:\s*"(\w+)"')
+            if _LEFTOVER_TOOL.search(raw) and not _LEFTOVER_TOOL.search(sanitized):
+                # We successfully sanitized — good, return clean text
+                return sanitized
+
+            if _LEFTOVER_TOOL.search(raw):
+                # Parsing failed; store as pending so the user's next "yes" will execute it.
+                state["pending_action"] = {"raw": raw}
+                # Show the composed content to the user so they can review it,
+                # but strip the raw tokens from what's displayed.
+                return sanitized if sanitized else (
+                    "I've composed the email. Reply **yes** or **save as draft** to save it, "
+                    "or **send it** to send."
+                )
+
+            return sanitized
 
         tool_name = str(tool_call.get("tool", "")).strip()
         tool_args = tool_call.get("args", {})
@@ -1529,6 +2172,25 @@ def _llm_route(user_input: str, mcp, state: dict[str, Any]) -> str:
         if tool_name in {"list_files", "read_file"} and _EMAIL_INTENT_WORDS.search(user_input):
             tool_name = "get_emails"
             tool_args = {"limit": 5}
+
+        # Safety: LLM sometimes calls update_draft with a message_id (not a real draft_id).
+        # If we have a real last_draft_id, use it; otherwise redirect to draft_email.
+        if tool_name == "update_draft" and isinstance(tool_args, dict):
+            given_id = tool_args.get("draft_id", "")
+            real_draft_id = state.get("last_draft_id", "")
+            last_email_id = (state.get("last_email") or {}).get("id", "")
+            if given_id and given_id == last_email_id:
+                # LLM confused message_id with draft_id
+                if real_draft_id:
+                    tool_args["draft_id"] = real_draft_id
+                else:
+                    # No saved draft — create one instead
+                    ctx = state.get("last_draft_args") or _extract_draft_context_from_history(state)
+                    if ctx and isinstance(tool_args.get("body"), str):
+                        ctx["body"] = tool_args["body"]
+                    if ctx:
+                        tool_name = "draft_email"
+                        tool_args = ctx
 
         # Inject last email for AI tools that need it
         AI_EMAIL_TOOLS = {
