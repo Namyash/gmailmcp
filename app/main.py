@@ -3,9 +3,25 @@
 from __future__ import annotations
 
 import sys
+import warnings
+
+# Force UTF-8 stdout/stderr on Windows so the startup banner prints correctly
+# regardless of the terminal's default code page (cp1252, etc.).
+if sys.stdout and hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if sys.stderr and hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
+# Suppress Google's Python EOL notice during startup. This is advisory for the
+# interpreter version in the current virtualenv, not an application bug.
+warnings.filterwarnings(
+    "ignore",
+    message=r".*Google will stop supporting.*google\.api_core.*",
+    category=FutureWarning,
+    module=r"google\.api_core\._python_version_support",
+)
 
 from app.core.mcp import MCPServer
-from app.core.orchestrator import run_agent
 from app.integrations.gmail.core import _ensure_scheduler_running
 from app.integrations.gmail.registry import GMAIL_TOOLS
 from app.tools.calculator import calculator
@@ -53,10 +69,13 @@ def build_server() -> MCPServer:
 
 def run_cli() -> None:
     """Run the command-line chat loop."""
+    from app.core.router import WorkspaceRouter  # noqa: PLC0415
+
     mcp = build_server()
+    router = WorkspaceRouter()
     agent_state: dict[str, object] = {}
 
-    print("Workspace MCP Agent  (type 'exit' or 'quit' to stop)")
+    print("G-Assistant Workspace Agent  (type 'exit' or 'quit' to stop)")
 
     while True:
         try:
@@ -71,16 +90,18 @@ def run_cli() -> None:
         if not user_input:
             continue
 
-        response = run_agent(user_input, mcp, agent_state)
-        print(f"\nAgent: {response}")
+        reply, service = router.route_query(user_input, mcp, agent_state)
+        print(f"\n[{service.upper()}] Agent: {reply}")
 
 
 def run_web() -> None:
     """Run the browser-based chat UI."""
+    from app.core.router import WorkspaceRouter  # noqa: PLC0415
     from app.ui.web import AgentWebServer
 
-    mcp = build_server()
-    app = AgentWebServer(mcp)
+    mcp    = build_server()
+    router = WorkspaceRouter()
+    app    = AgentWebServer(mcp, router=router)
     app.run()
 
 
@@ -101,3 +122,7 @@ def main() -> None:
         run_desktop()
     else:
         run_web()
+
+
+if __name__ == "__main__":
+    main()

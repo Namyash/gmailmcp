@@ -13,13 +13,30 @@ def call_model(messages: list[dict[str, str]]) -> dict[str, Any]:
     """Send a list of chat messages to the local LM Studio model.
 
     Returns the parsed JSON response dict.
-    Raises ``requests.HTTPError`` on non-2xx responses.
+    Raises ``RuntimeError`` with a user-friendly message on failure.
     """
     payload: dict[str, Any] = {
         "model": MODEL_NAME,
         "messages": messages,
         "temperature": LLM_TEMPERATURE,
     }
-    response = requests.post(LM_STUDIO_URL, json=payload, timeout=LLM_TIMEOUT)
-    response.raise_for_status()
-    return response.json()
+    try:
+        response = requests.post(LM_STUDIO_URL, json=payload, timeout=LLM_TIMEOUT)
+        response.raise_for_status()
+        return response.json()
+    except requests.exceptions.ConnectionError:
+        raise RuntimeError(
+            "Cannot reach LM Studio. Make sure LM Studio is open and the local "
+            f"server is running on {LM_STUDIO_URL}."
+        )
+    except requests.exceptions.Timeout:
+        raise RuntimeError(
+            f"LM Studio did not respond within {LLM_TIMEOUT}s. "
+            "The model may be loading — please wait a moment and try again."
+        )
+    except requests.exceptions.HTTPError as exc:
+        status = exc.response.status_code if exc.response is not None else "?"
+        raise RuntimeError(
+            f"LM Studio returned an error (HTTP {status}). "
+            "Check that a model is fully loaded and try again."
+        ) from exc

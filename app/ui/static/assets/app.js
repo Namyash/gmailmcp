@@ -309,10 +309,33 @@ async function sendMessage(message) {
     setBusy(false);
 
     if (!res.ok) {
-      appendMessage("agent", `⚠️ ${data.error || "Request failed."}`);
+      const raw = data.error || "Request failed.";
+      const friendly = raw.includes("400") || raw.includes("Bad Request") || raw.includes("1234")
+        ? "LM Studio isn't responding. Make sure it's open and a model is loaded, then try again."
+        : raw.includes("token") || raw.includes("expired") || raw.includes("401")
+        ? "Gmail authentication expired. Delete credentials/token.json and restart the server."
+        : raw;
+      appendMessage("agent", `⚠️ ${friendly}`);
       return;
     }
     appendMessage("agent", data.reply || "No reply received.");
+
+    // Show which workspace service handled this query
+    const _serviceLabels = {
+      calendar: "Calendar Agent · Powered by local LLM",
+      drive:    "Drive Agent · Powered by local LLM",
+      docs:     "Docs Agent · Powered by local LLM",
+      sheets:   "Sheets Agent · Powered by local LLM",
+    };
+    if (data.service && _serviceLabels[data.service]) {
+      const subtitleEl = document.getElementById("panelSubtitle");
+      if (subtitleEl) {
+        subtitleEl.textContent = _serviceLabels[data.service];
+        setTimeout(() => {
+          subtitleEl.textContent = "Gmail AI Agent · Powered by local LLM";
+        }, 4000);
+      }
+    }
 
     // Refresh inbox in background after write operations
     const writeTriggers = ["send", "draft", "reply", "forward", "archive", "trash", "star", "label", "schedule"];

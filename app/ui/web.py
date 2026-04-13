@@ -15,7 +15,6 @@ from typing import Any
 from urllib.parse import parse_qs, urlparse
 
 from app.core.config import UPLOADS_DIR
-from app.core.orchestrator import run_agent
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 
@@ -35,10 +34,17 @@ _SAFE_QUICK_ACTIONS = {
 class AgentWebServer:
     """Serve the web app and proxy chat + quick-action requests to the Gmail agent."""
 
-    def __init__(self, mcp, host: str = "127.0.0.1", port: int = 8000) -> None:
-        self.mcp  = mcp
-        self.host = host
-        self.port = port
+    def __init__(
+        self,
+        mcp,
+        host: str = "127.0.0.1",
+        port: int = 8000,
+        router=None,
+    ) -> None:
+        self.mcp    = mcp
+        self.router = router   # WorkspaceRouter instance; None → legacy direct mode
+        self.host   = host
+        self.port   = port
         self.agent_state: dict[str, Any] = {}
         UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -251,7 +257,16 @@ class AgentWebServer:
                     ); return
 
                 try:
-                    reply = run_agent(user_message, parent.mcp, parent.agent_state)
+                    if parent.router is not None:
+                        reply, service = parent.router.route_query(
+                            user_message, parent.mcp, parent.agent_state
+                        )
+                    else:
+                        from app.core.orchestrator import run_agent  # noqa: PLC0415
+                        reply, service = (
+                            run_agent(user_message, parent.mcp, parent.agent_state),
+                            "gmail",
+                        )
                 except Exception:
                     tb = traceback.format_exc()
                     self._send_json(
@@ -261,7 +276,7 @@ class AgentWebServer:
                     print(f"\n[ERROR] Chat handler:\n{tb}")
                     return
 
-                self._send_json({"reply": reply})
+                self._send_json({"reply": reply, "service": service})
 
             # ── Download attachment ──────────────────────────────────────────
             def _handle_download_attachment(self) -> None:
@@ -384,7 +399,7 @@ class AgentWebServer:
         server = ThreadingHTTPServer((self.host, self.port), self._make_handler())
         print(f"\n{'='*55}")
         print(f"  G-Assistant is running!")
-        print(f"  Open → http://{self.host}:{self.port}")
+        print(f"  Open:  http://{self.host}:{self.port}")
         print(f"  Registered tools: {len(self.mcp.tools)}")
         print(f"{'='*55}\n")
         print("  Press Ctrl+C to stop.\n")

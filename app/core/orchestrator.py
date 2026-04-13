@@ -32,15 +32,23 @@ Your speciality is Gmail, and your mission is to expand across all of Google Wor
 ━━━ ⚠️  CRITICAL RULES — MUST FOLLOW ━━━
 
 **ACT FIRST — do NOT ask for clarification when you have enough to act.**
-0. CONTEXT FOLLOW-UPS: If the user says a short phrase like "give me today's", "show yesterday's", "what about last week", "now show this month's" — look at the prior conversation. If you were just discussing emails, treat it as an email request and call search_emails with the right date query using today's date as reference.
+0. CONTEXT FOLLOW-UPS: If the user says a short phrase like "give me today's", "show yesterday's", "what about last week" — look at the prior conversation. If you were just discussing emails, treat it as an email request and call search_emails with the right date query.
 1. If the user says "write the body yourself" or "you decide" → compose a professional body and call the tool.
-2. If the user says "draft it", "save it", "send it", "do it" → extract to/subject/body from history and call the tool.
+2. If the user says "draft it", "save it", "send it", "do it" → extract to/subject/body from history and call the tool immediately.
 3. If the user says "send to both emails" → call send_email TWICE (once per recipient).
 4. If the user says "apply for the job" / "write a job application email" → compose it and send/draft it.
 5. NEVER say "I cannot send emails" or "I don't have authorization" — you have full tool access.
 6. NEVER ask "should I proceed?" — just proceed unless the action is destructive (delete/trash).
 7. NEVER say "I have drafted / sent / created" unless you have JUST called the tool JSON.
 8. When the user gives you a recipient + asks to compose — write the email body YOURSELF and call the tool.
+9. COMPOSE ACCUMULATION — most important rule for multi-turn compose:
+   • If a [Compose context] block is injected above, it contains the recipient and/or subject already collected.
+   • DO NOT ask for information that is already in [Compose context].
+   • When the user gives a topic/subject/date/body — USE IT IMMEDIATELY to call the tool.
+   • "ask about paid leave" after "send to X" → subject = "Paid Leave Request", compose a professional body, call send_email.
+   • "date is 15th April" in an email conversation → it is a date for the email, NOT a calendar event.
+   • If you have to + subject + any hint of body intent → draft a professional body yourself and call the tool. DO NOT ask more questions.
+10. NEVER treat a date mentioned in an email compose conversation as a calendar request.
 
 **TOOL CALL FORMAT:**
 Your ENTIRE response must be ONLY this JSON — no text before or after:
@@ -200,6 +208,8 @@ def _init_state(state: dict[str, Any]) -> None:
     state.setdefault("last_draft_args", None)
     # Pending tool call (when Gemma leaks raw tool call text before user confirms)
     state.setdefault("pending_action", None)
+    # Partial compose being accumulated across turns: {"to": "...", "subject": "...", "body": "..."}
+    state.setdefault("pending_compose", {})
 
 
 _MAX_HISTORY_MSG_CHARS = 800   # cap per message stored in history
@@ -300,6 +310,24 @@ def _build_llm_messages(state: dict[str, Any], user_input: str) -> list[dict[str
                 "The user may refer to this as 'this email', 'last email', 'it', etc."
             ),
         })
+
+    # Inject in-progress compose context so the LLM knows what's already collected
+    pc = state.get("pending_compose") or {}
+    if pc:
+        parts = []
+        if pc.get("to"):      parts.append(f"To: {pc['to']}")
+        if pc.get("subject"): parts.append(f"Subject: {pc['subject']}")
+        if pc.get("body"):    parts.append(f"Body: {pc['body'][:300]}")
+        if parts:
+            messages.append({
+                "role": "system",
+                "content": (
+                    "[Compose context] The user is drafting/sending an email. "
+                    "Already collected fields:\n" + "\n".join(parts) + "\n"
+                    "Use these — do NOT ask for them again. "
+                    "Any missing field that the user provides now should be used immediately."
+                ),
+            })
 
     # Inject uploaded file context if any
     if state.get("last_uploaded_file"):
@@ -821,8 +849,12 @@ def _execute(tool_name: str, tool_args: Any, mcp, state: dict[str, Any]) -> str:
             if isinstance(r, dict):
                 state["last_draft_id"] = r.get("draft_id", "")
             state["last_draft_args"] = dict(tool_args) if isinstance(tool_args, dict) else {}
-            # Clear pending action — draft was just saved
+            # Clear pending action and compose context — draft was just saved
             state["pending_action"] = None
+            state["pending_compose"] = {}
+        if tool_name in ("send_email", "send_email_with_attachment", "schedule_email"):
+            # Compose completed — clear partial compose context
+            state["pending_compose"] = {}
     return _format_result(tool_name, result, state)
 
 
@@ -1228,6 +1260,110 @@ def _run_direct_route(user_input: str, mcp, state: dict[str, Any]) -> str | None
                 tool_args = {}
             return _execute(tool_name, tool_args, mcp, state)
         # Couldn't re-parse — fall through to LLM
+
+    # ── Pending compose accumulation ─────────────────────────────────────────
+    # When the user is mid-compose (pending_compose has a 'to' but is missing
+    # subject/body), treat their next message as providing those missing pieces.
+    pc = state.get("pending_compose") or {}
+    if pc.get("to") and not (pc.get("subject") and pc.get("body")):
+        # Check if this message provides subject/topic
+        subj_m = re.search(
+            r'\bsubject\s*(?:as\s*|[:\-])?\s*"?(?P<s>[^"]+)"?', user_input, re.IGNORECASE
+        )
+        body_m = re.search(
+            r'\bbody\s*(?:as\s*|[:\-])?\s*"?(?P<b>.+)"?', user_input, re.IGNORECASE | re.DOTALL
+        )
+        # "about/regarding/for/re:/topic: X" → treat as subject/topic
+        topic_m = re.search(
+            r'\b(?:about|regarding|asking\s+about|re:|topic[:\s]+|for\s+(?:a\s+)?(?:request|leave|meeting|report|application|query|letter|proposal))\s*(?P<t>[^,]+)',
+            user_input, re.IGNORECASE
+        )
+        # "from DATE to DATE" / "DATE to DATE" → date range for leave/event body
+        date_range_m = re.search(
+            r'\bfrom\s+(?P<start>[A-Za-z]+\.?\s+\d{1,2}(?:st|nd|rd|th)?(?:\s+\d{4})?|\d{1,2}(?:st|nd|rd|th)?\s+[A-Za-z]+(?:\s+\d{4})?)\s+'
+            r'to\s+(?P<end>[A-Za-z]+\.?\s+\d{1,2}(?:st|nd|rd|th)?(?:\s+\d{4})?|\d{1,2}(?:st|nd|rd|th)?\s+[A-Za-z]+(?:\s+\d{4})?)',
+            user_input, re.IGNORECASE
+        )
+        if subj_m:
+            pc["subject"] = subj_m.group("s").strip().strip("\"'")
+        elif topic_m and not pc.get("subject"):
+            topic = topic_m.group("t").strip().strip("\"'.,")
+            # Capitalise first letter and use as subject
+            pc["subject"] = (topic[:1].upper() + topic[1:])[:80].split("\n")[0]
+
+        if body_m:
+            pc["body"] = body_m.group("b").strip().strip("\"'")
+        elif date_range_m and not pc.get("body"):
+            # User gave a date range as a follow-up — store as an annotation so
+            # the LLM can weave it into the body.  Don't generate body here;
+            # let the LLM compose it properly using the date info.
+            pc["_date_range"] = f"{date_range_m.group('start')} to {date_range_m.group('end')}"
+
+        # If we have no subject yet but have a date range, try to infer the subject
+        # from the original user message in conversation history.
+        if not pc.get("subject") and pc.get("_date_range"):
+            for msg in reversed(state.get("conversation_history", [])[-8:]):
+                if msg.get("role") == "user":
+                    hist_topic_m = re.search(
+                        r'\b(?:for|about|regarding)\s+(?P<t>[a-zA-Z][^,\.]+)',
+                        msg.get("content", ""), re.IGNORECASE
+                    )
+                    if hist_topic_m:
+                        t = hist_topic_m.group("t").strip()
+                        pc["subject"] = (t[:1].upper() + t[1:])[:80].split("\n")[0]
+                        break
+
+        # If we now have to+subject (from any source), auto-generate body and execute
+        if pc.get("to") and pc.get("subject") and not pc.get("body"):
+            date_note = f" from {pc.pop('_date_range')}" if pc.get("_date_range") else ""
+            # Write a professional body from the subject
+            pc["body"] = (
+                f"Hi,\n\nI am writing to request {pc['subject'].lower()}{date_note}. "
+                f"Please let me know if you need any additional information.\n\n"
+                f"Best regards"
+            )
+        if pc.get("to") and pc.get("subject") and pc.get("body"):
+            # Clean up any temp annotations
+            pc.pop("_date_range", None)
+            # All fields ready — execute
+            _draft_now = bool(re.search(r"\bdraft\b", lowered))
+            tool = "draft_email" if _draft_now else "send_email"
+            state["pending_compose"] = {}
+            return _execute(tool, {"to": pc["to"], "subject": pc["subject"], "body": pc["body"]}, mcp, state)
+
+    # ── Capture recipient for future compose (pending_compose seeding) ────────
+    # If user says "send email to X" with no subject/body, start a compose context.
+    # Also extract any "for X" / "about X" topic hints in the same message.
+    _only_recipient = (
+        re.search(r"\b(send|draft|compose|write|mail)\b", lowered)
+        and bool(_extract_email_address(user_input))
+        and not _parse_compose_command(user_input)
+    )
+    if _only_recipient:
+        addr = _extract_email_address(user_input)
+        if addr:
+            seed: dict[str, str] = {"to": addr}
+            # Try to extract a topic from the same message ("for X", "about X", etc.)
+            seed_topic_m = re.search(
+                r'\b(?:for\s+(?:a\s+)?(?:request|leave|meeting|report|application|query|letter|proposal|'
+                r'complaint|grievance|apology|update|reminder|follow-?up|invitation|feedback|'
+                r'inquiry|clarification|introduction|proposal|confirmation|approval|rejection)|'
+                r'about|regarding|re:)\s+(?P<t>[^,\.\n]+)',
+                user_input, re.IGNORECASE
+            )
+            if not seed_topic_m:
+                # Broader: "for paid leave / sick leave / casual leave / etc."
+                seed_topic_m = re.search(
+                    r'\bfor\s+(?P<t>(?:paid|sick|casual|annual|earned|medical|maternity|paternity|'
+                    r'emergency|study|sabbatical|bereavement)\s+leave[^,\.\n]*)',
+                    user_input, re.IGNORECASE
+                )
+            if seed_topic_m:
+                t = seed_topic_m.group("t").strip().strip("\"'.,")
+                seed["subject"] = (t[:1].upper() + t[1:])[:80].split("\n")[0]
+            state["pending_compose"] = seed
+            # Don't return — let the LLM respond naturally asking for missing fields
+            # But fall through without clearing so the context is available next turn
 
     # ── Multi-recipient initial send: "send email to a@b.com and c@d.com saying ..." ──
     _INITIAL_SEND = re.compile(
